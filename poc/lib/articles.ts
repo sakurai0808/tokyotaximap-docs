@@ -141,7 +141,11 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .use(
       rehypeSanitize,
       // 初期値は id に「user-content-」を付けるため、リンク先の #見出し と合わなくなる。付けないように変える（ほかの安全設定は初期値のまま）
-      { ...defaultSchema, clobberPrefix: "" },
+      {
+        ...defaultSchema,
+        tagNames: [...(defaultSchema.tagNames ?? []), "mark"],
+        clobberPrefix: "",
+      },
     )
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
