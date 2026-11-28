@@ -4,9 +4,8 @@ import fs from "fs"; // ファイルの読み込み・存在確認などでき�
 import path from "path"; // パスを結合させる
 import matter from "gray-matter"; // front matterを分割
 import { remark } from "remark";
-import html from "remark-html";
 import remarkGfm from "remark-gfm";
-import { defaultSchema } from "hast-util-sanitize"; // HTMLの安全設定の初期値（remark-htmlが使っているもの）
+import { defaultSchema } from "hast-util-sanitize"; // HTMLの安全設定の初期値
 import {
   articleSchema,
   type Category,
@@ -14,6 +13,10 @@ import {
   type City,
 } from "./schema";
 import { string, z } from "zod";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize from "rehype-sanitize";
 
 // 記事ディレクトリを定義する
 const articlesDir = path.join(process.cwd(), "content/articles");
@@ -133,10 +136,14 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
   const processed = await remark()
     .use(remarkGfm) // GFM(表などの拡張機能)を解析できるようにする
     .use(remarkHeadingIds) // 見出しに id を付ける（同じページ内のリンクを飛べるようにする）
-    .use(html, {
+    .use(remarkRehype, { allowDangerousHtml: true }) // Markdownの生HTMを捨てないようにする
+    .use(rehypeRaw)
+    .use(
+      rehypeSanitize,
       // 初期値は id に「user-content-」を付けるため、リンク先の #見出し と合わなくなる。付けないように変える（ほかの安全設定は初期値のまま）
-      sanitize: { ...defaultSchema, clobberPrefix: "" },
-    })
+      { ...defaultSchema, clobberPrefix: "" },
+    )
+    .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
   return {
