@@ -123,6 +123,13 @@ function remarkHeadingIds() {
   };
 }
 
+// 空白だけの文字の節を除いた、子どもの配列を返す
+function removeBlankText(children: MdNode[]): MdNode[] {
+  return children.filter(
+    (child) => !(child.type === "text" && child.value?.trim() === ""),
+  );
+}
+
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   // slugから.mdファイルのパスを組み立てる
   const filePath = path.join(articlesDir, `${slug}.md`);
@@ -133,6 +140,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
   }
 
   const { frontMatter, content } = readArticleFile(slug);
+
   const processed = await remark()
     .use(remarkGfm) // GFM(表などの拡張機能)を解析できるようにする
     .use(remarkHeadingIds) // 見出しに id を付ける（同じページ内のリンクを飛べるようにする）
@@ -140,13 +148,14 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .use(rehypeRaw)
     .use(
       rehypeSanitize,
-      // 初期値は id に「user-content-」を付けるため、リンク先の #見出し と合わなくなる。付けないように変える（ほかの安全設定は初期値のまま）
+      // 安全検査。初期値は id に「user-content-」を付けるため、リンク先の #見出し と合わなくなる。付けないように変える（ほかの安全設定は初期値のまま）
       {
         ...defaultSchema,
         tagNames: [...(defaultSchema.tagNames ?? []), "mark"],
         clobberPrefix: "",
       },
     )
+    // .use
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
