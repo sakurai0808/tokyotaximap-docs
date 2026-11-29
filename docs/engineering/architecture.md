@@ -295,6 +295,62 @@ front matterの `youtube` には動画IDだけを書く（URLは書かない）�
 
 dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生を確認済み。
 
+本文の単独行のURLから `iframe` にする方式も実装した（2026-11-29。[記事本文の表示](#記事本文の表示)）。front matterの `youtube` は廃止予定のため、今は2つの方式が並んでいる（記事3本が `youtube` を使っている）。
+
+### 記事本文の表示
+
+記事のパーツの決め（[コンテンツモデル・編集方針](../design/content-model.md)の「記事のパーツ」）の実装の記録。`poc/lib/articles.ts` の `getArticleBySlug` が、Markdownの本文をHTMLにする。記事ページ（`poc/app/[slug]/page.tsx`）は、その結果を `dangerouslySetInnerHTML` で出す。
+
+処理の流れ（上から順に実行される。`.use(…)` の並びの順）:
+
+| 順 | 部品 | 役割 |
+| --- | --- | --- |
+| 1 | `remark` | Markdownを読み、木（mdast）にする |
+| 2 | `remark-gfm` | 表・取り消し線を読む。URLだけの行も、リンク（`a`）にする |
+| 3 | `remarkHeadingIds`（自作） | 見出しに、見出しの文字と同じ `id` を付ける（`#北の丸IC` のようなリンクが飛べるように） |
+| 4 | `remark-rehype`（`allowDangerousHtml: true`） | HTMLの木（hast）に変える。本文の生HTMLを捨てない |
+| 5 | `rehype-raw` | 本文の生HTML（`<mark>`、`<br>` など）を、木に取り込む |
+| 6 | `rehype-sanitize` | 安全検査。許可リスト（初期値の `defaultSchema`）にないタグ・属性を消す |
+| 7 | `rehypeFigure`（自作） | 画像だけの段落を `figure` にする |
+| 8 | `rehypeExternalLink`（自作） | 外部リンクに `target` と `rel` を付ける |
+| 9 | `rehypeYouTube`（自作） | YouTubeのURLだけの段落を `iframe` にする |
+| 10 | `rehypeGoogleMap`（自作） | Googleマップの埋め込みURLだけの段落を `iframe` にする |
+| 11 | `rehype-stringify` | HTMLの文字にする |
+
+- 安全検査の設定は、初期値に2つだけ足す。`mark` タグを許す。`clobberPrefix` を空にする（初期値は `id` に `user-content-` を付けるため、`#見出し` のリンクと合わなくなる）。`br` は初期値で許されている
+- **自作のプラグインは、安全検査（6）の後ろに置く。** `figure`、`figcaption`、`iframe`、`target`、`rel` は許可リストにないので、前に置くと消される
+- 以前の `remark-html` は外した。`remark-html` は、生HTMLを安全のために消す。代わりに `remark-rehype`、`rehype-raw`、`rehype-sanitize`、`rehype-stringify` を入れた。組み直した直後に、試験版の30本の `<article>` の中身を前後で比べ、同じだった（末尾の改行だけ違った）
+- 自作のプラグインは、どれも同じ形。`function rehypeX() { return (tree) => { const walk = (node) => { …; node.children?.forEach(walk); }; walk(tree); }; }`。木の節を1つずつ歩き、判定に合う節を書き換える。`.use(rehypeX)` と、`()` を付けずに渡す
+
+実装したパーツ（書き方の決めは [コンテンツモデル・編集方針](../design/content-model.md) の「記事のパーツ」）:
+
+| パーツ | 判定 | 出力 |
+| --- | --- | --- |
+| 黄色マーカー | 本文の `<mark>…</mark>` | 安全設定で許したので、そのまま残る |
+| 改行 | 本文の `<br>` | 初期値で許されているので、そのまま残る |
+| 画像のキャプション | 段落の子が、空白を除いて `img` 1つだけ | `p` を `figure` にする。`title`（`![alt](src "キャプション")` の引用符の部分）が文字列のときだけ、画像の後ろに `figcaption` を足す |
+| 外部リンク | `a` の `href` が `http` で始まる | `target="_blank"`、`rel="noopener"`。目印の ↗ は、CSS（`poc/app/globals.css` の `article [target="_blank"]::after`）で付ける |
+| YouTube | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.youtube.com/watch?v=` か `https://youtu.be/` で始まる | `iframe`。IDは、`v=` か `youtu.be/` の後ろから、`&` と `?` の手前まで。`src` は `https://www.youtube-nocookie.com/embed/{ID}`、`title` は「YouTube動画」に固定、`allow`、`allowFullScreen`、`loading="lazy"`、`referrerPolicy="strict-origin-when-cross-origin"` |
+| Googleマップ | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.google.com/maps/embed` で始まる | `iframe`。`src` は書かれたURLそのまま、`title` は「Googleマップ」に固定、`loading="lazy"`、`referrerPolicy="no-referrer-when-downgrade"`（Googleの埋め込みコードの標準の値） |
+
+- YouTubeと地図は、文の途中のURLには反応しない。リンクのままになる（段落の子が、リンク1つだけのときだけ変える）
+- 地図は、`## 地図(GoogleMap)` の見出しを見ない。URLの形だけで決める（2026-11-29決定）。見出しの下だけに限ると、見出しを覚えて歩く仕組みが要るため
+- 地図のURLは、Googleマップの「共有」→「地図を埋め込む」→「HTMLをコピー」で出る `<iframe src="…">` の、`src` の中身だけを書く。「共有」の短縮リンク（`https://maps.app.goo.gl/…`）は、埋め込みURLではない。判定に合わず、普通の外部リンクのままになる
+- YouTubeの `iframe` の `title` を、front matterの方式のように記事のタイトルから作れないのは、プラグインから記事のタイトルが見えないため。固定の文言にした（2026-11-29決定）
+
+確かめ方: 一時の記事（`poc/content/articles/` に置き、確認のあとで消す）を、`npm run dev` で開いて、HTMLを見る。画像は `figure` と `figcaption`、外部リンクは `target` と `rel`、YouTubeは短い形・長い形（`&t=30`）が `iframe` で、文の途中のURLがリンクのまま、地図は埋め込みURLが `iframe` で、短縮リンクが普通のリンクのまま、を確かめた。
+
+まだ実装していないもの（記事のパーツの決めのうち）:
+
+- 枠線ブロック `:::block`（`remark-directive` と自作のプラグイン）。試験版の30本は、まだ `##` の見出しで書いている
+- リンクカード（サイト内リンクだけの段落を、リンク先のfront matterからカードにする）
+- 廃止の印（`status`、`abolishedAt`。`schema.ts`、記事ページ、一覧、検索結果）
+- 画像の拡大
+- 空の `alt` の警告（ビルドで見つける。方針は「警告」で決定）
+- front matterの `youtube` の廃止（`schema.ts` と、記事3本の書き直し）
+- 表・見出し・リスト・画像のCSS。`poc/app/[slug]/page.tsx` の `prose` のクラスは、`@tailwindcss/typography` を入れていないので、今は効いていない
+- 色（枠線、マーカー、文字）の決め
+
 ### エリアから探す
 
 UI上の表示名は「エリアから探す」（2026-11-17。旧称「区から探す」）。front matterのキーは `city` のまま。トップでの位置はピンマップ・ジャンルの下（[UI・UX設計のトップページの構成](../design/ui-ux.md#トップページの構成)）。
@@ -397,16 +453,18 @@ WebPだけにした理由（Google Analytics、2026-08-16〜11-13の90日、「�
 
 ## 次のステップ
 
-PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zodでのスキーマ検証（`slug` の形、`slug` とファイル名の一致、使えない `slug` を含む）、サジェストUI、検索結果の一覧（Pagefind JS API + 自前UI）、ピンマップ（地理院タイル、自前のピン、ポップアップ、カテゴリの絞り込み、クラスタリング）、記事ページへのYouTubeの埋め込み、共通ヘッダーの検索モーダル、トップのジャンルから探す／エリアから探す（`/area/{英字}/` 含む）まで確認した。記事は5本（施設、主要駅、抜け道・定番ルート、交差点が `pinmap: true`、幹線道路が `pinmap: false`。主要駅の `tokyostation-yaesu` に `youtube` あり）。最後に残っていたPagefindの日本語の区切り方と一致のきまりも調べ（[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）、技術検証を締めくくった。
+PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zodでのスキーマ検証（`slug` の形、`slug` とファイル名の一致、使えない `slug` を含む）、サジェストUI、検索結果の一覧（Pagefind JS API + 自前UI）、ピンマップ（地理院タイル、自前のピン、ポップアップ、カテゴリの絞り込み、クラスタリング）、記事ページへのYouTubeの埋め込み、共通ヘッダーの検索モーダル、トップのジャンルから探す／エリアから探す（`/area/{英字}/` 含む）まで確認した。このときの記事は5本（施設、主要駅、抜け道・定番ルート、交差点が `pinmap: true`、幹線道路が `pinmap: false`。主要駅の `tokyostation-yaesu` に `youtube` あり）。最後に残っていたPagefindの日本語の区切り方と一致のきまりも調べ（[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）、技術検証を締めくくった。
+
+その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図まで実装した（[記事本文の表示](#記事本文の表示)）。枠線ブロックなどの残りは、同じ節の「まだ実装していないもの」にある。
 
 本実装で次を行う（方針の正はdocs。Figmaは参考。大きなズレだけ照合し、細部のピクセル一致は追わない。[UI・UX設計のデザイン資料と実装](../design/ui-ux.md#デザイン資料と実装)）。
 
-- **PoCの記事を増やす**（ジャンル／エリアの一覧が区・カテゴリあたり0〜1本で試しにくい。試験版30本や本移行の手前としても）
+- （済み）PoCの記事を増やす。試験版用に30本まで増えた（ジャンル／エリアの一覧が区・カテゴリあたり0〜1本で試しにくかったため。本移行の手前としても）
 - ピンマップ: SPでの絞り込みボタン占有・地図上への重ねは後回し。ハンバーガーメニューは未実装
 - 記事全件リスト／新着への別入り口（置き場所未決）
 - ベースマップの切り替え（OpenStreetMap）は公開後の運用でもよい（常用は利用方針に注意）
 - 検索で関係の薄い記事まで当たることへの対策
-- 本文Markdownへの画像の埋め込み／約300本の移行
+- 約300本の移行（本文Markdownへの画像の埋め込みを含む。表示側の実装の残りは、[記事本文の表示](#記事本文の表示)の「まだ実装していないもの」）
 
 ホスティングはCloudflare Pages（無料プラン）に決めた。理由、ビルドの設定、404の画面、試験版、ドメインの切り替えは [インフラ設計](infrastructure.md) を参照。試験版は `https://tokyotaximap-docs.pages.dev/` に置いた（2026-11-12）。最初の公開の範囲は [機能要件](../requirements/features.md#最初の公開の範囲) を参照。
 
@@ -415,11 +473,10 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 - `tags` のenumリスト
 - `poc/` から本実装への移り方・監視（ビルドの設定は決定。[インフラ設計](infrastructure.md#ビルドの設定)）
 - ミニ単語帳のデータ形式とPagefindへの載せ方（最初の公開後）
-- 地図埋め込みの方式
 - ピンマップの一覧表示（サイドバー）の形（本実装のデザインの段階で決める）
 - ベースマップの本番での最終決定（PoCは地理院タイル。OpenStreetMapとの切り替えを検討）
 - 検索で関係の薄い記事まで当たることへの対策（そのまま受け入れる、検索語そのものを含む記事を上に並べる、完全一致検索。[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）
-- 本文Markdownへの画像の埋め込み（対応表はある。記事本文の一括移行と一緒に進める）
+- 本文Markdownへの画像の埋め込み（表示側は実装済み。約300本への一括の移行は、記事本文の移行と一緒に進める。対応表はある）
 - 固定ページの扱い（[URLルーティング](#urlルーティング)）
 - 記事全件リスト／新着への入り口の置き場所（トップのメイン節には置かない。[UI・UX設計のトップページの構成](../design/ui-ux.md#トップページの構成)）
 - 記事データのJSONの書き出し（将来）。静的エクスポートでも、Route Handler（`route.ts`）の `GET` はビルド時に静的なファイルになり、JSONを書き出せる（`node_modules/next/dist/docs/01-app/02-guides/static-exports.md` の233〜235行目）。どのキーを出すかは、使うアプリを作るときに決める（[機能要件](../requirements/features.md#データの再利用将来の構想)）
