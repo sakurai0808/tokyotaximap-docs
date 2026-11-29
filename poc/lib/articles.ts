@@ -180,6 +180,27 @@ function rehypeExternalLink() {
   };
 }
 
+// YouTubeのリンクはiframeで表示するようにする関数
+function rehypeYouTube() {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      const kids = removeBlankText(node.children ?? []);
+      const href = kids[0]?.properties?.href;
+      if (
+        node.tagName === "p" &&
+        kids.length === 1 &&
+        kids[0].tagName === "a" &&
+        typeof href === "string" &&
+        (href.startsWith("https://www.youtube.com/watch?v=") ||
+          href.startsWith("https://youtu.be/"))
+      ) {
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   // slugから.mdファイルのパスを組み立てる
   const filePath = path.join(articlesDir, `${slug}.md`);
