@@ -170,6 +170,9 @@ function rehypeExternalLink() {
         typeof href === "string" &&
         href.startsWith("http")
       ) {
+        node.properties ??= {}; // undefinedなら{}を入れる
+        node.properties.target = "_blank";
+        node.properties.rel = ["noopener"];
       }
       node.children?.forEach(walk);
     };
