@@ -202,6 +202,7 @@ function rehypeYouTube() {
           youtubeId = href.split("youtu.be/")[1];
         }
         youtubeId = youtubeId.split("&")[0].split("?")[0];
+        const src = `https://www.youtube-nocookie.com/embed/${youtubeId}`;
       }
       node.children?.forEach(walk);
     };
@@ -236,6 +237,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     )
     .use(rehypeFigure)
     .use(rehypeExternalLink)
+    // .use(rehypeYouTube)
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
