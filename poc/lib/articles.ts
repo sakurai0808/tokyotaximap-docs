@@ -17,6 +17,7 @@ import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
+import { title } from "process";
 
 // 記事ディレクトリを定義する
 const articlesDir = path.join(process.cwd(), "content/articles");
@@ -203,6 +204,17 @@ function rehypeYouTube() {
         }
         youtubeId = youtubeId.split("&")[0].split("?")[0];
         const src = `https://www.youtube-nocookie.com/embed/${youtubeId}`;
+        node.tagName = "iframe"; // 名前をiframeにする
+        node.children = []; // 中身である子は空にする
+        node.properties = {
+          src: src,
+          title: "YouTube動画",
+          allow:
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+          allowFullScreen: true,
+          loading: "lazy",
+          referrerPolicy: "strict-origin-when-cross-origin",
+        };
       }
       node.children?.forEach(walk);
     };
