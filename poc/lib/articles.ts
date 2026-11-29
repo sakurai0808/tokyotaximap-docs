@@ -305,6 +305,13 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
       {
         ...defaultSchema,
         tagNames: [...(defaultSchema.tagNames ?? []), "mark"],
+        attributes: {
+          ...defaultSchema.attributes,
+          div: [
+            ...(defaultSchema.attributes?.div ?? []),
+            ["className", /^block-(important|reference|plain)$/],
+          ],
+        },
         clobberPrefix: "",
       },
     )
