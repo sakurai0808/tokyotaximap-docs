@@ -235,6 +235,14 @@ function rehypeGoogleMap() {
         typeof href === "string" &&
         href.startsWith("https://www.google.com/maps/embed")
       ) {
+        node.tagName = "iframe";
+        node.children = [];
+        node.properties = {
+          src: href, // GoogleマップのURLはそのまま差し込める
+          title: "Googleマップ",
+          loading: "lazy",
+          referrerPolicy: "no-referrer-when-downgrade",
+        };
       }
       node.children?.forEach(walk);
     };
