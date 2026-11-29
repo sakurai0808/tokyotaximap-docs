@@ -257,11 +257,15 @@ function rehypeGoogleMap() {
 function remarkBlock(options: { slug: string }) {
   return (tree: MdNode) => {
     const walk = (node: MdNode) => {
-      console.log(
-        "枠の節の判定",
-        node.type === "containerDirective" && node.name === "block",
-      );
       if (node.type === "containerDirective" && node.name === "block") {
+        const type = node.attributes?.type;
+        if (
+          !(type === "important" || type === "reference" || type === "plain")
+        ) {
+          throw new Error(
+            `${options.slug}.mdの:::blockのtypeが不正です(${type})。important/reference/plainのどれかを書いてください`,
+          );
+        }
       }
       node.children?.forEach(walk);
     };
