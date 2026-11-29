@@ -250,6 +250,16 @@ function rehypeGoogleMap() {
   };
 }
 
+// 枠線ブロックを作成する関数
+function remarkBlock(options: { slug: string }) {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   // slugから.mdファイルのパスを組み立てる
   const filePath = path.join(articlesDir, `${slug}.md`);
