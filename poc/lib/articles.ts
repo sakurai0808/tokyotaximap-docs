@@ -130,10 +130,9 @@ function rehypeFigure() {
     const walk = (node: MdNode) => {
       if (node.tagName === "p") {
         const kids = removeBlankText(node.children ?? []);
-        console.log(
-          "画像だけか判定",
-          kids.length === 1 && kids[0].tagName === "img",
-        );
+        if (kids.length === 1 && kids[0].tagName === "img") {
+          node.tagName = "figure";
+        }
       }
       node.children?.forEach(walk);
     };
