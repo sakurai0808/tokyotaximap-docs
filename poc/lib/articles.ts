@@ -102,6 +102,7 @@ type MdNode = {
   value?: string;
   children?: MdNode[];
   data?: { hProperties?: Record<string, string> };
+  tagName?: string;
 };
 
 // 節の中の文字を、順番につなげて1つの文字列にする（見出し「**北の丸IC**」なども、文字だけ取り出す）
