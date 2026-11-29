@@ -7145,3 +7145,73 @@ Agentが書いた変更: なし（この区切りの間は、Agentは解説と�
 - 次は外部リンク（`target="_blank"`、`rel="noopener"`）。書き方と、表示側で自動で付ける方法を、ステップに分けて解説する
 - 未決: 画像の `alt` が空のとき（止める・警告）、画像の拡大（クライアントコンポーネント、`<dialog>`、自作のどれか）
 - 後回し: 枠線ブロック（`:::block`）。進め方の2番目で、飛ばしたまま進めている
+
+## 日時:2026-11-29 19:05 JST
+
+## 依頼者の発言
+
+```
+ほい!エラーなし
+期待する結果通りです。外部リンクはtargetとrelがついている
+npm run devで外部リンクに表示されるの確認しますた!
+ログに追記して^^
+```
+
+## 回答
+
+- 外部リンクは、Markdownを変えずに、表示側が自動で付ける（`http` で始まるもの）
+- 付けるのは `target="_blank"` と `rel="noopener"`
+- 付ける処理は、安全検査（`rehypeSanitize`）の後ろに置く。安全検査の初期値は、`target` と `rel` を許可していないため（確認済み）
+- 目印は、文字の後ろに小さな矢印（↗）。CSSで付ける（依頼者の選択）
+
+## 決定
+
+- 外部リンクの処理は、`rehypeExternalLink` という名前にそろえる（`rehype〜` の並び）
+- 目印は、↗（依頼者の選択）
+- `poc/content/articles/akasaka-street.md` の表の空白の変更は、コミットに入れない（依頼者の判断）。作業ツリーに残したまま
+- テスト用の記事 `test-link.md` は、確認が済んだあと削除した
+
+## 実装
+
+依頼者が書いた変更（Agentはコードを書いていない）:
+
+- `poc/lib/articles.ts`
+  - 外部リンクの判定（`a` タグで、`href` が `http` で始まるか）と、`target`・`rel` の付与を、`rehypeExternalLink` に書いた（`67e727c`、`8b0cfa5`）
+  - `.use(rehypeExternalLink)` を、`rehypeFigure` の後ろ、`rehypeStringify` の前に登録した（`862c1c4`）
+- `poc/app/globals.css`
+  - 外部リンクの末尾に、`::after` で `↗` を付けた（`f05eb7b`）
+
+Agentが書いた変更: なし（この記録のみ）
+
+## 学んだこと
+
+- 安全検査は、許可していない属性を消す。`target` と `rel` は許可されていないので、付けるのは検査の後ろ
+- 木（hast）の属性は、`properties` の中に入る。`href` の型は `unknown` なので、`typeof` で文字かを確かめてから使う
+- `?.` は、`undefined` のときに止まらず `undefined` を返す。段落や文字の節は `properties` を持たないので、`?.` が必要
+- `??=` は、左が `undefined` のときだけ右を入れる
+- `rel` は、空白で区切って複数の値を持てる項目なので、配列で書く（`["noopener"]`）
+- CSSでは、`a[target="_blank"]` で属性を選び、`::after` と `content` で、後ろに文字を足せる。余白は `em` で書く（単位の方針）
+
+## つまずいた点
+
+- `startsWith("http")` を、単独で書いた（文字のメソッドとして `href.startsWith` と書く必要があった）
+- `"href".startsWith` と、引用符を付けてしまった（引用符付きは文字そのもの、付けないと変数の中身）
+- `node.properties.href` と書き、`properties` が `undefined` のとき、動かすと止まる可能性があった（`?.` で解決）
+- `walk` の中で、子に進む行（`node.children?.forEach(walk);`）が抜けていた
+- テスト記事の front matter を「前回のファイルからコピーして」と指示したが、そのファイルはすでに削除していた（Agentの指示の誤り。front matter を本文に書き直して解決）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| `npx tsc --noEmit`（各段階） | エラーなし |
+| テスト記事 `test-link`（外部 `https`、内部 `/tomigaya/`、外部 `http` の途中） | 外部は `target="_blank"` と `rel="noopener"` が付く。内部は付かない（依頼者が確認） |
+| `npm run dev` での矢印の表示 | 外部リンクの後ろに `↗` が出る（依頼者が確認） |
+| テスト記事の後片付け | `test-link.md` は削除済み（`git status` に出ない） |
+
+## 次のステップ
+
+- 残りの課題（ドキュメントの順番どおり）: 単独行のYouTube URLを `iframe` にする（遅延読み込み）、単独行の地図URLを `iframe` にする
+- 未決: 画像の `alt` が空のとき（止める・警告）、画像の拡大（クライアントコンポーネント、`<dialog>`、自作のどれか）
+- 後回し: 枠線ブロック（`:::block`）。進め方の2番目で、飛ばしたまま進めている
+- 次の区切りのコミット: `poc/content/articles/akasaka-street.md` は含めない
