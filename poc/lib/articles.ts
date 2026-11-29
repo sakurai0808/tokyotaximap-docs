@@ -124,6 +124,19 @@ function remarkHeadingIds() {
   };
 }
 
+function rehypeFigure() {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      if (node.tagName === "p") {
+        const kids = removeBlankText(node.children ?? []);
+        console.log("段落の子の数", kids.length);
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 // 空白だけの文字の節を除いた、子どもの配列を返す
 function removeBlankText(children: MdNode[]): MdNode[] {
   return children.filter(
