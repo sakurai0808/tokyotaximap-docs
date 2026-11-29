@@ -23,3 +23,9 @@ article a {
   color: #0072b2;
   text-decoration: underline;
 }
+
+/* 外部リンクに矢印マークをつける */
+article a[target="_blank"]::after {
+  content: "↗";
+  margin-left: 0.2em;
+}
