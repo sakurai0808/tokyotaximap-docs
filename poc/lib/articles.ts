@@ -132,6 +132,18 @@ function rehypeFigure() {
         const kids = removeBlankText(node.children ?? []);
         if (kids.length === 1 && kids[0].tagName === "img") {
           node.tagName = "figure";
+
+          const title = kids[0].properties?.title;
+          if (typeof title === "string") {
+            const caption = { type: "text", value: title };
+            const figcaption = {
+              type: "element",
+              tagName: "figcaption",
+              children: [caption],
+            };
+
+            node.children = [kids[0], figcaption];
+          }
         }
       }
       node.children?.forEach(walk);
