@@ -169,7 +169,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
         clobberPrefix: "",
       },
     )
-    // .use
+    .use(rehypeFigure)
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
