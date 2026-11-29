@@ -194,6 +194,14 @@ function rehypeYouTube() {
         (href.startsWith("https://www.youtube.com/watch?v=") ||
           href.startsWith("https://youtu.be/"))
       ) {
+        let youtubeId = "";
+        // YouTubeのIDは2通りあるので分岐させる
+        if (href.startsWith("https://www.youtube.com/watch?v=")) {
+          youtubeId = href.split("v=")[1];
+        } else {
+          youtubeId = href.split("youtu.be/")[1];
+        }
+        youtubeId = youtubeId.split("&")[0].split("?")[0];
       }
       node.children?.forEach(walk);
     };
