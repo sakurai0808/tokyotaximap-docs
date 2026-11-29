@@ -181,7 +181,7 @@ function rehypeExternalLink() {
   };
 }
 
-// YouTubeのリンクはiframeで表示するようにする関数
+// YouTubeのリンクをiframeで表示するようにする関数
 function rehypeYouTube() {
   return (tree: MdNode) => {
     const walk = (node: MdNode) => {
@@ -215,6 +215,26 @@ function rehypeYouTube() {
           loading: "lazy",
           referrerPolicy: "strict-origin-when-cross-origin",
         };
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
+// GoogleマップのURLをiframeで表示する関数
+function rehypeGoogleMap() {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      const kids = removeBlankText(node.children ?? []);
+      const href = kids[0]?.properties?.href;
+      if (
+        node.tagName === "p" &&
+        kids.length === 1 &&
+        kids[0].tagName === "a" &&
+        typeof href === "string" &&
+        href.startsWith("https://www.google.com/maps/embed")
+      ) {
       }
       node.children?.forEach(walk);
     };
