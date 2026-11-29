@@ -206,6 +206,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
       },
     )
     .use(rehypeFigure)
+    .use(rehypeExternalLink)
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
