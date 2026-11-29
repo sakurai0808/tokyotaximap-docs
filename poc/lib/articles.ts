@@ -12,7 +12,7 @@ import {
   type ArticleFrontMatter,
   type City,
 } from "./schema";
-import { string, z } from "zod";
+import { startsWith, string, z } from "zod";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeRaw from "rehype-raw";
@@ -125,6 +125,14 @@ function remarkHeadingIds() {
   };
 }
 
+// 空白だけの文字の節を除いた、子どもの配列を返す
+function removeBlankText(children: MdNode[]): MdNode[] {
+  return children.filter(
+    (child) => !(child.type === "text" && child.value?.trim() === ""),
+  );
+}
+
+// 画像にはfigcaptionをつけられるようにする
 function rehypeFigure() {
   return (tree: MdNode) => {
     const walk = (node: MdNode) => {
@@ -152,11 +160,21 @@ function rehypeFigure() {
   };
 }
 
-// 空白だけの文字の節を除いた、子どもの配列を返す
-function removeBlankText(children: MdNode[]): MdNode[] {
-  return children.filter(
-    (child) => !(child.type === "text" && child.value?.trim() === ""),
-  );
+// 外部リンクにtargetとrelを足す関数
+function rehypeExternalLink() {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      const href = node.properties?.href;
+      if (
+        node.tagName === "a" &&
+        typeof href === "string" &&
+        href.startsWith("http")
+      ) {
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
