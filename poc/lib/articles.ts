@@ -17,6 +17,7 @@ import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
+import remarkDirective from "remark-directive";
 import { title } from "process";
 
 // 記事ディレクトリを定義する
@@ -105,6 +106,8 @@ type MdNode = {
   data?: { hProperties?: Record<string, string> };
   tagName?: string;
   properties?: Record<string, unknown>; // 何でも入る箱
+  name?: string;
+  attributes?: Record<string, string>;
 };
 
 // 節の中の文字を、順番につなげて1つの文字列にする（見出し「**北の丸IC**」なども、文字だけ取り出す）
@@ -254,6 +257,12 @@ function rehypeGoogleMap() {
 function remarkBlock(options: { slug: string }) {
   return (tree: MdNode) => {
     const walk = (node: MdNode) => {
+      console.log(
+        "枠の節の判定",
+        node.type === "containerDirective" && node.name === "block",
+      );
+      if (node.type === "containerDirective" && node.name === "block") {
+      }
       node.children?.forEach(walk);
     };
     walk(tree);
@@ -273,6 +282,8 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 
   const processed = await remark()
     .use(remarkGfm) // GFM(表などの拡張機能)を解析できるようにする
+    .use(remarkDirective) // :::blockの記法のために必要
+    .use(remarkBlock, { slug })
     .use(remarkHeadingIds) // 見出しに id を付ける（同じページ内のリンクを飛べるようにする）
     .use(remarkRehype, { allowDangerousHtml: true }) // Markdownの生HTMを捨てないようにする
     .use(rehypeRaw)
