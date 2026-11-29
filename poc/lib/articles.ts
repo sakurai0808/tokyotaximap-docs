@@ -103,7 +103,10 @@ type MdNode = {
   type: string;
   value?: string;
   children?: MdNode[];
-  data?: { hProperties?: Record<string, string> };
+  data?: {
+    hProperties?: Record<string, string>;
+    hName?: string;
+  };
   tagName?: string;
   properties?: Record<string, unknown>; // 何でも入る箱
   name?: string;
@@ -264,8 +267,13 @@ function remarkBlock(options: { slug: string }) {
         ) {
           throw new Error(
             `${options.slug}.mdの:::blockのtypeが不正です(${type})。important/reference/plainのどれかを書いてください`,
-          );
-        }
+          ); // Error()の終わり
+        } // if()の終わり
+        node.data = {
+          ...node.data,
+          hProperties: { className: `block-${type}` },
+          hName: "div",
+        };
       }
       node.children?.forEach(walk);
     };
