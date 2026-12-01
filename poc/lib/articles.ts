@@ -19,6 +19,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkDirective from "remark-directive";
 import { title } from "process";
+import { Sumana } from "next/font/google";
 
 // 記事ディレクトリを定義する
 const articlesDir = path.join(process.cwd(), "content/articles");
@@ -88,13 +89,22 @@ function toArticleSummary(
   };
 }
 
+// 覚え書き用の箱を置く
+let articleSummariesCache: ArticleSummary[] | null = null;
+
 // 記事のスラッグ、タイトルを返す関数
 export function getArticleSummaries(): ArticleSummary[] {
-  return getAllSlugs().map((slug) => {
+  // cacheがnullでなければ、そのまま返す
+  if (articleSummariesCache !== null) {
+    return articleSummariesCache;
+  }
+  const summaries = getAllSlugs().map((slug) => {
     const { frontMatter } = readArticleFile(slug);
 
     return toArticleSummary(slug, frontMatter);
   });
+  articleSummariesCache = summaries;
+  return summaries;
 }
 
 // 記事の内容を読み取ってMarkdownからHTMLに出力する関数
