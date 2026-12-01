@@ -397,6 +397,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .use(rehypeExternalLink)
     .use(rehypeYouTube)
     .use(rehypeGoogleMap)
+    .use(rehypeLinkCard, { articles: getArticleSummaries() }) // articlesというキー名で、サマリー一覧を返す。関数ではoptions.articlesとして扱える
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
