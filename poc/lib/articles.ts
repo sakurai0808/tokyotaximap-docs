@@ -271,7 +271,21 @@ function rehypeGoogleMap() {
 function rehypeLinkCard(options: { articles: ArticleSummary[] }) {
   return (tree: MdNode) => {
     const walk = (node: MdNode) => {
-      // あとで判定とつくりかえを書く
+      const kids = removeBlankText(node.children ?? []);
+      const href = kids[0]?.properties?.href;
+
+      if (
+        node.tagName === "p" &&
+        kids.length === 1 &&
+        kids[0].tagName === "a" &&
+        typeof href === "string" &&
+        href.startsWith("/") &&
+        href.endsWith("/") &&
+        !href.slice(1, -1).includes("/")
+      ) {
+        // href.startsWith~以降は、「/で始まり/で終わり、間に/もない」=「サイト内の記事でありエリアから辿った記事などではない」という意味
+      }
+
       node.children?.forEach(walk);
     };
     walk(tree);
