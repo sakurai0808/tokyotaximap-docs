@@ -103,7 +103,7 @@ export function getArticleSummaries(): ArticleSummary[] {
 
     return toArticleSummary(slug, frontMatter);
   });
-  articleSummariesCache = summaries;
+  articleSummariesCache = summaries; // 箱に入れて返す
   return summaries;
 }
 
@@ -261,6 +261,17 @@ function rehypeGoogleMap() {
           referrerPolicy: "no-referrer-when-downgrade",
         };
       }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
+// リンクカードを表示させる関数
+function rehypeLinkCard(options: { articles: ArticleSummary[] }) {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      // あとで判定とつくりかえを書く
       node.children?.forEach(walk);
     };
     walk(tree);
