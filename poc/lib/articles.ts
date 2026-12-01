@@ -286,9 +286,39 @@ function rehypeLinkCard(options: { articles: ArticleSummary[] }) {
       ) {
         const slug = href.slice(1, -1);
         const article = options.articles.find((a) => a.slug === slug); // 一覧から一致する記事を探す
+
+        // 一致がなければ何もしない
         if (!article) {
           return;
         }
+
+        node.tagName = "a";
+        node.properties = {
+          href,
+          className: ["link-card"],
+        };
+        node.children = [
+          {
+            type: "element",
+            tagName: "img",
+            properties: {
+              src: article.thumbnail,
+              alt: "",
+            },
+            children: [],
+          },
+          {
+            type: "element",
+            tagName: "span",
+            properties: {},
+            children: [
+              {
+                type: "text",
+                value: article.title,
+              },
+            ],
+          },
+        ];
       }
 
       node.children?.forEach(walk);
