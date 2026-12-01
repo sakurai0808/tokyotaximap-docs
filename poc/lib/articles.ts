@@ -106,6 +106,7 @@ type MdNode = {
   data?: {
     hProperties?: Record<string, string>;
     hName?: string;
+    directiveLabel?: boolean;
   };
   tagName?: string;
   properties?: Record<string, unknown>; // 何でも入る箱
