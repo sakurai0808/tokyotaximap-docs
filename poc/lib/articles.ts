@@ -270,6 +270,13 @@ function remarkBlock(options: { slug: string }) {
             `${options.slug}.mdの:::blockのtypeが不正です(${type})。important/reference/plainのどれかを書いてください`,
           ); // Error()の終わり
         } // if()の終わり
+
+        if (!node.children?.[0]?.data?.directiveLabel) {
+          throw new Error(
+            `${options.slug}.mdの:::blockのタイトルがありません。:::block[タイトル]{type=...}の形で書いてください`,
+          );
+        }
+
         node.data = {
           ...node.data,
           hProperties: { className: `block-${type}` },
