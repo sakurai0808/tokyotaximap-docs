@@ -18,19 +18,23 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* 記事内のCSS */
+/**** 記事内のCSS ****/
+
+/* 通常リンク */
 article a {
   color: #0072b2;
   text-decoration: underline;
 }
 
-/* 外部リンクに矢印マークをつける */
+/* 外部リンクには矢印マークをつける */
 article a[target="_blank"]::after {
   content: "↗";
   margin-left: 0.2em;
 }
 
-/* リンクカード(サイト内記事への段落リンク) ※通常リンクの上書きが必要 */
+/*---- タクマップ特別デザイン ----*/
+
+/*-- リンクカード(サイト内記事への段落リンク) ※通常リンクの上書きが必要 --*/
 article a.link-card {
   display: flex;
   flex-direction: row;
@@ -54,4 +58,37 @@ article a.link-card span {
   min-width: 0;
   font-weight: bold;
   line-height: 1.7;
+}
+
+/*-- 枠線ブロック(色は仮決定のもの。Okabe-Itoに寄せる) --*/
+article .block-important,
+article .block-reference,
+article .block-plain {
+  margin: 1em 0;
+  padding: 0.75em 1em;
+  border: 1px solid #e5e5e5;
+  border-left-width: 4px;
+}
+
+article .block-important {
+  border-left-color: #e69f00;
+  background-color: #fff8e8;
+}
+
+article .block-reference {
+  border-left-color: #56b4e9;
+  background-color: #eef7fc;
+}
+
+article .block-plain {
+  border-left-color: #e5e5e5;
+  background-color: transparent;
+}
+
+/* 枠のタイトル(ex.住所、車寄せ)を目立たせる */
+article .block-important > p:first-child,
+article .block-reference > p:first-child,
+article .block-plain > p:first-child {
+  font-weight: bold;
+  margin-top: 0;
 }
