@@ -282,8 +282,13 @@ function rehypeLinkCard(options: { articles: ArticleSummary[] }) {
         href.startsWith("/") &&
         href.endsWith("/") &&
         !href.slice(1, -1).includes("/")
-      ) {
         // href.startsWith~以降は、「/で始まり/で終わり、間に/もない」=「サイト内の記事でありエリアから辿った記事などではない」という意味
+      ) {
+        const slug = href.slice(1, -1);
+        const article = options.articles.find((a) => a.slug === slug); // 一覧から一致する記事を探す
+        if (!article) {
+          return;
+        }
       }
 
       node.children?.forEach(walk);
