@@ -307,18 +307,21 @@ dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生�
 | --- | --- | --- |
 | 1 | `remark` | Markdownを読み、木（mdast）にする |
 | 2 | `remark-gfm` | 表・取り消し線を読む。URLだけの行も、リンク（`a`）にする |
-| 3 | `remarkHeadingIds`（自作） | 見出しに、見出しの文字と同じ `id` を付ける（`#北の丸IC` のようなリンクが飛べるように） |
-| 4 | `remark-rehype`（`allowDangerousHtml: true`） | HTMLの木（hast）に変える。本文の生HTMLを捨てない |
-| 5 | `rehype-raw` | 本文の生HTML（`<mark>`、`<br>` など）を、木に取り込む |
-| 6 | `rehype-sanitize` | 安全検査。許可リスト（初期値の `defaultSchema`）にないタグ・属性を消す |
-| 7 | `rehypeFigure`（自作） | 画像だけの段落を `figure` にする |
-| 8 | `rehypeExternalLink`（自作） | 外部リンクに `target` と `rel` を付ける |
-| 9 | `rehypeYouTube`（自作） | YouTubeのURLだけの段落を `iframe` にする |
-| 10 | `rehypeGoogleMap`（自作） | Googleマップの埋め込みURLだけの段落を `iframe` にする |
-| 11 | `rehype-stringify` | HTMLの文字にする |
+| 3 | `remark-directive` | `:::block` などの枠の記法を読む |
+| 4 | `remarkBlock`（自作） | `:::block` を `div` にし、`type` とタイトルを検査する |
+| 5 | `remarkHeadingIds`（自作） | 見出しに、見出しの文字と同じ `id` を付ける（`#北の丸IC` のようなリンクが飛べるように） |
+| 6 | `remark-rehype`（`allowDangerousHtml: true`） | HTMLの木（hast）に変える。本文の生HTMLを捨てない |
+| 7 | `rehype-raw` | 本文の生HTML（`<mark>`、`<br>` など）を、木に取り込む |
+| 8 | `rehype-sanitize` | 安全検査。許可リスト（初期値の `defaultSchema`）にないタグ・属性を消す |
+| 9 | `rehypeFigure`（自作） | 画像だけの段落を `figure` にする |
+| 10 | `rehypeExternalLink`（自作） | 外部リンクに `target` と `rel` を付ける |
+| 11 | `rehypeYouTube`（自作） | YouTubeのURLだけの段落を `iframe` にする |
+| 12 | `rehypeGoogleMap`（自作） | Googleマップの埋め込みURLだけの段落を `iframe` にする |
+| 13 | `rehypeLinkCard`（自作） | サイト内記事へのリンクだけの段落を、リンクカードにする |
+| 14 | `rehype-stringify` | HTMLの文字にする |
 
 - 安全検査の設定は、初期値に2つだけ足す。`mark` タグを許す。`clobberPrefix` を空にする（初期値は `id` に `user-content-` を付けるため、`#見出し` のリンクと合わなくなる）。`br` は初期値で許されている
-- **自作のプラグインは、安全検査（6）の後ろに置く。** `figure`、`figcaption`、`iframe`、`target`、`rel` は許可リストにないので、前に置くと消される
+- **自作の rehype プラグインは、安全検査（8）の後ろに置く。** `figure`、`figcaption`、`iframe`、`target`、`rel` は許可リストにないので、前に置くと消される。`remarkBlock` は mdast 側なので、安全検査の前に置く。`div` の `className`（`block-…`）は、安全検査の許可リストに足す
 - 以前の `remark-html` は外した。`remark-html` は、生HTMLを安全のために消す。代わりに `remark-rehype`、`rehype-raw`、`rehype-sanitize`、`rehype-stringify` を入れた。組み直した直後に、試験版の30本の `<article>` の中身を前後で比べ、同じだった（末尾の改行だけ違った）
 - 自作のプラグインは、どれも同じ形。`function rehypeX() { return (tree) => { const walk = (node) => { …; node.children?.forEach(walk); }; walk(tree); }; }`。木の節を1つずつ歩き、判定に合う節を書き換える。`.use(rehypeX)` と、`()` を付けずに渡す
 
@@ -332,18 +335,19 @@ dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生�
 | 外部リンク | `a` の `href` が `http` で始まる | `target="_blank"`、`rel="noopener"`。目印の ↗ は、CSS（`poc/app/globals.css` の `article [target="_blank"]::after`）で付ける |
 | YouTube | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.youtube.com/watch?v=` か `https://youtu.be/` で始まる | `iframe`。IDは、`v=` か `youtu.be/` の後ろから、`&` と `?` の手前まで。`src` は `https://www.youtube-nocookie.com/embed/{ID}`、`title` は「YouTube動画」に固定、`allow`、`allowFullScreen`、`loading="lazy"`、`referrerPolicy="strict-origin-when-cross-origin"` |
 | Googleマップ | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.google.com/maps/embed` で始まる | `iframe`。`src` は書かれたURLそのまま、`title` は「Googleマップ」に固定、`loading="lazy"`、`referrerPolicy="no-referrer-when-downgrade"`（Googleの埋め込みコードの標準の値） |
+| 枠線ブロック | `:::block[タイトル]{type=…}`（`remark-directive`）。`type` は `important` / `reference` / `plain` | `div`（`class="block-{type}"`）。タイトルは段落のまま（見出しにしない。2026-11-30決定）。`type` が不正、またはタイトルがないときは、ビルドを止める（`slug` 付きのエラー） |
+| リンクカード | 段落の子が、空白を除いてリンク1つだけで、`href` が `/slug/` の形（間に `/` がない）。一覧にその `slug` がある | `a.link-card`。中にサムネイル（`img`）とタイトル（`span`）。一覧は `getArticleSummaries()`（一度作って覚える）。見た目は横並び・幅120px・比率200:142（[コンテンツモデル](../design/content-model.md#リンクカード)） |
 
-- YouTubeと地図は、文の途中のURLには反応しない。リンクのままになる（段落の子が、リンク1つだけのときだけ変える）
+- YouTubeと地図とリンクカードは、文の途中のURLには反応しない。リンクのままになる（段落の子が、リンク1つだけのときだけ変える）
 - 地図は、`## 地図(GoogleMap)` の見出しを見ない。URLの形だけで決める（2026-11-29決定）。見出しの下だけに限ると、見出しを覚えて歩く仕組みが要るため
 - 地図のURLは、Googleマップの「共有」→「地図を埋め込む」→「HTMLをコピー」で出る `<iframe src="…">` の、`src` の中身だけを書く。「共有」の短縮リンク（`https://maps.app.goo.gl/…`）は、埋め込みURLではない。判定に合わず、普通の外部リンクのままになる
 - YouTubeの `iframe` の `title` を、front matterの方式のように記事のタイトルから作れないのは、プラグインから記事のタイトルが見えないため。固定の文言にした（2026-11-29決定）
 
-確かめ方: 一時の記事（`poc/content/articles/` に置き、確認のあとで消す）を、`npm run dev` で開いて、HTMLを見る。画像は `figure` と `figcaption`、外部リンクは `target` と `rel`、YouTubeは短い形・長い形（`&t=30`）が `iframe` で、文の途中のURLがリンクのまま、地図は埋め込みURLが `iframe` で、短縮リンクが普通のリンクのまま、を確かめた。
+確かめ方: 一時の記事（`poc/content/articles/` に置き、確認のあとで消す）を、`npm run dev` で開いて、HTMLを見る。画像は `figure` と `figcaption`、外部リンクは `target` と `rel`、YouTubeは短い形・長い形（`&t=30`）が `iframe` で、文の途中のURLがリンクのまま、地図は埋め込みURLが `iframe` で、短縮リンクが普通のリンクのまま、枠線は `class="block-…"` の `div`、リンクカードはサイト内リンクだけの段落がカードになり文中・無い `slug` は文字のリンクのまま、を確かめた。
 
 まだ実装していないもの（記事のパーツの決めのうち）:
 
-- 枠線ブロック `:::block`（`remark-directive` と自作のプラグイン）。`## 重要事項` の中に置き、タイトルは段落（見出しにしない。2026-11-30決定）。試験版の30本は、まだ `## 住所` のように `##` の見出しで書いている
-- リンクカード（サイト内リンクだけの段落を、リンク先のfront matterからカードにする）
+- 枠線ブロックの続き: 色（`important` / `reference` / `plain`）、試験版30本を `## 重要事項` の中の枠に書き直す。表示側の検査と `div` への変換は実装済み（2026-11-30〜12-01）
 - 廃止の印（`status`、`abolishedAt`。`schema.ts`、記事ページ、一覧、検索結果）
 - 画像の拡大
 - 空の `alt` の警告（ビルドで見つける。方針は「警告」で決定）
@@ -455,7 +459,7 @@ WebPだけにした理由（Google Analytics、2026-08-16〜11-13の90日、「�
 
 PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zodでのスキーマ検証（`slug` の形、`slug` とファイル名の一致、使えない `slug` を含む）、サジェストUI、検索結果の一覧（Pagefind JS API + 自前UI）、ピンマップ（地理院タイル、自前のピン、ポップアップ、カテゴリの絞り込み、クラスタリング）、記事ページへのYouTubeの埋め込み、共通ヘッダーの検索モーダル、トップのジャンルから探す／エリアから探す（`/area/{英字}/` 含む）まで確認した。このときの記事は5本（施設、主要駅、抜け道・定番ルート、交差点が `pinmap: true`、幹線道路が `pinmap: false`。主要駅の `tokyostation-yaesu` に `youtube` あり）。最後に残っていたPagefindの日本語の区切り方と一致のきまりも調べ（[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）、技術検証を締めくくった。
 
-その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図まで実装した（[記事本文の表示](#記事本文の表示)）。枠線ブロックなどの残りは、同じ節の「まだ実装していないもの」にある。
+その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査と `div`）・リンクカードまで実装した（[記事本文の表示](#記事本文の表示)）。色や廃止の印などの残りは、同じ節の「まだ実装していないもの」にある。
 
 本実装で次を行う（方針の正はdocs。Figmaは参考。大きなズレだけ照合し、細部のピクセル一致は追わない。[UI・UX設計のデザイン資料と実装](../design/ui-ux.md#デザイン資料と実装)）。
 
@@ -485,7 +489,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| 本文のパーツの残り | コード | 枠線ブロック、リンクカード、廃止の印、画像の拡大、空の `alt` の警告（[記事本文の表示](#記事本文の表示)） |
+| 本文のパーツの残り | コード | 枠線の色と記事の書き直し、廃止の印、画像の拡大、空の `alt` の警告（[記事本文の表示](#記事本文の表示)）。枠線の検査・`div` 変換とリンクカードは実装済み |
 | 本文のCSS（表・見出し・リスト・画像） | コード | `prose` は効いていない。色は未決 |
 | 記事ページのデザイン | 決める | 重要ブロックの並び、「更新日時点の情報です」の注意書きの文言と置き場所 |
 | front matterの `youtube` の廃止 | コード | `schema.ts` と、記事3本の書き直し |
