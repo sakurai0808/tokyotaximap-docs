@@ -106,6 +106,7 @@ article p > img {
   max-width: 100%; /* はみ出さないように */
   height: auto;
   margin: 0 auto;
+  cursor: zoom-in;
 }
 
 article figcaption {
