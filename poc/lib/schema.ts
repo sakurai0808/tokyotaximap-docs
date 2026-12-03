@@ -65,18 +65,37 @@ const baseSchema = z.object({
       "YouTubeの動画IDは11文字の英数字・_・-で書きます。URLではないことに注意してください",
     )
     .optional(),
+  status: z.literal("廃止").optional(), // 文字列の中で"廃止"だけを許す
+  abolishedAt: z
+    .string()
+    .regex(
+      /^\d{4}-\d{2}$/,
+      "abolishedAtはYYYY-MMの形で書いてください(例: 2025-04)",
+    )
+    .optional(),
 });
 
-export const articleSchema = z.discriminatedUnion("pinmap", [
-  // pinmapの値によって使うルールを決める
-  baseSchema.extend({
-    pinmap: z.literal(true),
-    location: z.object({ lat: z.number(), lng: z.number() }),
-    summary: z.string().min(1),
-  }),
-  baseSchema.extend({
-    pinmap: z.literal(false),
-  }),
-]);
+export const articleSchema = z
+  .discriminatedUnion("pinmap", [
+    // pinmapの値によって使うルールを決める
+    baseSchema.extend({
+      pinmap: z.literal(true),
+      location: z.object({ lat: z.number(), lng: z.number() }),
+      summary: z.string().min(1),
+    }),
+    baseSchema.extend({
+      pinmap: z.literal(false),
+    }),
+  ])
+  .superRefine((data, ctx) => {
+    if (data.status === "廃止" && !data.abolishedAt) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          "statusが「廃止」のときは、abolishedAt(YYYY-MM)も書いてください",
+        path: ["abolishedAt"],
+      });
+    }
+  });
 
 export type ArticleFrontMatter = z.infer<typeof articleSchema>;
