@@ -42,6 +42,10 @@ article h3 {
   padding-bottom: 0.5em;
 }
 
+article p {
+  margin-bottom: 1em;
+}
+
 /* 通常リンク */
 article a {
   color: #0072b2;
