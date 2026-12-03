@@ -47,6 +47,7 @@ export type ArticleSummary = {
   category: string;
   updatedAt: string;
   thumbnail: string;
+  status?: "廃止";
 };
 
 // 記事を読み込み、型が合っていなければビルドを中止する。frontMatterの作成
@@ -86,6 +87,7 @@ function toArticleSummary(
     category: frontMatter.category,
     updatedAt: frontMatter.updatedAt,
     thumbnail: frontMatter.thumbnail,
+    status: frontMatter.status,
   };
 }
 
