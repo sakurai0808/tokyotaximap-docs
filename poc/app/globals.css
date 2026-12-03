@@ -74,6 +74,26 @@ article li > ol {
   margin-bottom: 0;
 }
 
+/*-- 表 --*/
+article table {
+  width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse; /* 線を重ねて一重にする。(TailwindのPreflightですでにされているが) */
+}
+
+article th,
+article td {
+  border: 1px solid #e5e5e5;
+  padding: 1em 1.25em;
+  text-align: left; /* 現時点ではFigmaと違うところ。左寄せにする */
+  vertical-align: top;
+}
+
+article th {
+  font-weight: bold;
+  background-color: #f3f5f7;
+}
+
 /* 通常リンク */
 article a {
   color: #0072b2;
