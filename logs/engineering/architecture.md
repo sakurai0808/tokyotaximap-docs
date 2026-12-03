@@ -7622,3 +7622,66 @@ Agentが書いた変更: docs（`ui-ux.md`）、このログ
 - 本文CSSの残り（見出し・リスト・表・画像など。`@tailwindcss/typography` は未導入）
 - 個別記事まわり: 画像の拡大、空の `alt` の警告、`youtube` front matter の廃止
 - 未決: PC記事カードの多列（3列など）の採否、重要事項の見出し名、枠の色の本決め、廃止記事の一覧並び
+
+## 日時:2026-12-04 07:07 JST
+
+## 依頼者の発言
+
+```
+1で（本文CSSは手書き）。Ask案内 → 依頼者が実装。
+h2はFigmaどおり左縦線。こんなかんじが見栄えよい。
+リスト: Preflightで・が消えていた → list-style を戻す。
+表いこう。paddingはFigmaに合わせて余裕多め。
+画像いきましょう。キャプション付きの画像も about-route-c1 を全て直した。
+ナイスです。いい感じ。
+1いきましょう。コミットはしてあるので、docs、ログお願いします
+```
+
+## 回答
+
+- `@tailwindcss/typography` は入れず、`article …` に手書き（学習・既存の枠線CSSと同じ方針）
+- h2左線は `border-left`（Figmaのプライマリー `#95C7EC`）
+- リスト記号が出ないのは Tailwind Preflight の `list-style: none`。`disc` / `decimal` を明示して戻す
+- 表は content-modelどおり左寄せ（Figma中央とは違う）。セル余白は余裕多めで仮
+- 画像は `max-width: 100%`・中央。キャプションは `![alt](src "…")` → `figcaption`
+
+## 決定
+
+- 本文CSSは手書きで仮決定（2026-12-04）。色・余白の本決めは後
+- h2: 左縦線 `#95c7ec`。h3: 下線同色
+- 表: 左寄せ・余白多め（仮）
+- キャプションのMarkdown記法は従来どおり（試験版 `about-route-c1` に実例を増やした）
+
+## 実装
+
+依頼者が書いた変更（Agentはコード・記事を書いていない。依頼者がコミット済み）:
+
+- `poc/app/globals.css`: 見出し・段落・リスト・表・画像／`figcaption`（`e1fa85e`〜`9c51a44` など）
+- `poc/content/articles/about-route-c1.md`: キャプション付き画像に直す（`653a232`。手直し記事は変換で上書きしない）
+- `poc/content/articles/azabu-area.md`: 軽い本文調整（同コミット）
+
+Agentが書いた変更: docs（`ui-ux.md`、`architecture.md`、`content-model.md`）、このログ
+
+## 学んだこと
+
+- Tailwind Preflight は `ul`/`ol` の記号を消す。本文で使うなら自分で戻す
+- `border-collapse: collapse` は Preflight 済みでも、意図を残すために再宣言してよい
+- 画像キャプションは Markdown の title（`"…"`）。表示は `rehypeFigure` が `figcaption` にする
+
+## つまずいた点
+
+- リストに `padding-left` だけ足しても・が出ない（先に `list-style-type` が必要）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| h2左線・h3下線 | 依頼者が見栄えOK |
+| リストの disc／余白 | 依頼者がOK |
+| 表（azabu-area など） | 依頼者がOK（余白多め） |
+| 画像＋キャプション（about-route-c1） | 依頼者が「いい感じ」・キャプション10本前後を付与 |
+
+## 次のステップ
+
+- 画像の拡大、空の `alt` の警告、`youtube` front matter の廃止
+- 未決: PC記事カードの多列、重要事項の見出し名、色の本決め、廃止記事の一覧並び、`prose` クラスの整理

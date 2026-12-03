@@ -209,3 +209,16 @@ Figmaの書き出しでは「エリアから探す」が左サイドバーのみ
 - **バッジ**: 枠線は1px。余白は横1em・縦0.5em（Figmaでは14pxの文字で横14px・縦7px。バッジは84×38px）
 - **検討（未決・2026-12-04）**: PCで1列のカードが横に広がり、画面を占有しすぎる印象がある。ICS MEDIA や [阪神高速お役立ちマガジン アレこれ!](../references.md#ブログ記事) のように、PCではカードを横に3つ並べる案も検討価値あり。採用するなら、SPは縦1列のまま／PCはグリッド（例: 3列）への切り替えと、カード内レイアウト（縦積み寄りか、いまの画像左・文字右か）を決める
 - **未決（後回し）**: 日付の前の鉛筆アイコン（FontAwesome）、バッジの色、文字の色、PCの多列レイアウトの採否。廃止の印は実装済み（一覧は `faTriangleExclamation`、記事ページは年月の注意枠。並びは未決。[コンテンツモデル](content-model.md#廃止された出入口の記事)）
+
+### 記事本文の見た目（2026-12-04・仮）
+
+`@tailwindcss/typography` は入れず、`poc/app/globals.css` の `article …` に手書きする（`[slug]/page.tsx` の `prose` クラスは未使用のまま）。単位は [数値の単位](#数値の単位2026-11-27決定2026-11-28改定) に従う。
+
+- **行間**: `article` 全体で `line-height: 1.7`
+- **h2**: `1.5rem`・太字。左にプライマリー色の縦線（`border-left: 3px solid #95c7ec`。FigmaのSP見出しにならう）。`padding-left: 0.5em`
+- **h3**: `1.25rem`・太字。下線（`border-bottom: 1px solid #95c7ec`）
+- **段落**: `margin-bottom: 1em`
+- **リスト**: Tailwind Preflight が `list-style: none` にするため、`ul` は `disc`、`ol` は `decimal` を明示。`padding-left: 1.5em`。入れ子の余白も仮で指定
+- **表**: 幅100%。セルは左寄せ（[コンテンツモデル](content-model.md#表)。Figmaの中央寄せとは違う）。枠線 `#e5e5e5`、セル余白は余裕多め（`1em 1.25em`）。`th` は太字＋薄い背景 `#f3f5f7`
+- **画像**: `figure` 中央寄せ。`max-width: 100%` ではみ出さない。小さい画像は元サイズのまま中央。`figcaption` は一段小さく・灰色（`#52525b`）。書き方は `![alt](src "キャプション")`（[コンテンツモデル](content-model.md#画像)）。試験版では `about-route-c1` にキャプションを付けた
+- **まだ**: 画像の拡大（クリック）。色の本決め（縦線の `#95C7EC` も含む）
