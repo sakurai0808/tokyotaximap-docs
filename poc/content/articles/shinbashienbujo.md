@@ -16,13 +16,15 @@ location:
 summary: 車寄せはありません。
 ---
 
-## 住所
+## 重要事項
 
+:::block[住所]{type=plain}
 東京都中央区銀座6-18-2
+:::
 
-## 車寄せ
-
+:::block[車寄せ]{type=important}
 なし
+:::
 
 ## 基本事項
 
