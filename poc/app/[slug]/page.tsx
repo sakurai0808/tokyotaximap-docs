@@ -22,10 +22,20 @@ export default async function ArticlePage({ params }: PageProps) {
     notFound();
   }
 
+  // 廃止済みの記事用のラベルを作成する
+  let abolishedLabel: string | null = null;
+  if (article.status === "廃止" && article.abolishedAt) {
+    const [year, month] = article.abolishedAt.split("-"); // "-"で分ける
+    abolishedLabel = `${year}年${Number(month)}月に廃止`;
+  }
+
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
       {/* Pagefindが索引する範囲(pagefindはHTMLを探索する) */}
       <div data-pagefind-body>
+        {abolishedLabel && (
+          <p className="abolished-alert mb-4">{abolishedLabel}</p>
+        )}
         <h1 className="mb-4 text-3xl font-bold">{article.title}</h1>
 
         {article.keywords.length > 0 && (
