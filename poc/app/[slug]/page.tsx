@@ -2,6 +2,7 @@
 
 import { notFound } from "next/navigation";
 import { getAllSlugs, getArticleBySlug } from "@/lib/articles"; // articles.tsから機能をインポート
+import ArticleBody from "../components/ArticleBody";
 
 // 受け取るpropsの形
 type PageProps = {
@@ -69,10 +70,7 @@ export default async function ArticlePage({ params }: PageProps) {
             className="mb-8 aspect-video w-full"
           ></iframe>
         )}
-        <article
-          className="prose prose-zinc max-w-none"
-          dangerouslySetInnerHTML={{ __html: article.contentHtml }} // remarkが作ったHTML文字列を埋め込む
-        />
+        <ArticleBody html={article.contentHtml} />
       </div>
     </main>
   );
