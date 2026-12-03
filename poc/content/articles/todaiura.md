@@ -16,13 +16,15 @@ location:
 summary: 右左折は全方向で可能です。富ヶ谷の方向から進んだ場合はUターンが可能です。
 ---
 
-## 右左折について
+## 重要事項
 
+:::block[右左折について]{type=important}
 全方向で可能
+:::
 
-## 交差する主な通り
-
+:::block[交差する主な通り]{type=reference}
 [山手通り](/yamate-street-shibuya-meguro/)
+:::
 
 ## 基本事項
 

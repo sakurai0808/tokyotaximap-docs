@@ -16,13 +16,15 @@ location:
 summary: 日中は8~20時で右折禁止です。ただし愛宕下通りを新橋方向から、桜田通りを飯倉の方向から進んだ場合を除きます。
 ---
 
-## 右左折について
+## 重要事項
 
+:::block[右左折について]{type=important}
 8~20時でほとんどが右折禁止です。外苑東通りのバイパスを[日比谷通り](/hibiya-street_minatoku/)の方向から進んだ場合、[桜田通り](/sakurada-streetchiyodaminato/)、[愛宕下通り](/atagoshita-street/)どちらへも右折はできません。愛宕下通りを新橋方面から来る、または桜田通りを飯倉方向から来た場合、全方向へ進行することができます。
+:::
 
-## 交差する主な通り
-
+:::block[交差する主な通り]{type=reference}
 [外苑東通り(バイパス)](/gaienhigashi-street-bypass/)、[桜田通り](/sakurada-streetchiyodaminato/)、[愛宕下通り](/atagoshita-street/)
+:::
 
 ## 基本事項
 

@@ -16,13 +16,15 @@ location:
 summary: 山手通りと井の頭通りの交差点です。
 ---
 
-## 右左折について
+## 重要事項
 
+:::block[右左折について]{type=important}
 全方向で可能
+:::
 
-## 交差する主な通り
-
+:::block[交差する主な通り]{type=reference}
 [山手通り](/yamate-street-shibuya-meguro/)、[井の頭通り](/inokashira-street-shibuya-setagaya/)
+:::
 
 ## 基本事項
 
