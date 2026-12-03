@@ -121,7 +121,7 @@ function prepareHtml(
   html = html.replace(/<div class="vk_balloon_icon">[\s\S]*?<\/div>/g, "");
 
   // 廃止された出入口の注意（VK Blocks の alert）は、本文から外し、front matter に書く
-  // 決め（2026-11-27）: status: 廃止、pinmap: false（ピンから外す）、abolishedAt: YYYY-MM（年月）。タイトルの【※廃止済み】は残す
+  // 決め（2026-11-27）: status: 廃止、pinmap: false（ピンから外す）、abolishedAt: YYYY-MM（年月）。タイトルは【廃止済み】（2026-12-03。以前の【※廃止済み】から※を外す）
   let status: string | undefined;
   let abolishedAt: string | undefined;
   html = html.replace(/<div class="wp-block-vk-blocks-alert[^"]*">([\s\S]*?)<\/div>/g, (whole, inner: string) => {

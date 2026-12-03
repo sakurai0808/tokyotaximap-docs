@@ -7494,3 +7494,71 @@ Agentが書いた変更: docs（`content-model.md`、`architecture.md`）と、�
 
 - 残り（個別記事の表示）: 廃止の印、画像の拡大、空の `alt` の警告、表・見出し・リスト・画像のCSS、`youtube` front matter の廃止
 - 未決: 重要事項の見出しの名前、カテゴリごとの枠の一覧、枠線・マーカー・文字の色の本決め
+
+## 日時:2026-12-03 19:55 JST
+
+## 依頼者の発言
+
+```
+うし、廃止の印についてやりますか。
+仮のバッジで始めてよいです。Zennのmessage alertのイメージかな。ステップ1、お願いします。
+…（schema・superRefine・記事ページ・CSS・一覧）
+うーんやっぱりタイトルにすでに 廃止済み の文言をいれているからなんかおかしいな。FontAwesomeにしようかなあ。
+お、 faTriangleExclamation（注意） が今のとこいい気がする。一覧だけアイコン印にしよう。
+試し用のmdも残しておきます。
+また、アイコンを導入したので【※廃止済み】と書いていたのを【廃止済み】と書くことにしました。
+それも合わせてdocs、ログの更新、さらにコミットをお願いします。
+```
+
+## 回答
+
+- 廃止の印は、schema → 記事ページの年月表示 → 一覧の印、の順で実装した
+- 一覧で文字の「廃止」バッジは、タイトルの【廃止済み】と二重になるのでやめた
+- 一覧は Font Awesome の注意アイコン（`faTriangleExclamation`）だけにする
+- 検索はタイトルに任せ、追加の印は出さない
+- 試し記事 `dobashi-entrance` は試験版に残す
+
+## 決定
+
+- 記事ページ: 「YYYY年M月に廃止」の注意枠（仮。Zennのalert寄り）
+- 一覧: `faTriangleExclamation`（赤 `#dc3545`）。`aria-label="廃止"`。`FontAwesomeIcon` の `title` は非推奨のため使わない
+- タイトル表記: 【廃止済み】（【※廃止済み】から※を外す。2026-12-03）
+- `status: 廃止` のときは `abolishedAt` 必須・`pinmap: false`（Zodの `superRefine`）
+
+## 実装
+
+依頼者が書いた変更（Agentはコードを書いていない）:
+
+- `poc/lib/schema.ts`: `status` / `abolishedAt` と `superRefine`（`0c56ce1`〜`0266a9a`）
+- `poc/app/[slug]/page.tsx`: 年月ラベル（`c033375`）
+- `poc/app/globals.css`: `.abolished-alert` / `.abolished-badge`（`3c7d4f1`、`d24f873`）
+- `poc/lib/articles.ts`: `ArticleSummary.status`（`c081d38`）
+- `poc/app/components/ArticleCard.tsx`: `faTriangleExclamation`（`4ebc158`）
+- `poc/content/articles/dobashi-entrance.md`: 試し記事（タイトルは【廃止済み】）。残す
+
+Agentが書いた変更: docs（`content-model.md`、`architecture.md`、`ui-ux.md`）、このログ、試し記事の追加コミット
+
+## 学んだこと
+
+- `superRefine` では、条件を `if` で見てから `ctx.addIssue` する。`code` は `"custom"` で、条件式を書かない
+- タイトルにすでに「廃止済み」があるとき、一覧でもう一度「廃止」と書くとおかしい。印はアイコンに分けるとよい
+- Font Awesome の `title` プロパティは非推奨（打ち消し線）。`aria-label` や外側の `span` の `title` を使う
+
+## つまずいた点
+
+- 最初の `superRefine` で、条件を `code` に書いてしまい、常にエラーになる形になっていた。直して確認した
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| `abolishedAt` なし | Zodのエラー文が出る |
+| `/dobashi-entrance/` の年月注意枠 | 依頼者が確認 |
+| 注意枠のCSS | 見栄えOK |
+| ジャンル一覧の注意アイコン | 依頼者が確認 |
+
+## 次のステップ
+
+- 残り（個別記事の表示）: 画像の拡大、空の `alt` の警告、表・見出し・リスト・画像のCSS、`youtube` front matter の廃止
+- 未決: 重要事項の見出しの名前、カテゴリごとの枠の一覧、色の本決め、廃止記事の一覧での並び
+- 別メモ: Cloudflareは新規をWorkers推奨（Pagesは新機能追加なし）。docsへの追記は後で
