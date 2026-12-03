@@ -20,6 +20,28 @@ body {
 
 /**** 記事内のCSS ****/
 
+/*-- 見出し・段落 --*/
+
+article {
+  line-height: 1.7;
+}
+
+article h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5em;
+  border-left: 3px solid #95c7ec;
+  padding-left: 0.5em;
+}
+
+article h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1em;
+  border-bottom: 1px solid #95c7ec;
+  padding-bottom: 0.5em;
+}
+
 /* 通常リンク */
 article a {
   color: #0072b2;
