@@ -105,3 +105,9 @@ article .block-plain > p:first-child {
   font-weight: bold;
   line-height: 1.7;
 }
+
+/* バッジ */
+.abolished-badge {
+  color: #dc3545;
+  vertical-align: -0.2em;
+}

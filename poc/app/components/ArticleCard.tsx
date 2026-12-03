@@ -27,7 +27,6 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
               icon={faTriangleExclamation}
               className="abolished-badge"
               aria-label="廃止"
-              title="廃止"
             />
           )}
           {article.title}
