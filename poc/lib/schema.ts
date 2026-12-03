@@ -96,6 +96,22 @@ export const articleSchema = z
         path: ["abolishedAt"],
       });
     }
+
+    if (data.abolishedAt && data.status !== "廃止") {
+      ctx.addIssue({
+        code: "custom",
+        message: "abolishedAtを書くときは、status: 廃止も書いてください",
+        path: ["status"],
+      });
+    }
+
+    if (data.status === "廃止" && data.pinmap !== false) {
+      ctx.addIssue({
+        code: "custom",
+        message: "statusが「廃止」のときは、pinmap: falseにしてください",
+        path: ["pinmap"],
+      });
+    }
   });
 
 export type ArticleFrontMatter = z.infer<typeof articleSchema>;
