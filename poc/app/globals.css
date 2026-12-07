@@ -29,7 +29,8 @@ article {
 article h2 {
   font-size: 1.5rem;
   font-weight: bold;
-  margin-bottom: 1em;
+  margin-top: 1.75em; /* 追加：節の切れ目 */
+  margin-bottom: 0.75em; /* 1em → 少し締める（直後のリスト／表用） */
   border-left: 3px solid #95c7ec;
   padding-left: 0.5em;
 }
@@ -37,9 +38,16 @@ article h2 {
 article h3 {
   font-size: 1.25rem;
   font-weight: bold;
-  margin-bottom: 1em;
+  margin-top: 1.4em; /* 追加：h2より少し弱く */
+  margin-bottom: 0.75em;
   border-bottom: 1px solid #95c7ec;
   padding-bottom: 0.5em;
+}
+
+/* 本文の先頭が見出しのとき、上が空きすぎないように */
+article > h2:first-child,
+article > h3:first-child {
+  margin-top: 0;
 }
 
 article p {
