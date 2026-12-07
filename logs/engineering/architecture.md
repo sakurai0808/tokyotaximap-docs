@@ -7685,3 +7685,60 @@ Agentが書いた変更: docs（`ui-ux.md`、`architecture.md`、`content-model.
 
 - 画像の拡大、空の `alt` の警告、`youtube` front matter の廃止
 - 未決: PC記事カードの多列、重要事項の見出し名、色の本決め、廃止記事の一覧並び、`prose` クラスの整理
+
+## 日時:2026-12-08 06:40 JST
+
+## 依頼者の発言
+
+```
+画像拡大、やりますか。→ 自前(1)で進む（lightboxライブラリは後で再検討可）。
+SiteHeaderを参考に ArticleBody を実装。onClick の = と => を混同してつまずいたが修正。
+表示崩れず確認できました。
+1.おねがいします（コミットは済み → docs、ログ）
+```
+
+## 回答
+
+- 要件は「クリックで大きく」。Markdownは変えず表示側。まず自前で十分（学習・検索モーダルと同型）
+- 本文は HTML 文字列なので Client Component でクリック委譲する
+- `figure` 内の `img` だけ対象（サムネ・リンクカードは外）
+- `onClick={(e) => e.stopPropagation()}` が正しい。`(e = e.stopPropagation())` は代入で壊れる
+- `no-img-element` 警告は保存改変の原因ではない。静的書き出し＋自前WebPなら当面 `<img>` でよい
+
+## 決定
+
+- 画像拡大は自前の仮実装（ライブラリは使わない。本実装で体験を詰めるときに再検討可）
+- 閉じ方: 幕・閉じる・Esc（検索モーダルと同じ）
+
+## 実装
+
+依頼者が書いた変更（Agentはコードを書いていない。依頼者がコミット・プッシュ済み）:
+
+- `poc/app/components/ArticleBody.tsx`: 拡大UI（`054f168`）
+- `poc/app/[slug]/page.tsx`: `ArticleBody` を使う（`0fb18c0`。コミット順メモあり）
+- `poc/app/globals.css`: `cursor: zoom-in`（`0bcc948`）
+
+Agentが書いた変更: docs（`ui-ux.md`、`architecture.md`、`content-model.md`）、このログ
+
+## 学んだこと
+
+- イベント委譲: 親の `onClick` で `e.target` を見て画像だけ扱う
+- `stopPropagation` で子のクリックが親（幕）に伝わらないようにする
+- 矢印関数は `=>`。`=` は代入
+
+## つまずいた点
+
+- `onClick={(e = e.stopPropagation())}` と書いてしまい、直しても保存でおかしく見えた（警告 `no-img-element` とは無関係）
+- `max-h-[90vh]` の `]` 欠け
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| 本文画像の拡大・閉じる | 依頼者が確認（表示崩れなし） |
+| サムネが拡大されないこと | 構造上対象外（`<article>` / `figure` 外） |
+
+## 次のステップ
+
+- 空の `alt` の警告、`youtube` front matter の廃止
+- 未決: 拡大時キャプション、PC記事カードの多列、重要事項の見出し名、色の本決め、廃止記事の一覧並び
