@@ -58,13 +58,6 @@ const baseSchema = z.object({
   updatedAt: dateSchema,
   tags: z.array(z.string()),
   thumbnail: z.string(),
-  youtube: z
-    .string()
-    .regex(
-      /^[A-Za-z0-9_-]{11}$/,
-      "YouTubeの動画IDは11文字の英数字・_・-で書きます。URLではないことに注意してください",
-    )
-    .optional(),
   status: z.literal("廃止").optional(), // 文字列の中で"廃止"だけを許す
   abolishedAt: z
     .string()
