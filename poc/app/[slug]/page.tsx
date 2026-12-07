@@ -59,17 +59,6 @@ export default async function ArticlePage({ params }: PageProps) {
           alt={article.title}
           className="mb-8 w-full"
         />
-        {article.youtube && (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${article.youtube}`}
-            title={`${article.title}の動画`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="mb-8 aspect-video w-full"
-          ></iframe>
-        )}
         <ArticleBody html={article.contentHtml} />
       </div>
     </main>
