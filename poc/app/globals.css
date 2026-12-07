@@ -137,6 +137,17 @@ article a[target="_blank"]::after {
   margin-left: 0.2em;
 }
 
+/* iframe(YouTube/Googleマップ) */
+article iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16/ 9;
+  height: auto;
+  border: 0;
+  margin: 0 0 2em;
+}
+
 /*---- タクマップ特別デザイン ----*/
 
 /*-- リンクカード(サイト内記事への段落リンク) ※通常リンクの上書きが必要 --*/
@@ -149,6 +160,7 @@ article a.link-card {
   text-decoration: none;
   border: 1px solid #e5e5e5;
   padding: 0.75em;
+  margin: 0 0 1.5em;
 }
 
 article a.link-card img {
@@ -169,7 +181,7 @@ article a.link-card span {
 article .block-important,
 article .block-reference,
 article .block-plain {
-  margin: 1em 0;
+  margin: 1.5em 0;
   padding: 0.75em 1em;
   border: 1px solid #e5e5e5;
   border-left-width: 4px;
