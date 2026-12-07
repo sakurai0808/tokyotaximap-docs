@@ -54,7 +54,7 @@ PoCでは **Zod** で実装した（`poc/lib/schema.ts`）。
 - 条件付きキーは `pinmap` を識別子とする `z.discriminatedUnion` で表す。`pinmap: true` なら `location`・`summary` が必須、`false` なら持たない
 - 日付はYAMLパーサーが `Date` として渡すため、`Date` として検証し `YYYY-MM-DD` の文字列に変換する
 - 検証に失敗したらビルドを止める。エラーには記事のファイル名と違反したキーを表示する
-- `youtube` は動画IDだけを書き、`z.string().regex(/^[A-Za-z0-9_-]{11}$/, "…").optional()` で形を確かめる。URLを書くとビルドが止まる。`^`・`$` がないと、URLの中の11文字に当たって通ってしまう
+- （削除済み・2026-12-08）以前は `youtube` に動画IDだけを書き、`z.string().regex(/^[A-Za-z0-9_-]{11}$/…).optional()` で確かめていた。いまは front matter に持たず、本文の単独行URL＋`rehypeYouTube` だけにする
 - front matterの `slug` とファイル名（`{slug}.md`）が一致しなければビルドを止める。URLはファイル名から作るので、一致を確かめないとfront matterの `slug` の間違いに気づけない。エラーにはファイル名とfront matterの値を表示する。Zodの検証の後に確かめる（検証前の値は型が `any` のため）
 - `slug` が `area`・`search`・`pagefind`・`404` のどれかならビルドを止める（`poc/lib/articles.ts` の `reservedSlugs`）。記事とほかのページが同じURLを作ろうとしても、ビルドはエラーにならず、片方だけが書き出される（`slug: search` の実験では検索ページが残り、記事はURLでも検索でも見つからなくなった）。一覧は `as const` を付けない `string[]` にする（付けると `reservedSlugs.includes(slug)` に `string` を渡せず、TypeScriptのエラーになる）
 - `slug` の1文字目は英小文字か数字、2文字目からは英小文字・数字・アンダースコア・ハイフン。1文字以上（`z.string().regex(/^[a-z0-9][a-z0-9_-]*$/, "…")`）。大文字・空のslug・`_` や `-` で始まるslugはZodの検証でビルドを止める
@@ -282,20 +282,15 @@ OpenStreetMapの標準タイルは、react-leafletの `LayersControl` で切り�
 
 ### YouTube
 
-front matterの `youtube` には動画IDだけを書く（URLは書かない）。動画は1記事に1本までで本数も限られるため、URLからIDを切り出す手間より、形がはっきりしていて検証しやすいことを優先した。URLはいくつもの形（`watch?v=…`、`youtu.be/…`、`shorts/…`、`&t=30s` など）があり、IDを取り出すコードの間違いがエラーにならない間違いになりやすい。
+本文に YouTube のURLを単独行で書き、`rehypeYouTube` が `iframe` にする（2026-11-29実装。書き方は [コンテンツモデル](../design/content-model.md#動画youtube)）。位置は記事ごとに本文の好きなところ（上部寄りがよい。[UI・UX設計](../design/ui-ux.md#基本方針)）。
 
-記事ページ（PoC: `poc/app/[slug]/page.tsx`）では、`youtube` があるときだけ `<iframe>` を出す（`{article.youtube && (…)}`）。ない記事では何も出さず、空いた場所もできない。PoCでは日付 → `thumbnail` →（あれば）YouTube → 本文の順（本実装では重要ブロックとの並びを決める。[UI・UX設計](../design/ui-ux.md#基本方針)）。
+front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schema.ts` から削除し、記事ページの `{article.youtube && (…)}` も削除した。試験版で使っていた3本（`about-route-c1`、`tokyostation-yaesu`、`tokyostation-marunouchi`）は本文に `https://youtu.be/…` を移した。
 
-- `src`: `https://www.youtube-nocookie.com/embed/{ID}`（再生するまでYouTubeのCookieを置かない版）
-- `title`: `{記事のタイトル}の動画`（画面読み上げ用）
-- `allow`: YouTubeの標準の埋め込みコードと同じ（`accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share`）。区切りの `;` が抜けたり余分な文字が入ったりしても、ブラウザはエラーを出さずにその機能を無視する
-- `allowFullScreen`、`loading="lazy"`（画面に近づくまで読み込まない）
-- `referrerPolicy="strict-origin-when-cross-origin"`（YouTubeの標準の埋め込みコードと同じ。リファラーがないとYouTube側でエラーになる場合がある）
-- 大きさは `aspect-video w-full`（横幅いっぱい、16:9）
+埋め込みの属性（`rehypeYouTube`）:
 
-dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生を確認済み。
-
-本文の単独行のURLから `iframe` にする方式も実装した（2026-11-29。[記事本文の表示](#記事本文の表示)）。front matterの `youtube` は廃止予定のため、今は2つの方式が並んでいる（記事3本が `youtube` を使っている）。
+- `src`: `https://www.youtube-nocookie.com/embed/{ID}`
+- `title`: 「YouTube動画」に固定（プラグインから記事タイトルが見えないため）
+- `allow` / `allowFullScreen` / `loading="lazy"` / `referrerPolicy="strict-origin-when-cross-origin"`（詳細は [記事本文の表示](#記事本文の表示) の表）
 
 ### 記事本文の表示
 
@@ -356,7 +351,6 @@ dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生�
 
 まだ実装していないもの（記事のパーツの決めのうち）:
 
-- front matterの `youtube` の廃止（`schema.ts` と、記事3本の書き直し）
 - 色の本決め（枠線の色・h2左線の `#95C7EC` は仮。マーカー・文字・枠線の最終値は、全体デザインで決める）
 
 ### エリアから探す
@@ -457,13 +451,13 @@ WebPだけにした理由（Google Analytics、2026-08-16〜11-13の90日、「�
 | WebPファイル | 348（`poc/public/images/articles/`） |
 | PoCの `thumbnail` | 5本とも `/images/articles/{slug}/1.webp` に合わせた |
 
-ローカルのdev（`http://localhost:3001`）で、PoCの5本の `1.webp` が `200` / `image/webp` で届くことを確かめた。記事ページ（`poc/app/[slug]/page.tsx`）では、日付の下・YouTubeの上に `<img src={article.thumbnail} …>` で表示する（2026-11-15。`next/image` は使っていない。`public` 配下なのでパスはそのまま。本番ドメインを付けない）。
+ローカルのdev（`http://localhost:3001`）で、PoCの5本の `1.webp` が `200` / `image/webp` で届くことを確かめた。記事ページ（`poc/app/[slug]/page.tsx`）では、日付の下・本文の前に `<img src={article.thumbnail} …>` で表示する（2026-11-15。以前は YouTube iframe の上だったが、動画は本文側へ移した。`next/image` は使っていない。`public` 配下なのでパスはそのまま。本番ドメインを付けない）。
 
 ## 次のステップ
 
 PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zodでのスキーマ検証（`slug` の形、`slug` とファイル名の一致、使えない `slug` を含む）、サジェストUI、検索結果の一覧（Pagefind JS API + 自前UI）、ピンマップ（地理院タイル、自前のピン、ポップアップ、カテゴリの絞り込み、クラスタリング）、記事ページへのYouTubeの埋め込み、共通ヘッダーの検索モーダル、トップのジャンルから探す／エリアから探す（`/area/{英字}/` 含む）まで確認した。このときの記事は5本（施設、主要駅、抜け道・定番ルート、交差点が `pinmap: true`、幹線道路が `pinmap: false`。主要駅の `tokyostation-yaesu` に `youtube` あり）。最後に残っていたPagefindの日本語の区切り方と一致のきまりも調べ（[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）、技術検証を締めくくった。
 
-その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査・`div`・仮の色）・リンクカード・廃止の印、本文の見た目CSS仮（見出し・リスト・表・画像。2026-12-04）、画像の拡大仮・空の `alt` 警告（2026-12-08）まで実装した（[記事本文の表示](#記事本文の表示)）。試験版のうち旧見出しがあった記事は、`## 重要事項` の枠に書き直した（2026-12-03）。`youtube` front matter 廃止などの残りは、同じ節の「まだ実装していないもの」にある。
+その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査・`div`・仮の色）・リンクカード・廃止の印、本文の見た目CSS仮（見出し・リスト・表・画像。2026-12-04）、画像の拡大仮・空の `alt` 警告・`youtube` front matter 廃止（2026-12-08）まで実装した（[記事本文の表示](#記事本文の表示)）。試験版のうち旧見出しがあった記事は、`## 重要事項` の枠に書き直した（2026-12-03）。色の本決めなどの残りは、同じ節の「まだ実装していないもの」にある。
 
 本実装で次を行う（方針の正はdocs。Figmaは参考。大きなズレだけ照合し、細部のピクセル一致は追わない。[UI・UX設計のデザイン資料と実装](../design/ui-ux.md#デザイン資料と実装)）。
 
@@ -493,10 +487,9 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| 本文のパーツの残り | コード | [記事本文の表示](#記事本文の表示)の残り（`youtube` front matter の廃止など）。枠線・リンクカード・廃止の印、試験版の枠への書き直し、本文CSS、画像の拡大、空の `alt` 警告は済み |
+| 本文のパーツの残り | コード | 記事パーツの表示まわりは一通り済み（[記事本文の表示](#記事本文の表示)）。色の本決め・拡大時キャプションなどは未決 |
 | 本文のCSSの仕上げ | 決める／コード | 仮は `globals.css` の手書きで済み（2026-12-04）。色の本決め、余白の本決め、`prose` クラスの整理（入れるか外すか） |
 | 記事ページのデザイン | 決める | 重要ブロックの並び、「更新日時点の情報です」の注意書きの文言と置き場所 |
-| front matterの `youtube` の廃止 | コード | `schema.ts` と、記事3本の書き直し |
 
 **C. 画面・共通部品**
 

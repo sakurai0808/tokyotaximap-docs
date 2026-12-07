@@ -7793,3 +7793,57 @@ Agentが書いた変更: docs（`architecture.md`、`content-model.md`）、こ�
 
 - `youtube` front matter の廃止（schema + 記事3本）
 - 未決: 拡大時キャプション、PC記事カードの多列、重要事項の見出し名、色の本決め、廃止記事の一覧並び
+
+## 日時:2026-12-08 07:30 JST
+
+## 依頼者の発言
+
+```
+いよいよパートのラスト、youtube front matter!
+（Ask案内 → 依頼者が3本＋page＋schemaを実施・確認完了・コミット済み）
+OK、すべて終わりました。確認もすべて完了です。
+1ですね。お願いします（docs／ログ）
+```
+
+## 回答
+
+- 本文に `https://youtu.be/…`（または watch URL）を単独行 → `rehypeYouTube`
+- front matter の `youtube`・ページの固定 iframe・schema を削除
+- 3本まとめて先に直しても、確認できれば問題なし
+
+## 決定
+
+- `youtube` front matter 廃止を実装完了（2026-12-08）
+- 動画は本文URLのみ（Zenn方式）
+
+## 実装
+
+依頼者が書いた変更（コミット済み）:
+
+- 記事3本: FMの `youtube` 削除、本文に `youtu.be`（`21d6681`）
+  - `about-route-c1` / `tokyostation-yaesu` / `tokyostation-marunouchi`
+- `poc/app/[slug]/page.tsx`: YouTube iframe 削除（`65d89c2`）
+- `poc/lib/schema.ts`: `youtube` フィールド削除（`5b1bd1b`）
+
+Agentが書いた変更: docs（`architecture.md`、`content-model.md`、`publishing.md`）、このログ
+
+## 学んだこと
+
+- 2方式並立（FM＋本文）のときは、先に本文へ移してからページの iframe を消すと、二重再生を避けやすい
+- schema から消すと、型としても `article.youtube` が使えなくなる
+
+## つまずいた点
+
+- なし（依頼者側で確認完了）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| 3記事で動画が本文位置に1本 | 依頼者が確認 |
+| FM / page / schema から youtube 削除 | コミット済み |
+
+## 次のステップ
+
+- 記事パーツ表示の大きな残りは一通り完了
+- 未決・後回し: 色の本決め、拡大時キャプション、PC記事カードの多列、重要事項の見出し名、廃止記事の一覧並び、`prose` クラスの整理、本実装の大きい作業

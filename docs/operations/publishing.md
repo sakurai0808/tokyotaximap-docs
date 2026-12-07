@@ -20,7 +20,7 @@
 - 本文を実質更新したら `updatedAt` を進める。
 - 値がない配列項目は空配列で明示する（`keywords: []`, `tags: []`, `city: []`）。
 - `pinmap` は全記事で `true` / `false` を明示する。
-- YouTube動画がない記事は `youtube` キーを省略する。
+- YouTubeは front matter に書かない。動画がある記事は本文にURLを単独行で書く（[コンテンツモデル](../design/content-model.md#動画youtube)）。
 
 ## ファイル配置
 
