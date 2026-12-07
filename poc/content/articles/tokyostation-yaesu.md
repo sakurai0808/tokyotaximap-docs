@@ -63,3 +63,5 @@ https://youtu.be/tBgaVIiAO_o
 バスの発着場が近く、成田空港行きのバスなどにご乗車されるお客様に指定されるケースがあります。
 
 ## 地図(GoogleMap)
+
+https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1109.7128034096243!2d139.76800161873922!3d35.680981301232606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bc65a92dd4b%3A0x88f7b02bba6a95b6!2z5p2x5Lqs6aeF5YWr6YeN5rSy5Lit5aSu5Y-jIOOCv-OCr-OCt-ODvOmZjei7iuWgtA!5e0!3m2!1sja!2sjp!4v1796687368052!5m2!1sja!2sjp
