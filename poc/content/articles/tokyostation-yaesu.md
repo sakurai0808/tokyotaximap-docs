@@ -13,7 +13,6 @@ keywords:
   - 大丸
 tags: [東京駅, 新幹線]
 thumbnail: /images/articles/tokyostation-yaesu/1.webp
-youtube: tBgaVIiAO_o
 pinmap: true
 location:
   lat: 35.68102297837744
@@ -22,6 +21,8 @@ summary: 車寄せ…あり　外堀通りの呉服橋交差点向き、左側�
 ---
 
 ## 重要事項
+
+https://youtu.be/tBgaVIiAO_o
 
 :::block[住所]{type=plain}
 東京都千代田区丸の内1-9-1

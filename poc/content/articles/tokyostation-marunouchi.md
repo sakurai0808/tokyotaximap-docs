@@ -18,10 +18,11 @@ location:
   lat: 35.682378006718054
   lng: 139.7658582036703
 summary: ピンの位置は丸の内北口です。丸の内南口もあり、どちらもJR在来線(成田エクスプレスを含む)の最寄りです。
-youtube: umYPbiQmJJg
 ---
 
 ## 基本事項
+
+https://youtu.be/umYPbiQmJJg
 
 東京駅の**丸の内口**です。
 
