@@ -180,6 +180,27 @@ function rehypeFigure() {
   };
 }
 
+// 画像の空のaltを見つけて警告する(ビルドは止めない)
+function rehypeEmptyAltWarn(options: { slug: string }) {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      if (node.tagName === "img") {
+        const alt = node.properties?.alt;
+        const empty = typeof alt != "string" || alt.trim() === "";
+        if (empty) {
+          const src =
+            typeof node.properties?.src === "string"
+              ? node.properties.src
+              : "(srcなし)";
+          console.warn(`[空のalt]があります。 ${options.slug}.md: ${src}`);
+        }
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
 // 外部リンクにtargetとrelを足す関数
 function rehypeExternalLink() {
   return (tree: MdNode) => {
@@ -395,6 +416,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
         clobberPrefix: "",
       },
     )
+    .use(rehypeEmptyAltWarn, { slug })
     .use(rehypeFigure)
     .use(rehypeExternalLink)
     .use(rehypeYouTube)
