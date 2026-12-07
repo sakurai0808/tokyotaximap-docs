@@ -313,12 +313,13 @@ dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生�
 | 6 | `remark-rehype`（`allowDangerousHtml: true`） | HTMLの木（hast）に変える。本文の生HTMLを捨てない |
 | 7 | `rehype-raw` | 本文の生HTML（`<mark>`、`<br>` など）を、木に取り込む |
 | 8 | `rehype-sanitize` | 安全検査。許可リスト（初期値の `defaultSchema`）にないタグ・属性を消す |
-| 9 | `rehypeFigure`（自作） | 画像だけの段落を `figure` にする |
-| 10 | `rehypeExternalLink`（自作） | 外部リンクに `target` と `rel` を付ける |
-| 11 | `rehypeYouTube`（自作） | YouTubeのURLだけの段落を `iframe` にする |
-| 12 | `rehypeGoogleMap`（自作） | Googleマップの埋め込みURLだけの段落を `iframe` にする |
-| 13 | `rehypeLinkCard`（自作） | サイト内記事へのリンクだけの段落を、リンクカードにする |
-| 14 | `rehype-stringify` | HTMLの文字にする |
+| 9 | `rehypeEmptyAltWarn`（自作） | 空の `alt` を `console.warn` する（ビルドは止めない。`rehypeLinkCard` より前） |
+| 10 | `rehypeFigure`（自作） | 画像だけの段落を `figure` にする |
+| 11 | `rehypeExternalLink`（自作） | 外部リンクに `target` と `rel` を付ける |
+| 12 | `rehypeYouTube`（自作） | YouTubeのURLだけの段落を `iframe` にする |
+| 13 | `rehypeGoogleMap`（自作） | Googleマップの埋め込みURLだけの段落を `iframe` にする |
+| 14 | `rehypeLinkCard`（自作） | サイト内記事へのリンクだけの段落を、リンクカードにする |
+| 15 | `rehype-stringify` | HTMLの文字にする |
 
 - 安全検査の設定は、初期値に2つだけ足す。`mark` タグを許す。`clobberPrefix` を空にする（初期値は `id` に `user-content-` を付けるため、`#見出し` のリンクと合わなくなる）。`br` は初期値で許されている
 - **自作の rehype プラグインは、安全検査（8）の後ろに置く。** `figure`、`figcaption`、`iframe`、`target`、`rel` は許可リストにないので、前に置くと消される。`remarkBlock` は mdast 側なので、安全検査の前に置く。`div` の `className`（`block-…`）は、安全検査の許可リストに足す
@@ -332,6 +333,7 @@ dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生�
 | 黄色マーカー | 本文の `<mark>…</mark>` | 安全設定で許したので、そのまま残る |
 | 改行 | 本文の `<br>` | 初期値で許されているので、そのまま残る |
 | 画像のキャプション | 段落の子が、空白を除いて `img` 1つだけ | `p` を `figure` にする。`title`（`![alt](src "キャプション")` の引用符の部分）が文字列のときだけ、画像の後ろに `figcaption` を足す |
+| 空の `alt` の警告 | `img` の `alt` が無い、または空白だけ | `console.warn`（例: `[空のalt]があります。 {slug}.md: {src}`）。ビルドは止めない（2026-12-08）。リンクカードの `alt: ""` は対象外（`rehypeLinkCard` より前に検査する） |
 | 外部リンク | `a` の `href` が `http` で始まる | `target="_blank"`、`rel="noopener"`。目印の ↗ は、CSS（`poc/app/globals.css` の `article [target="_blank"]::after`）で付ける |
 | YouTube | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.youtube.com/watch?v=` か `https://youtu.be/` で始まる | `iframe`。IDは、`v=` か `youtu.be/` の後ろから、`&` と `?` の手前まで。`src` は `https://www.youtube-nocookie.com/embed/{ID}`、`title` は「YouTube動画」に固定、`allow`、`allowFullScreen`、`loading="lazy"`、`referrerPolicy="strict-origin-when-cross-origin"` |
 | Googleマップ | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.google.com/maps/embed` で始まる | `iframe`。`src` は書かれたURLそのまま、`title` は「Googleマップ」に固定、`loading="lazy"`、`referrerPolicy="no-referrer-when-downgrade"`（Googleの埋め込みコードの標準の値） |
@@ -350,9 +352,10 @@ dev、`npm run build` → `npx pagefind --site out --serve` の両方で再生�
 
 画像の拡大（2026-12-08・仮）: `poc/app/components/ArticleBody.tsx`（`"use client"`）。本文 HTML を受け取り、`article` へのクリック委譲で `figure` 内の `img` だけを開く。開いている画像の `src` / `alt` は `useState`。閉じ方は検索モーダルと同じ（幕・閉じるボタン・Escの `useEffect`）。拡大画像のクリックは `stopPropagation` で幕が閉じないようにする。`[slug]/page.tsx` は `<ArticleBody html={article.contentHtml} />` を使う。見た目の正は [UI・UX設計](../design/ui-ux.md#記事本文の見た目2026-12-04仮)。
 
+空の `alt` の警告（2026-12-08）: `rehypeEmptyAltWarn`（`poc/lib/articles.ts`）。木を歩き、空の `alt` なら `console.warn`（止めない）。`node.children?.forEach(walk)` で再帰する（ルートだけ見ると `img` に届かない）。`rehypeLinkCard` より前に置く。
+
 まだ実装していないもの（記事のパーツの決めのうち）:
 
-- 空の `alt` の警告（ビルドで見つける。方針は「警告」で決定）
 - front matterの `youtube` の廃止（`schema.ts` と、記事3本の書き直し）
 - 色の本決め（枠線の色・h2左線の `#95C7EC` は仮。マーカー・文字・枠線の最終値は、全体デザインで決める）
 
@@ -460,7 +463,7 @@ WebPだけにした理由（Google Analytics、2026-08-16〜11-13の90日、「�
 
 PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zodでのスキーマ検証（`slug` の形、`slug` とファイル名の一致、使えない `slug` を含む）、サジェストUI、検索結果の一覧（Pagefind JS API + 自前UI）、ピンマップ（地理院タイル、自前のピン、ポップアップ、カテゴリの絞り込み、クラスタリング）、記事ページへのYouTubeの埋め込み、共通ヘッダーの検索モーダル、トップのジャンルから探す／エリアから探す（`/area/{英字}/` 含む）まで確認した。このときの記事は5本（施設、主要駅、抜け道・定番ルート、交差点が `pinmap: true`、幹線道路が `pinmap: false`。主要駅の `tokyostation-yaesu` に `youtube` あり）。最後に残っていたPagefindの日本語の区切り方と一致のきまりも調べ（[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）、技術検証を締めくくった。
 
-その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査・`div`・仮の色）・リンクカード・廃止の印、本文の見た目CSS仮（見出し・リスト・表・画像。2026-12-04）、画像の拡大仮（2026-12-08）まで実装した（[記事本文の表示](#記事本文の表示)）。試験版のうち旧見出しがあった記事は、`## 重要事項` の枠に書き直した（2026-12-03）。空の `alt` 警告などの残りは、同じ節の「まだ実装していないもの」にある。
+その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査・`div`・仮の色）・リンクカード・廃止の印、本文の見た目CSS仮（見出し・リスト・表・画像。2026-12-04）、画像の拡大仮・空の `alt` 警告（2026-12-08）まで実装した（[記事本文の表示](#記事本文の表示)）。試験版のうち旧見出しがあった記事は、`## 重要事項` の枠に書き直した（2026-12-03）。`youtube` front matter 廃止などの残りは、同じ節の「まだ実装していないもの」にある。
 
 本実装で次を行う（方針の正はdocs。Figmaは参考。大きなズレだけ照合し、細部のピクセル一致は追わない。[UI・UX設計のデザイン資料と実装](../design/ui-ux.md#デザイン資料と実装)）。
 
@@ -490,7 +493,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| 本文のパーツの残り | コード | 空の `alt` の警告（[記事本文の表示](#記事本文の表示)）。枠線・リンクカード・廃止の印、試験版の枠への書き直し、本文CSS（見出し・リスト・表・画像）、画像の拡大の仮は済み |
+| 本文のパーツの残り | コード | [記事本文の表示](#記事本文の表示)の残り（`youtube` front matter の廃止など）。枠線・リンクカード・廃止の印、試験版の枠への書き直し、本文CSS、画像の拡大、空の `alt` 警告は済み |
 | 本文のCSSの仕上げ | 決める／コード | 仮は `globals.css` の手書きで済み（2026-12-04）。色の本決め、余白の本決め、`prose` クラスの整理（入れるか外すか） |
 | 記事ページのデザイン | 決める | 重要ブロックの並び、「更新日時点の情報です」の注意書きの文言と置き場所 |
 | front matterの `youtube` の廃止 | コード | `schema.ts` と、記事3本の書き直し |
