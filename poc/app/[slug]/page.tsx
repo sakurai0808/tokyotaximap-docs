@@ -34,11 +34,11 @@ export default async function ArticlePage({ params }: PageProps) {
     <main className="mx-auto max-w-3xl px-6 py-12">
       {/* Pagefindが索引する範囲(pagefindはHTMLを探索する) */}
       <div data-pagefind-body>
-        {abolishedLabel && (
-          <p className="abolished-alert mb-4">{abolishedLabel}</p>
-        )}
-        <h1 className="mb-4 text-3xl font-bold">{article.title}</h1>
+        {/* 廃止済みの場合はアラートを表示 */}
+        {abolishedLabel && <p className="abolished-alert">{abolishedLabel}</p>}
+        <h1 className="mb-3 text-2xl font-bold">{article.title}</h1>
 
+        {/* キーワード情報は表示はしない */}
         {article.keywords.length > 0 && (
           <div hidden aria-hidden="true">
             <span data-pagefind-meta="keywords">
@@ -47,7 +47,8 @@ export default async function ArticlePage({ params }: PageProps) {
           </div>
         )}
 
-        <p className="mb-8 text-sm text-zinc-500" data-pagefind-ignore>
+        {/* メタ情報 */}
+        <p className="mb-6 text-sm text-zinc-500" data-pagefind-ignore>
           {" "}
           {/* 日付のようなノイズはPagefindから除外 */}
           {article.category} / 公開{article.publishedAt} / 更新{" "}
