@@ -18,10 +18,10 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
       <img
         src={article.thumbnail}
         alt={article.title}
-        className="w-full aspect-[200/142] object-cover"
+        className="w-full aspect-[16/9] object-cover"
       />
       <div className="p-[20px] leading-[1.7]">
-        <h3 className="text-xl font-bold leading-[1.7] mb-[0.8em] md:mb-[1.8em]">
+        <h3 className="text-xl font-bold leading-[1.7] mb-[0.8em]">
           {article.status === "廃止" && (
             <FontAwesomeIcon
               icon={faTriangleExclamation}
