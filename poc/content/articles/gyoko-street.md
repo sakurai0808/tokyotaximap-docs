@@ -1,5 +1,6 @@
 ---
-title: 行幸通り 【タクシーで使う道】
+title: 行幸通り
+description: このページでは、タクシーでよく通る「行幸通り」について情報を記載しています。
 slug: gyoko-street
 publishedAt: 2024-07-24
 updatedAt: 2024-07-24

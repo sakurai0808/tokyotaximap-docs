@@ -1,5 +1,6 @@
 ---
-title: 東京ミッドタウン日比谷 【タクシーで車寄せまでお送りする】
+title: 東京ミッドタウン日比谷
+description: このページでは、東京ミッドタウン日比谷へタクシーで車寄せまで向かうときの案内情報を記載しています。
 slug: tokyomidtown-hibiya
 publishedAt: 2024-07-24
 updatedAt: 2024-07-24

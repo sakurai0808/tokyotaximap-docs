@@ -1,5 +1,6 @@
 ---
-title: "参宮橋(交差点) 【タクシーでよく通る交差点】"
+title: 参宮橋(交差点)
+description: このページでは、タクシーでよく通る「参宮橋」交差点について情報を記載しています。
 slug: sangubashi
 publishedAt: 2024-10-06
 updatedAt: 2024-10-06

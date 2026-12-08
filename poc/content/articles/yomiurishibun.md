@@ -1,5 +1,6 @@
 ---
-title: 読売新聞(本社) 【タクシーで車寄せまでお送りする】
+title: 読売新聞(本社)
+description: このページでは、読売新聞(本社)へタクシーで車寄せまで向かうときの案内情報を記載しています。
 slug: yomiurishibun
 publishedAt: 2024-06-09
 updatedAt: 2026-05-24
