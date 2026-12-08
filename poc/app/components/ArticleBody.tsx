@@ -26,11 +26,7 @@ export default function ArticleBody({ html }: { html: string }) {
 
   return (
     <>
-      <article
-        className="prose prose-zinc max-w-none"
-        dangerouslySetInnerHTML={{ __html: html }}
-        onClick={onClick}
-      />
+      <article dangerouslySetInnerHTML={{ __html: html }} onClick={onClick} />
       {src && (
         <div
           role="dialog"
