@@ -8015,3 +8015,55 @@ Agent: docs（`ui-ux.md`、`content-model.md`、`architecture.md`）、このロ
 
 - 必要なら push
 - 未決: タイトル前置き、枠意味色・バッジ、など
+
+## 日時:2026-12-08 16:52 JST
+
+## 依頼者の発言
+
+```
+タイトル前置きの方針を Ask で決定した。
+1 A1 description / 2 B1 記事ページでタイトル下に出す / 3 C1 一覧・検索は短い title のみ / 4 D1 いまは決めと docs
+description は任意（施設は分かりにくく抜け道などは題名だけで伝わる）。
+| 区切りのサイト名付きタイトル形は seo.md に既にあった。
+次を反映: content-model / seo / architecture / logs。そのあと実装に入る。
+```
+
+## 回答
+
+- `title`＝短い固有名、ジャンルの【】前置きは載せない
+- `description`＝任意。記事リードと将来の meta description。`summary`（ピン専用）とは別
+- サイト内一覧・サジェスト・リンクカードは短い `title` のみ
+- Google 向け `<title>` は既存の `記事のタイトル | 東京都心タクマップ`
+- `【廃止済み】` は触らない
+
+## 決定
+
+- 上記方針を docs の正とする（2026-12-08）
+- schema・表示・試験版記事の直しは未着手（次の実装）
+- `description` が無い記事の meta description フォールバックは未決のまま
+
+## 実装
+
+Agent: `docs/design/content-model.md`、`docs/design/seo.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- サイト内の一覧表示と、Google の検索スニペット（meta）は別レイヤー
+- 前置きを title に載せていた理由は「タクシー向けページだと検索一覧で分かるようにする」こと。短い title＋サイト名＋description で分担できる
+
+## つまずいた点
+
+（なし）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| content-model の title 未決→決定、`description` キー追加 | 反映 |
+| seo.md の「説明文は summary」→ description（任意） | 反映。タイトル形は現状維持 |
+| architecture SEO 残り作業メモ | 反映 |
+
+## 次のステップ
+
+- 実装（依頼者）: schema に任意の `description` → 記事ページ表示 → 試験版の title 短縮と description 記入（段階分け）
+- 未決: description 無しの meta フォールバック、枠意味色・バッジ、など

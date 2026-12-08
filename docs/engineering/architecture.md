@@ -356,7 +356,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 まだ実装していないもの（記事のパーツの決めのうち）:
 
 - 枠・マーカー・バッジ色の本詰め（地色・accent・ニュートラル・リンク・Noto は 2026-12-08 に仮決め。important／reference／廃止は従来の仮色のまま）
-- タイトルのジャンル前置き（`【…を把握する】`）を外し、説明用フィールドへ分ける案（フィールド名未決）
+- タイトルのジャンル前置き分離（方針は2026-12-08決定: 短い `title`＋任意の `description`。schema・表示・試験版記事の直しは未着手。[コンテンツモデル](../design/content-model.md#必須キー)）
 
 ### エリアから探す
 
@@ -527,7 +527,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| `description`、`canonical`、タイトルの形、OGP画像 | コード | `description` は `summary`、OGP画像は `thumbnail` |
+| `description`、`canonical`、タイトルの形、OGP画像 | コード | `meta description` は front matter の `description`（任意。無い記事のフォールバックは別途検討）。タイトル形は `記事のタイトル | 東京都心タクマップ`。OGP画像は `thumbnail` |
 | 構造化データ（JSON-LD、`Article`） | コード | 作者（`author`）はプロフィールページのあとに決める |
 | `sitemap.xml`、`robots.txt` | コード | 自動で作る |
 | 404ページ | コード | 存在しないURLで出す。検索結果に載せない |
