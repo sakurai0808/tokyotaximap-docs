@@ -62,7 +62,7 @@ export default function SearchResults() {
       <ul className="list-disc space-y-2 pl-6">
         {results.map((result) => (
           <li key={result.url}>
-            <Link href={result.url} className="text-blue-600 underline">
+            <Link href={result.url} className="text-link underline">
               {result.meta.title}
             </Link>
             <p dangerouslySetInnerHTML={{ __html: result.excerpt }} />
