@@ -37,7 +37,6 @@ export default async function ArticlePage({ params }: PageProps) {
         {/* 廃止済みの場合はアラートを表示 */}
         {abolishedLabel && <p className="abolished-alert">{abolishedLabel}</p>}
         <h1 className="mb-3 text-2xl font-bold">{article.title}</h1>
-        {}
 
         {/* キーワード情報は表示はしない */}
         {article.keywords.length > 0 && (
@@ -56,6 +55,10 @@ export default async function ArticlePage({ params }: PageProps) {
           {/* 改行時につぶれないように空白文字で */}
           {article.updatedAt}
         </p>
+        {/* ディスクリプション */}
+        {article.description && (
+          <p className="mb-4 text-base">{article.description}</p>
+        )}
         <img
           src={article.thumbnail}
           alt={article.title}
