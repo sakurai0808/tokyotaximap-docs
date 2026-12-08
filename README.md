@@ -31,6 +31,7 @@
 
 - [WordPressからの移行](./docs/operations/migration.md)
 - [コンテンツの編集・公開](./docs/operations/publishing.md)
+- [Git / GitHub の使い方](./docs/operations/git-and-github.md)
 
 ### 意思決定記録
 
