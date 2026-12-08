@@ -102,6 +102,18 @@ article th {
   background-color: #f3f5f7;
 }
 
+article .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 0 1em;
+}
+
+article .table-scroll > table {
+  width: max-content; /* 横に長い表は横に伸ばして表示する */
+  min-width: 100%; /* 短い表は本文幅にする */
+  margin-bottom: 0;
+}
+
 /*-- 画像 --*/
 article figure {
   margin: 0 0 1.5em;

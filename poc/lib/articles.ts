@@ -12,7 +12,7 @@ import {
   type ArticleFrontMatter,
   type City,
 } from "./schema";
-import { startsWith, string, z } from "zod";
+import { properties, startsWith, string, z } from "zod";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeRaw from "rehype-raw";
@@ -125,6 +125,29 @@ type MdNode = {
   name?: string;
   attributes?: Record<string, string>;
 };
+
+// テーブルを横スクロールに対応するためのラッパーを作る
+function rehypeTableScroll() {
+  return (tree: MdNode) => {
+    const walk = (node: MdNode) => {
+      if (!node.children) return;
+
+      node.children = node.children.map((child) => {
+        if (child.tagName === "table") {
+          return {
+            type: "element",
+            tagName: "div",
+            properties: { className: ["table-scroll"] },
+            children: [child],
+          };
+        }
+        walk(child);
+        return child;
+      });
+    };
+    walk(tree);
+  };
+}
 
 // 節の中の文字を、順番につなげて1つの文字列にする（見出し「**北の丸IC**」なども、文字だけ取り出す）
 function nodeText(node: MdNode): string {
@@ -422,6 +445,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .use(rehypeYouTube)
     .use(rehypeGoogleMap)
     .use(rehypeLinkCard, { articles: getArticleSummaries() }) // articlesというキー名で、サマリー一覧を返す。関数ではoptions.articlesとして扱える
+    .use(rehypeTableScroll)
     .use(rehypeStringify)
     .process(content); // Markdown文字列をHTML出力
 
