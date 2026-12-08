@@ -7964,3 +7964,54 @@ Agent: 色の CSS 変数化＋ArticleCard（`7023752`）、docs／このログ
 
 - `feature/article-color-typo` を push／PR（または main へマージ）
 - 残り未決: 枠意味色・マーカー・バッジ本詰め、タイトル前置き分離、拡大時キャプション、検索リンク色揃え、PCカード多列など
+
+## 日時:2026-12-08 16:01 JST
+
+## 依頼者の発言
+
+```
+azabu-area でテーブルに合わせて横幅が広がる。overflow-xが効いてない？
+max-width 100% と main の min-w-0 だけでは直らず。console.table で診断。
+きたぜぬるりと...勝利。改めて何がだめで何をしたのか解説して。
+次は1（docs追記）お願いします。
+```
+
+## 回答
+
+- `overflow-x: auto` は「幅が決まった箱」があって初めて効く
+- 箱が表に合わせて広がると clientWidth===scrollWidth になりスクロールしない
+- ページ横伸びの犯人は広がった main／ラッパ
+
+## 決定
+
+- 表ラッパ: `width: 100%`・`min-width: 0`・`overflow-x: auto`
+- 記事 `main`: `w-full min-w-0 overflow-x-auto box-border` を残す
+- 上記を docs の正として記録（2026-12-08）
+
+## 実装
+
+依頼者: 表スクロール修正を実装・確認・コミット（`97a8ee4`）
+
+Agent: docs（`ui-ux.md`、`content-model.md`、`architecture.md`）、このログ
+
+## 学んだこと
+
+- DevTools で clientWidth / scrollWidth を要素ごとに比べると原因が分かる
+- Console の貼り付けは先に `allow pasting` のみ入力（「below」は説明文）
+- flex 子のデフォルト `min-width: auto` が広い中身で幅を押し広げやすい
+
+## つまずいた点
+
+- `overflow-x` と `max-width: 100%` だけでは、広がった親の100%になり止められない
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| `/azabu-area/` SP相当 | tableScroll は client より scroll が大きい。main/viewport は伸びない |
+| コミット | `97a8ee4` |
+
+## 次のステップ
+
+- 必要なら push
+- 未決: タイトル前置き、枠意味色・バッジ、など

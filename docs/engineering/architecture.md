@@ -335,7 +335,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 | Googleマップ | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.google.com/maps/embed` で始まる | `iframe`。`src` は書かれたURLそのまま、`title` は「Googleマップ」に固定、`loading="lazy"`、`referrerPolicy="no-referrer-when-downgrade"`（Googleの埋め込みコードの標準の値） |
 | 枠線ブロック | `:::block[タイトル]{type=…}`（`remark-directive`）。`type` は `important` / `reference` / `plain` | `div`（`class="block-{type}"`）。タイトルは段落のまま（見出しにしない。2026-11-30決定）。`type` が不正、またはタイトルがないときは、ビルドを止める（`slug` 付きのエラー）。色は仮（橙 `#E69F00` / 水色 `#56B4E9` / plainは灰色枠。`poc/app/globals.css`。2026-12-02） |
 | リンクカード | 段落の子が、空白を除いてリンク1つだけで、`href` が `/slug/` の形（間に `/` がない）。一覧にその `slug` がある | `a.link-card`。中にサムネイル（`img`）とタイトル（`span`）。一覧は `getArticleSummaries()`（一度作って覚える）。見た目は横並び・幅120px・比率200:142（[コンテンツモデル](../design/content-model.md#リンクカード)） |
-| 表の横スクロール | 木の中の `table` | 親に `div.table-scroll` を被せる。CSSで `overflow-x: auto`（表に `display: block` はしない。[コンテンツモデル](../design/content-model.md#表)） |
+| 表の横スクロール | 木の中の `table` | 親に `div.table-scroll` を被せる。CSSは `overflow-x: auto` に加え `width: 100%`・`min-width: 0`（ラッパが表幅に広がるとページが横伸びする。記事 `main` にも `min-w-0` 等。表に `display: block` はしない。[コンテンツモデル](../design/content-model.md#表)・[UI・UX](../design/ui-ux.md#記事本文の見た目2026-12-08仮)） |
 | 廃止の印 | front matterの `status: 廃止` と `abolishedAt: YYYY-MM`（`pinmap: false`）。Zodで関係を検査 | 記事ページ先頭に「YYYY年M月に廃止」（`.abolished-alert`）。一覧は `ArticleSummary.status` と `faTriangleExclamation`。タイトルは【廃止済み】。検索はタイトルに任せる（[コンテンツモデル](../design/content-model.md#廃止された出入口の記事)） |
 
 - YouTubeと地図とリンクカードは、文の途中のURLには反応しない。リンクのままになる（段落の子が、リンク1つだけのときだけ変える）
@@ -351,7 +351,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 
 空の `alt` の警告（2026-12-08）: `rehypeEmptyAltWarn`（`poc/lib/articles.ts`）。木を歩き、空の `alt` なら `console.warn`（止めない）。`node.children?.forEach(walk)` で再帰する（ルートだけ見ると `img` に届かない）。`rehypeLinkCard` より前に置く。
 
-表の横スクロール（2026-12-08）: `rehypeTableScroll`（`poc/lib/articles.ts`）。安全検査のあと・`rehype-stringify` の前。子を `map` し、`table` なら `div.table-scroll` で包む。見た目は `globals.css` の `.table-scroll`。
+表の横スクロール（2026-12-08）: `rehypeTableScroll`（`poc/lib/articles.ts`）。安全検査のあと・`rehype-stringify` の前。子を `map` し、`table` なら `div.table-scroll` で包む。CSSは `globals.css` の `.table-scroll`（`width: 100%`・`min-width: 0`・`overflow-x: auto`）。記事ページの `main` は `w-full min-w-0 overflow-x-auto box-border`（`97a8ee4`）。`overflow-x` だけでは、flex 配下で箱が表の `max-content` 幅に広がりページが横スクロールすることがある。
 
 まだ実装していないもの（記事のパーツの決めのうち）:
 

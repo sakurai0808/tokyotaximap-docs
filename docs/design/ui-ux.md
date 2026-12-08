@@ -230,6 +230,7 @@ Figmaの書き出しでは「エリアから探す」が左サイドバーのみ
 
 `poc/app/[slug]/page.tsx`。本文の余白とは別に、タイトル〜サムネまでの縦の間隔を仮決めした。
 
+- **`main`**: `mx-auto max-w-3xl` に加え、表の横スクロールがページ幅を押し広げないよう `w-full min-w-0 overflow-x-auto box-border`（2026-12-08。理由は [記事本文の見た目・表](#記事本文の見た目2026-12-08仮)）
 - **h1**: `text-2xl`（24px。Figmaの記事タイトルに合わせた。以前の `text-3xl` はやめた）・太字。メタとの間隔は `mb-3`
 - **メタ**（カテゴリ／公開／更新）: `text-sm`・灰色。サムネとの間隔は `mb-6`
 - **サムネ**: 本文との間隔は `mb-8`（いちばん広く）
@@ -244,7 +245,7 @@ Figmaの書き出しでは「エリアから探す」が左サイドバーのみ
 - **h3**: `1.125rem`（18px）・太字。上 `1.4em`・下 `0.75em`。下線も `var(--accent)`。先頭は h2 と同様に上余白0。h1（24px）＞h2＞h3＞本文の段差
 - **段落**: `margin-bottom: 1em`
 - **リスト**: Tailwind Preflight が `list-style: none` にするため、`ul` は `disc`、`ol` は `decimal` を明示。`padding-left: 1.5em`。入れ子の余白も仮で指定
-- **表**: セルは左寄せ（[コンテンツモデル](content-model.md#表)）。線は `var(--border)`、`th` 背景は `var(--surface-muted)`、セル余白は余裕多め（`1em 1.25em`）。SPではみ出しは `div.table-scroll`＋`overflow-x: auto`（2026-12-08）
+- **表**: セルは左寄せ（[コンテンツモデル](content-model.md#表)）。線は `var(--border)`、`th` 背景は `var(--surface-muted)`、セル余白は余裕多め（`1em 1.25em`）。SPではみ出しは `div.table-scroll`＋横スクロール（2026-12-08）。`overflow-x: auto` だけでは足りない。ラッパが表の `width: max-content` に合わせて広がると「はみ出し」が起きず、ページ全体が横に伸びる。ラッパは `width: 100%`・`min-width: 0` で親幅に固定し、記事の `main` も `min-w-0` 等で幅を閉じ込める（`body` が flex のため。確認は `/azabu-area/`）
 - **リンク**: `var(--link)`（`#0072b2`）＋下線
 - **画像**: `figure` 中央寄せ。`max-width: 100%`。`figcaption` は `var(--muted-foreground)`。書き方は `![alt](src "キャプション")`（[コンテンツモデル](content-model.md#画像)）。本文の `figure img` は `cursor: zoom-in`
 - **画像の拡大（2026-12-08・仮）**: 本文の `figure` 内画像をクリック／タップすると、暗い幕の上に大きく表示する（`ArticleBody.tsx`）。サムネとリンクカードは対象外。ライブラリは使わず自前
