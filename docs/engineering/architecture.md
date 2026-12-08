@@ -353,10 +353,11 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 
 表の横スクロール（2026-12-08）: `rehypeTableScroll`（`poc/lib/articles.ts`）。安全検査のあと・`rehype-stringify` の前。子を `map` し、`table` なら `div.table-scroll` で包む。CSSは `globals.css` の `.table-scroll`（`width: 100%`・`min-width: 0`・`overflow-x: auto`）。記事ページの `main` は `w-full min-w-0 overflow-x-auto box-border`（`97a8ee4`）。`overflow-x` だけでは、flex 配下で箱が表の `max-content` 幅に広がりページが横スクロールすることがある。
 
+タイトル前置きの分離（2026-12-08・PR #3）: `poc/lib/schema.ts` に任意の `description`（`z.string().min(1).optional()`）。`poc/app/[slug]/page.tsx` で、あるときだけメタの下・サムネの前に表示。試験版記事はジャンルの【】を `title` から外し、必要な本に `description` を記入。`【廃止済み】` は残す。正は [コンテンツモデル](../design/content-model.md#必須キー)。`generateMetadata` はまだ。
+
 まだ実装していないもの（記事のパーツの決めのうち）:
 
 - 枠・マーカー・バッジ色の本詰め（地色・accent・ニュートラル・リンク・Noto は 2026-12-08 に仮決め。important／reference／廃止は従来の仮色のまま）
-- タイトルのジャンル前置き分離（方針は2026-12-08決定: 短い `title`＋任意の `description`。schema・表示・試験版記事の直しは未着手。[コンテンツモデル](../design/content-model.md#必須キー)）
 
 ### エリアから探す
 
@@ -527,7 +528,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| `description`、`canonical`、タイトルの形、OGP画像 | コード | `meta description` は front matter の `description`（任意。無い記事のフォールバックは別途検討）。タイトル形は `記事のタイトル | 東京都心タクマップ`。OGP画像は `thumbnail` |
+| `generateMetadata`（`description`、`canonical`、タイトルの形、OGP画像） | コード | front matter の `description`（任意）と記事ページ表示は PR #3 済み。未着手は記事ごとの `<title>`（`記事のタイトル | 東京都心タクマップ`）と `meta description` 出力、`canonical`、OGP（画像は `thumbnail`）。無い記事のフォールバックは別途検討 |
 | 構造化データ（JSON-LD、`Article`） | コード | 作者（`author`）はプロフィールページのあとに決める |
 | `sitemap.xml`、`robots.txt` | コード | 自動で作る |
 | 404ページ | コード | 存在しないURLで出す。検索結果に載せない |

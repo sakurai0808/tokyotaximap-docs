@@ -8067,3 +8067,51 @@ Agent: `docs/design/content-model.md`、`docs/design/seo.md`、`docs/engineering
 
 - 実装（依頼者）: schema に任意の `description` → 記事ページ表示 → 試験版の title 短縮と description 記入（段階分け）
 - 未決: description 無しの meta フォールバック、枠意味色・バッジ、など
+
+## 日時:2026-12-08 22:38 JST
+
+## 依頼者の発言
+
+```
+feature/add-description を PR #3 でマージ済み。
+docsの表示位置＝descriptionの画面上の置き場所の意味だったと了解。
+ログとdocsの更新をお願い。generateMetadataはまだしなくてよい。
+```
+
+## 回答
+
+- docs上の「h1の下」を、実装どおり「メタの下・サムネの前」に直す
+- 方針決定時の「未着手」を、schema／表示／試験版記事済み（PR #3）に更新
+- `generateMetadata` は SEO 残り作業として残す
+
+## 決定
+
+- 記事ページの `description` 表示位置は、メタ（カテゴリ／日付）の下・サムネの前（2026-12-08・実装に合わせた仮決め）
+- `generateMetadata` は今はやらない
+
+## 実装
+
+Agent: `docs/design/content-model.md`、`docs/design/ui-ux.md`（記事ページの殻）、`docs/engineering/architecture.md`、このログ
+
+依頼者（PR #3 まで）: schema の任意 `description`、記事ページ表示、試験版の title 短縮と description 記入
+
+## 学んだこと
+
+- 門番（`&&` の条件）と表示する値は別。片方だけ変えると「動いているように見えて中身が違う」ことがある
+- シェルでは `[slug]` の `[]` が文字クラスになる。パスは引用符で囲む
+
+## つまずいた点
+
+- 空文字 `description` の確認中に schema 行を壊し、構文エラーと Zod エラーを取り違えた（あとで正しい確認は完了）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| PR #3 マージ | `main` に反映済み（`85f94c8`） |
+| docs の表示位置・実装済み表記 | 本応答で更新 |
+
+## 次のステップ
+
+- 必要なら docs／このログをコミット・push
+- 未着手: `generateMetadata`、description 無しの meta フォールバック、枠意味色・バッジなど
