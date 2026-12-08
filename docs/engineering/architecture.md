@@ -333,7 +333,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 | 外部リンク | `a` の `href` が `http` で始まる | `target="_blank"`、`rel="noopener"`。目印の ↗ は、CSS（`poc/app/globals.css` の `article [target="_blank"]::after`）で付ける |
 | YouTube | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.youtube.com/watch?v=` か `https://youtu.be/` で始まる | `iframe`。IDは、`v=` か `youtu.be/` の後ろから、`&` と `?` の手前まで。`src` は `https://www.youtube-nocookie.com/embed/{ID}`、`title` は「YouTube動画」に固定、`allow`、`allowFullScreen`、`loading="lazy"`、`referrerPolicy="strict-origin-when-cross-origin"` |
 | Googleマップ | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.google.com/maps/embed` で始まる | `iframe`。`src` は書かれたURLそのまま、`title` は「Googleマップ」に固定、`loading="lazy"`、`referrerPolicy="no-referrer-when-downgrade"`（Googleの埋め込みコードの標準の値） |
-| 枠線ブロック | `:::block[タイトル]{type=…}`（`remark-directive`）。`type` は `important` / `reference` / `plain` | `div`（`class="block-{type}"`）。タイトルは段落のまま（見出しにしない。2026-11-30決定）。`type` が不正、またはタイトルがないときは、ビルドを止める（`slug` 付きのエラー）。色は仮（橙 `#E69F00` / 水色 `#56B4E9` / plainは灰色枠。`poc/app/globals.css`。2026-12-02） |
+| 枠線ブロック | `:::block[タイトル]{type=…}`（`remark-directive`）。`type` は `important` / `reference` / `plain` | `div`（`class="block-{type}"`）。タイトルは段落のまま（見出しにしない。2026-11-30決定）。`type` が不正、またはタイトルがないときは、ビルドを止める（`slug` 付きのエラー）。色は2026-12-09本決め（橙 `#E69F00` / 水色 `#56B4E9` / plainは `--border`。`poc/app/globals.css`。2026-12-02から据え置き） |
 | リンクカード | 段落の子が、空白を除いてリンク1つだけで、`href` が `/slug/` の形（間に `/` がない）。一覧にその `slug` がある | `a.link-card`。中にサムネイル（`img`）とタイトル（`span`）。一覧は `getArticleSummaries()`（一度作って覚える）。見た目は横並び・幅120px・比率200:142（[コンテンツモデル](../design/content-model.md#リンクカード)） |
 | 表の横スクロール | 木の中の `table` | 親に `div.table-scroll` を被せる。CSSは `overflow-x: auto` に加え `width: 100%`・`min-width: 0`（ラッパが表幅に広がるとページが横伸びする。記事 `main` にも `min-w-0` 等。表に `display: block` はしない。[コンテンツモデル](../design/content-model.md#表)・[UI・UX](../design/ui-ux.md#記事本文の見た目2026-12-08仮)） |
 | 廃止の印 | front matterの `status: 廃止` と `abolishedAt: YYYY-MM`（`pinmap: false`）。Zodで関係を検査 | 記事ページ先頭に「YYYY年M月に廃止」（`.abolished-alert`）。一覧は `ArticleSummary.status` と `faTriangleExclamation`。タイトルは【廃止済み】。検索はタイトルに任せる（[コンテンツモデル](../design/content-model.md#廃止された出入口の記事)） |
@@ -355,9 +355,11 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 
 タイトル前置きの分離（2026-12-08・PR #3）: `poc/lib/schema.ts` に任意の `description`（`z.string().min(1).optional()`）。`poc/app/[slug]/page.tsx` で、あるときだけメタの下・サムネの前に表示。試験版記事はジャンルの【】を `title` から外し、必要な本に `description` を記入。`【廃止済み】` は残す。正は [コンテンツモデル](../design/content-model.md#必須キー)。`generateMetadata` はまだ。
 
+枠・廃止の意味色（2026-12-09本決め）: important／reference／plain と廃止（`--danger*`）は、2026-12-02〜03から使っていた色を据え置きで本決め。一覧カテゴリバッジの塗り色は後回し。正は [コンテンツモデル](../design/content-model.md#枠線ブロック)・[UI・UX](../design/ui-ux.md#ページの地色色トークン2026-12-08)。
+
 まだ実装していないもの（記事のパーツの決めのうち）:
 
-- 枠・マーカー・バッジ色の本詰め（地色・accent・ニュートラル・リンク・Noto は 2026-12-08 に仮決め。important／reference／廃止は従来の仮色のまま）
+- 黄色マーカー色の本詰め、拡大時キャプション、iframe の地図専用比率、一覧カテゴリバッジの塗り色
 
 ### エリアから探す
 
@@ -463,7 +465,7 @@ WebPだけにした理由（Google Analytics、2026-08-16〜11-13の90日、「�
 
 PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zodでのスキーマ検証（`slug` の形、`slug` とファイル名の一致、使えない `slug` を含む）、サジェストUI、検索結果の一覧（Pagefind JS API + 自前UI）、ピンマップ（地理院タイル、自前のピン、ポップアップ、カテゴリの絞り込み、クラスタリング）、記事ページへのYouTubeの埋め込み、共通ヘッダーの検索モーダル、トップのジャンルから探す／エリアから探す（`/area/{英字}/` 含む）まで確認した。このときの記事は5本（施設、主要駅、抜け道・定番ルート、交差点が `pinmap: true`、幹線道路が `pinmap: false`。主要駅の `tokyostation-yaesu` に `youtube` あり）。最後に残っていたPagefindの日本語の区切り方と一致のきまりも調べ（[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）、技術検証を締めくくった。
 
-その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査・`div`・仮の色）・リンクカード・廃止の印、本文の見た目CSS仮（見出し・リスト・表・画像。2026-12-04）、画像の拡大仮・空の `alt` 警告・`youtube` front matter 廃止（2026-12-08）まで実装した（[記事本文の表示](#記事本文の表示)）。試験版のうち旧見出しがあった記事は、`## 重要事項` の枠に書き直した（2026-12-03）。色の本決めなどの残りは、同じ節の「まだ実装していないもの」にある。
+その後、記事は試験版用に30本まで増やした（[WordPressからの移行](../operations/migration.md)）。記事本文の表示は、マーカー・改行・画像のキャプション・外部リンク・YouTube・地図・枠線ブロック（検査・`div`・意味色は2026-12-09本決め）・リンクカード・廃止の印（色も同日本決め）、本文の見た目CSS仮（見出し・リスト・表・画像。2026-12-04）、画像の拡大仮・空の `alt` 警告・`youtube` front matter 廃止（2026-12-08）まで実装した（[記事本文の表示](#記事本文の表示)）。試験版のうち旧見出しがあった記事は、`## 重要事項` の枠に書き直した（2026-12-03。見出し名も2026-12-09本決め）。残りの見た目は、同じ節の「まだ実装していないもの」にある。
 
 本実装で次を行う（方針の正はdocs。Figmaは参考。大きなズレだけ照合し、細部のピクセル一致は追わない。[UI・UX設計のデザイン資料と実装](../design/ui-ux.md#デザイン資料と実装)）。
 
@@ -563,8 +565,7 @@ Google AnalyticsとAdSenseの設置は、docsに作業としては書かれて�
 
 ## 未決定事項
 
-- 重要事項の見出しの名前（「重要事項」か、WordPressの「概要」か）
-- 枠線・マーカー・文字の色の本決め（枠線は仮で `#E69F00` / `#56B4E9` / 灰色枠）
+- 黄色マーカー色の本決め、一覧カテゴリバッジの塗り色（枠線ブロック・廃止の意味色は2026-12-09本決め済み）
 - `tags` のenumリスト
 - `poc/` から本実装への移り方・監視（ビルドの設定は決定。[インフラ設計](infrastructure.md#ビルドの設定)）
 - ミニ単語帳のデータ形式とPagefindへの載せ方（最初の公開後）
