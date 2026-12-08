@@ -1,14 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3eee8; /* ベースカラー */
-  --foreground: #171717; /* 文字色 */
-  --accent: #a0896e; /* プライマリーカラー */
+  /* 基本 */
+  --background: #f3eee8; /* 地色 */
+  --foreground: #171717; /* 本文の文字 */
+  --accent: #a0896e; /* 見出しの線など */
+  --border: #d4cbbf; /* 表・枠・カードの線 */
+  --surface-muted: #ebe4db; /* 表ヘッダなど薄い面 */
+  --link: #0072b2; /* 本文リンク（Okabe-Itoの青） */
+  --muted-foreground: #52525b; /* キャプションなど補助文字 */
+
+  /* 枠線ブロック（意味色・仮） */
+  --block-important: #e69f00;
+  --block-important-bg: #fff8e8;
+  --block-reference: #56b4e9;
+  --block-reference-bg: #eef7fc;
+
+  /* 廃止の印（仮） */
+  --danger: #dc3545;
+  --danger-border: #f5c2c7;
+  --danger-bg: #f8d7da;
+  --danger-foreground: #842029;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-surface-muted: var(--surface-muted);
+  --color-link: var(--link);
+  --color-muted-foreground: var(--muted-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -32,7 +54,7 @@ article h2 {
   font-weight: bold;
   margin-top: 1.75em; /* 追加：節の切れ目 */
   margin-bottom: 0.75em; /* 1em → 少し締める（直後のリスト／表用） */
-  border-left: 3px solid #a0896e;
+  border-left: 3px solid var(--accent);
   padding-left: 0.5em;
 }
 
@@ -41,7 +63,7 @@ article h3 {
   font-weight: bold;
   margin-top: 1.4em; /* 追加：h2より少し弱く */
   margin-bottom: 0.75em;
-  border-bottom: 1px solid #a0896e;
+  border-bottom: 1px solid var(--accent);
   padding-bottom: 0.5em;
 }
 
@@ -92,7 +114,7 @@ article table {
 
 article th,
 article td {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   padding: 1em 1.25em;
   text-align: left; /* 現時点ではFigmaと違うところ。左寄せにする */
   vertical-align: top;
@@ -100,7 +122,7 @@ article td {
 
 article th {
   font-weight: bold;
-  background-color: #f3f5f7;
+  background-color: var(--surface-muted);
 }
 
 article .table-scroll {
@@ -133,14 +155,14 @@ article p > img {
 article figcaption {
   margin-top: 0.5em;
   font-size: 0.875em;
-  color: #52525b;
+  color: var(--muted-foreground);
   line-height: 1.7;
   text-align: center;
 }
 
 /* 通常リンク */
 article a {
-  color: #0072b2;
+  color: var(--link);
   text-decoration: underline;
 }
 
@@ -171,7 +193,7 @@ article a.link-card {
   gap: 1em;
   color: inherit;
   text-decoration: none;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   padding: 0.75em;
   margin: 0 0 1.5em;
 }
@@ -196,22 +218,22 @@ article .block-reference,
 article .block-plain {
   margin: 1.5em 0;
   padding: 0.75em 1em;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-left-width: 4px;
 }
 
 article .block-important {
-  border-left-color: #e69f00;
-  background-color: #fff8e8;
+  border-left-color: var(--block-important);
+  background-color: var(--block-important-bg);
 }
 
 article .block-reference {
-  border-left-color: #56b4e9;
-  background-color: #eef7fc;
+  border-left-color: var(--block-reference);
+  background-color: var(--block-reference-bg);
 }
 
 article .block-plain {
-  border-left-color: #e5e5e5;
+  border-left-color: var(--border);
   background-color: transparent;
 }
 
@@ -227,17 +249,17 @@ article .block-plain > p:first-child {
 .abolished-alert {
   margin: 0 0 1.5em;
   padding: 0.75em 1em;
-  border: 1px solid #f5c2c7;
+  border: 1px solid var(--danger-border);
   border-left-width: 4px;
-  border-left-color: #dc3545;
-  background-color: #f8d7da;
-  color: #842029;
+  border-left-color: var(--danger);
+  background-color: var(--danger-bg);
+  color: var(--danger-foreground);
   font-weight: bold;
   line-height: 1.7;
 }
 
 /* バッジ */
 .abolished-badge {
-  color: #dc3545;
+  color: var(--danger);
   vertical-align: -0.2em;
 }
