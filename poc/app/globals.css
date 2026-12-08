@@ -125,6 +125,9 @@ article th {
 }
 
 article .table-scroll {
+  display: block;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 0 0 1em;

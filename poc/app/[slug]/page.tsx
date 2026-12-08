@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: PageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
+    <main className="mx-auto box-border w-full max-w-3xl min-w-0 overflow-x-auto px-6 py-12">
       {/* Pagefindが索引する範囲(pagefindはHTMLを探索する) */}
       <div data-pagefind-body>
         {/* 廃止済みの場合はアラートを表示 */}
