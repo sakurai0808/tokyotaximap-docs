@@ -7909,3 +7909,58 @@ Agentが書いた変更: docs（`ui-ux.md`、`content-model.md`、`architecture.
 
 - 色・タイポ段へ
 - 未決: 地色（あたたかい方向）、タイトル前置きの分離、拡大時キャプション、PC記事カード多列、重要事項の見出し名、廃止記事の一覧並び、iframe地図の比率分け
+
+## 日時:2026-12-08 15:01 JST
+
+## 依頼者の発言
+
+```
+色とタイポを進める。地色は中央線が好きだ参考→B #f3eee8。
+feature/article-color-typo を切る。文字・リンク据え置き。
+h2装飾はJ #a0896e。ニュートラルは暖色線＋表ヘッダ K1。
+色は変数化してAgentが実装・コミット。フォントはNoto Sans JP（Figma同じ）。
+variableをhtmlに載せずGeistのまま、を解決。コミット完了。
+よし、1いきましょう（docs／ログ）
+```
+
+## 回答
+
+- 地色候補A/B/C → B採用
+- リンクは明確さ優先で `#0072b2` 据え置き
+- accentは地色一体感の `#a0896e`
+- next/font の `variable` は CSS 変数名。class を要素に付けて初めて効く
+
+## 決定
+
+- 記事UIの色トークン・Noto Sans JP を仮決め（2026-12-08）
+- 作業は `feature/article-color-typo` ブランチ
+- 枠 important／reference・廃止色は従来の仮のまま残す
+
+## 実装
+
+依頼者: 地色、accent、ニュートラル試行、Noto 導入・Geist削除、Sumana import削除（コミット済み）
+
+Agent: 色の CSS 変数化＋ArticleCard（`7023752`）、docs／このログ
+
+## 学んだこと
+
+- `variable: "--font-…"` だけではフォントは変わらない。`className={font.variable}` が必要
+- globals の `margin` 一括と Tailwind `mb-*` の衝突（廃止アラート）は色段以前の学びとして継続
+
+## つまずいた点
+
+- Noto 定義後も Geist 表示 → html に variable 未適用
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| 地色B・accent J・表ヘッダ | 依頼者がOK |
+| Noto 表示（DevTools） | 依頼者が確認 |
+| 色変数化コミット | `7023752` |
+| フォントコミット | `1394a44` |
+
+## 次のステップ
+
+- `feature/article-color-typo` を push／PR（または main へマージ）
+- 残り未決: 枠意味色・マーカー・バッジ本詰め、タイトル前置き分離、拡大時キャプション、検索リンク色揃え、PCカード多列など

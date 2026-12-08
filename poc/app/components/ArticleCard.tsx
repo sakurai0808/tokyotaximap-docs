@@ -13,7 +13,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <Link
       href={`/${article.slug}/`}
-      className="flex flex-col md:items-center md:flex-row md:gap-[50px] md:pl-[30px] md:pr-[50px] md:py-[20px] bg-white rounded-lg border border-zinc-200"
+      className="flex flex-col md:items-center md:flex-row md:gap-[50px] md:pl-[30px] md:pr-[50px] md:py-[20px] bg-white rounded-lg border border-border"
     >
       <img
         src={article.thumbnail}
@@ -35,7 +35,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
           <time dateTime={article.updatedAt} className="text-sm leading-[1.7]">
             {fixedUpdatedAt}
           </time>
-          <span className="text-sm leading-[1.7] px-[1em] py-[0.5em] border">
+          <span className="text-sm leading-[1.7] px-[1em] py-[0.5em] border border-border">
             {article.category}
           </span>
         </div>

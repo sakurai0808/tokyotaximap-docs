@@ -19,7 +19,6 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkDirective from "remark-directive";
 import { title } from "process";
-import { Sumana } from "next/font/google";
 
 // 記事ディレクトリを定義する
 const articlesDir = path.join(process.cwd(), "content/articles");

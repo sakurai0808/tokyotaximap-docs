@@ -345,7 +345,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 
 確かめ方: 一時の記事（`poc/content/articles/` に置き、確認のあとで消す）を、`npm run dev` で開いて、HTMLを見る。画像は `figure` と `figcaption`、外部リンクは `target` と `rel`、YouTubeは短い形・長い形（`&t=30`）が `iframe` で、文の途中のURLがリンクのまま、地図は埋め込みURLが `iframe` で、短縮リンクが普通のリンクのまま、枠線は `class="block-…"` の `div`、リンクカードはサイト内リンクだけの段落がカードになり文中・無い `slug` は文字のリンクのまま、を確かめた。
 
-記事本文の見た目（2026-12-08・仮・レイアウト仕上げ）: `@tailwindcss/typography` は入れず、`poc/app/globals.css` の `article …` に手書きした（見出し・段落・リスト・表・画像／キャプション・iframe・枠・リンクカードの外側余白）。`ArticleBody.tsx` の効いていなかった `prose` クラスは削除した。見た目の正は [UI・UX設計の記事本文の見た目](../design/ui-ux.md#記事本文の見た目2026-12-08仮) と [記事ページの殻](../design/ui-ux.md#記事ページの殻2026-12-08仮)。リストは Preflight の `list-style: none` を上書きして `disc` / `decimal` を戻す。表は左寄せ（content-modelどおり）＋ `rehypeTableScroll`。
+記事本文の見た目（2026-12-08・レイアウト＋色・フォント）: `@tailwindcss/typography` は入れず、`poc/app/globals.css` の `article …` に手書きした。色は `:root` の CSS 変数（地色 `#f3eee8`、accent `#a0896e`、border / surface-muted など）。フォントは Noto Sans JP（`layout.tsx` の `--font-sans-jp`）。`prose` クラスは削除済み。見た目の正は [UI・UX設計](../design/ui-ux.md#ページの地色色トークン2026-12-08)・[記事本文の見た目](../design/ui-ux.md#記事本文の見た目2026-12-08仮)・[記事ページの殻](../design/ui-ux.md#記事ページの殻2026-12-08仮)。表は左寄せ＋ `rehypeTableScroll`。
 
 画像の拡大（2026-12-08・仮）: `poc/app/components/ArticleBody.tsx`（`"use client"`）。本文 HTML を受け取り、`article` へのクリック委譲で `figure` 内の `img` だけを開く。開いている画像の `src` / `alt` は `useState`。閉じ方は検索モーダルと同じ（幕・閉じるボタン・Escの `useEffect`）。拡大画像のクリックは `stopPropagation` で幕が閉じないようにする。`[slug]/page.tsx` は `<ArticleBody html={article.contentHtml} />` を使う。見た目の正は [UI・UX設計](../design/ui-ux.md#記事本文の見た目2026-12-08仮)。
 
@@ -355,7 +355,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 
 まだ実装していないもの（記事のパーツの決めのうち）:
 
-- 色の本決め（地色・枠線の色・h2左線の `#95C7EC` は仮。マーカー・文字・枠線の最終値は、全体デザインで決める。地色はあたたかい方向を検討）
+- 枠・マーカー・バッジ色の本詰め（地色・accent・ニュートラル・リンク・Noto は 2026-12-08 に仮決め。important／reference／廃止は従来の仮色のまま）
 - タイトルのジャンル前置き（`【…を把握する】`）を外し、説明用フィールドへ分ける案（フィールド名未決）
 
 ### エリアから探す
@@ -493,7 +493,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
 | 本文のパーツの残り | コード | 記事パーツの表示まわりは一通り済み（[記事本文の表示](#記事本文の表示)）。色の本決め・拡大時キャプションなどは未決 |
-| 本文のCSSの仕上げ | 決める／コード | レイアウト・余白の仮は済み（2026-12-08。`prose` 削除・表の横スクロール含む）。残りは色・フォントの本決め（[UI・UX](../design/ui-ux.md#記事本文の見た目2026-12-08仮)） |
+| 本文のCSSの仕上げ | 決める／コード | レイアウト・余白・地色／accent／ニュートラル・Noto Sans JP まで仮決め（2026-12-08。`feature/article-color-typo`）。残りは枠意味色・マーカー・バッジ・タイポ微調整など（[UI・UX](../design/ui-ux.md#ページの地色色トークン2026-12-08)） |
 | 記事ページのデザイン | 決める | 重要ブロックの並び、「更新日時点の情報です」の注意書きの文言と置き場所 |
 
 **C. 画面・共通部品**
@@ -504,8 +504,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | 新着への入口 | 決める | 置き場所が未決（トップのメインには置かない） |
 | PC・TB・SPのレスポンシブの仕上げ | コード | TBは今はPCと同じ側 |
 | ロゴ・サイトアイコン | 決める | 方向性も未定 |
-| 色・フォント | 決める | プライマリ（`#95C7EC` か緑か）、枠線3種の本決め（仮はOkabe-Ito）、マーカー、文字、バッジ |
-
+| 色・フォント | 決める | 記事UIの地色・accent・ニュートラル・Noto は仮決め済み（2026-12-08）。枠3種の意味色・マーカー・バッジの本詰め、検索リンク色の揃えが残り |
 **D. 検索とピンマップの仕上げ**
 
 | 作業 | 種類 | メモ |
