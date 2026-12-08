@@ -1,5 +1,6 @@
 // 記事詳細ページ。JSXでHTMLページを組み立てる(ブラウザがそのHTMLを表示する)
 
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllSlugs, getArticleBySlug } from "@/lib/articles"; // articles.tsから機能をインポート
 import ArticleBody from "../components/ArticleBody";
@@ -12,6 +13,22 @@ type PageProps = {
 // ビルド時に「どのslugのページを事前に作るか」を教える関数
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
+}
+
+// メタデータを作成する
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getArticleBySlug(slug);
+
+  if (!article) {
+    return {};
+  }
+
+  return {
+    title: `${article.title} | 東京都心タクマップ`,
+  };
 }
 
 // URLアクセス時にHTMLを返す処理
