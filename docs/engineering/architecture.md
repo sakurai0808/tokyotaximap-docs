@@ -170,7 +170,7 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 構成（PoC）:
 
 - `poc/app/search/SuggestBox.tsx`: 入力欄を `next/form` の `<Form action="/search/">` で囲み、入力欄に `name="q"` を付ける。検索ボタンかEnterで、ページを読み直さずに `?q=` 付きのURLへ移動する。任意の `onAfterSubmit` で親（検索モーダル）を閉じられる
-- `poc/app/search/SearchResults.tsx`（クライアントコンポーネント）: `useSearchParams` で `q` を読み、`q` が変わるたびにPagefindで検索して、タイトル（記事へのリンク）と抜粋を一覧表示する
+- `poc/app/search/SearchResults.tsx`（クライアントコンポーネント）: `useSearchParams` で `q` を読み、`q` が変わるたびにPagefindで検索して、タイトル（記事へのリンク）と抜粋を一覧表示する。タイトルリンクは `text-link underline`（本文リンク色。2026-12-08。以前の `text-blue-600` はやめた）
 - `poc/app/search/page.tsx`: `SearchResults` を `<Suspense>` で囲む。静的エクスポートではビルド時に `?q=` が決まらないため、サーバーコンポーネントの `searchParams` は使えない。囲まないと本番ビルドが止まる
 
 実装上の決まり:
@@ -386,9 +386,9 @@ URLの形を `/area/{英字}/` にした理由:
 - `poc/app/area/[city]/page.tsx`:
   - `generateStaticParams` は `Object.values(cityPaths).map((city) => ({ city }))`。返すオブジェクトのキーはフォルダ名 `[city]` と同じにする。返す型を `Promise<{ city: string }[]>` と書く。書かないと、`{ City: city }` のようにキーを違えても `tsc` はエラーにせず、devで開いたときに初めて「missing param」のエラーになる。書いておけば `tsc` のエラー（`TS2322`）で見つかる
   - URLの英字から区名に戻す（`cities.find((c) => city === cityPaths[c])`）。見つからなければ `notFound()`。`if` の後では `cityName` の型が `City | undefined` から `City` に絞り込まれるので、`getArticleSummariesByCity` に渡せる
-  - 記事が0本の区では「このエリアの記事はまだありません。」、それ以外は`ArticleCard`を`space-y-[24px] md:space-y-[30px]`で並べる（2026-11-27。それまではタイトルのリンク＋カテゴリ・更新日。2026-11-28に`space-y-6`からpxへ。2026-11-29にSP24px・PC30pxと確定し、ジャンル一覧と同じ値）。幅は`max-w-[1052px]`（2026-11-28）。黒点付き箇条書きは使わない（2026-11-18。ジャンル一覧に寄せた）
+  - 記事が0本の区では「このエリアの記事はまだありません。」、それ以外は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。以前は`space-y`の1列）。幅は`max-w-[1052px]`（2026-11-28）。黒点付き箇条書きは使わない（2026-11-18。ジャンル一覧に寄せた）
 - `poc/lib/articles.ts`の`ArticleSummary`（一覧用）: `slug`・`title`・`category`・`updatedAt`・`thumbnail`。`toArticleSummary(slug, frontMatter)`で作り、`getArticleSummaries`と`getArticleSummariesByCity`の両方が使う（2026-11-27）
-- `poc/app/components/ArticleCard.tsx`（サーバーの部品。`"use client"`は不要）: `article: ArticleSummary`を受け取る。全体は`Link`（SPは`flex flex-col`、PCは`md:flex-row`）。画像は`w-full aspect-[200/142] object-cover md:w-[200px] md:shrink-0`（比率で切り取る。2026-11-28）。文字の部分は`p-[20px] md:p-0 md:flex-1 md:min-w-0`。タイトルは`text-xl font-bold mb-[0.8em] md:mb-[1.8em]`。日付（`time`。`dateTime`は`YYYY-MM-DD`、表示は`/`）とジャンル（`span`、`text-sm px-[1em] py-[0.5em] border`）は`flex items-center justify-between`。PCでは縦の中央（`md:items-center`）（2026-11-27。2026-11-28に改定）
+- `poc/app/components/ArticleCard.tsx`（サーバーの部品。`"use client"`は不要）: `article: ArticleSummary`を受け取る。全体は`Link`で`flex flex-col`（SP／PCとも縦積み。2026-12-08。以前の`md:flex-row`はやめた）。画像は`w-full aspect-[16/9] object-cover`（一覧の見せ枠。素材目安の200:142とは別。[UI・UX・記事カード](../design/ui-ux.md)）。文字は`p-[20px]`。タイトルは`text-xl font-bold mb-[0.8em]`。日付（`time`。`dateTime`は`YYYY-MM-DD`、表示は`/`）とジャンル（`span`、`text-sm px-[1em] py-[0.5em] border border-border`）は`flex items-center justify-between`
 - `leading-[1.7]`は、`text-xl`・`text-sm`が行の高さを上書きするため、子の`h3`・`time`・`span`にも個別に付ける（2026-11-28）
 - `poc/app/page.tsx`: 上下順はピンマップ → ジャンル（`GenreBrowse`）→ エリアから探す。`main`は`space-y-[50px] md:space-y-[100px]`（セクションの間隔。px。PCは100px。2026-11-28）。エリアの幅は`max-w-[1052px]`（2026-11-28）。見出しは両方`text-center text-2xl mb-[1em] font-bold`（2026-11-27。2026-11-29に`mb-6`から`mb-[1em]`へ）。エリアは見出し＋6区のチップ型`Link`（`` `/area/${cityPaths[c]}/` ``。チップは`px-[0.75em] py-[0.25em] text-base`、チップどうしの間隔は`gap-4`。2026-11-29）。トップのメインに記事全件リストは置かない。区のページ・記事へのリンクは、`/` で始まり `/` で終わる形にそろえる
 
@@ -399,7 +399,7 @@ URLの形を `/area/{英字}/` にした理由:
 構成（PoC・2026-11-17〜18実装）:
 
 - `poc/app/page.tsx`（サーバー）: `getArticleSummaries()` を呼び、`<GenreBrowse articles={articles} />` に渡す（地図の次・エリアの前）
-- `poc/app/components/GenreBrowse.tsx`（`"use client"`）: 単語系7カテゴリのタブ（`genreCategories`）。選中は `useState`（初期値は先頭＝幹線道路）。`articles.filter` で一覧。0件時は文言を出す。見た目は `max-w-[1052px]`（PCの一覧の幅。2026-11-28。それまでは`max-w-[65.75rem]`）、タブは角なし枠（`px-[1em] py-[0.5em] text-base`、タブどうしの間隔は`gap-4`。2026-11-29。Figma寄せ。エリアチップの `rounded-2xl` との統一は後で可）、一覧は`ArticleCard`を`space-y-[24px] md:space-y-[30px]`で並べる（記事どうしの間隔。SPは24px、PCは30px。2026-11-27決定。2026-11-29にSPを60pxから24pxへ。Figmaも同じ値に更新された）。`key`は`map`の最外の要素である`ArticleCard`に付ける
+- `poc/app/components/GenreBrowse.tsx`（`"use client"`）: 単語系7カテゴリのタブ（`genreCategories`）。選中は `useState`（初期値は先頭＝幹線道路）。`articles.filter` で一覧。0件時は文言を出す。見た目は `max-w-[1052px]`（PCの一覧の幅。2026-11-28。それまでは`max-w-[65.75rem]`）、タブは角なし枠（`px-[1em] py-[0.5em] text-base`、タブどうしの間隔は`gap-4`。2026-11-29。Figma寄せ。エリアチップの `rounded-2xl` との統一は後で可）、一覧は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。区ページと同じ）。`key`は`map`の最外の要素である`ArticleCard`に付ける
 
 devとビルドの違い:
 

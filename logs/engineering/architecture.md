@@ -8115,3 +8115,51 @@ Agent: `docs/design/content-model.md`、`docs/design/ui-ux.md`（記事ページ
 
 - 必要なら docs／このログをコミット・push
 - 未着手: `generateMetadata`、description 無しの meta フォールバック、枠意味色・バッジなど
+
+## 日時:2026-12-08 23:25 JST
+
+## 依頼者の発言
+
+```
+B（検索リンク色）と C（PC記事カード3列・縦積み・一覧16/9）を実装し、PR・マージ済み。
+docs、ログを更新して。
+ui-ux の記事カード、未決のPC多列と text-blue-600 を実装済みに。
+```
+
+## 回答
+
+- 記事カード: SP1列／PC3列グリッド、カード内は縦積み、一覧サムネは 16:9（素材目安の 200:142 とは別）
+- 検索結果タイトルは `text-link`（本文と同じ `#0072b2`）
+
+## 決定
+
+- PC多列を採用（3列・縦積み。ICS MEDIA は列と積み方のみ参考）
+- 一覧の見せ枠は 16:9。地図イラストを強調しすぎない
+- 検索リンク色を本文リンクに揃える
+
+## 実装
+
+依頼者: `SearchResults.tsx`、`GenreBrowse.tsx`、`area/[city]/page.tsx`、`ArticleCard.tsx`（PR マージ済み）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- 3列にするとカード幅が狭いので、横並び（画像200px＋余白）は収まりにくい → 縦積みとセットで決める
+- `aspect` は素材の比率ではなく「見せ枠」としても使える
+
+## つまずいた点
+
+（なし・本区切り）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| PC3列・縦積み・16/9 | 依頼者がOK |
+| 検索 `text-link` | 依頼者が確認済みとして完了 |
+
+## 次のステップ
+
+- 必要なら docs／このログをコミット・push
+- 未決: 枠意味色・バッジ、拡大時キャプション、`generateMetadata` など
