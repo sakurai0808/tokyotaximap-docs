@@ -1,5 +1,6 @@
 ---
 title: パークハイアット東京
+description: このページでは、パークハイアット東京へタクシーで車寄せに向かうときの案内情報を掲載しています。
 slug: parkhyatt
 publishedAt: 2024-10-23
 updatedAt: 2026-03-22

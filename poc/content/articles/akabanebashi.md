@@ -1,5 +1,6 @@
 ---
-title: "赤羽橋(交差点) 【タクシーでよく通る交差点】"
+title: 赤羽橋(交差点)
+description: このページでは、タクシーでよく通る「赤羽橋」交差点について情報を記載しています。
 slug: akabanebashi
 publishedAt: 2024-07-22
 updatedAt: 2024-07-22

@@ -1,5 +1,6 @@
 ---
-title: 山王病院 【タクシーで車寄せまでお送りする】
+title: 山王病院
+description: このページでは、山王病院へタクシーで車寄せまで向かうときの案内情報を記載しています。
 slug: sanno-hospital
 publishedAt: 2024-07-26
 updatedAt: 2024-07-26

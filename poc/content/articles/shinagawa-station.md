@@ -1,5 +1,6 @@
 ---
-title: 【タクシー基礎】品川駅へタクシーでお送りしたいときにおさえておきたい改札口
+title: 品川駅の改札口まとめ
+description: このページでは、タクシーで品川駅へ向かいたいときの案内情報を記載しています。
 slug: shinagawa-station
 publishedAt: 2024-06-30
 updatedAt: 2024-07-22

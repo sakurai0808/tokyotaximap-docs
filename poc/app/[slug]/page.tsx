@@ -27,7 +27,7 @@ export default async function ArticlePage({ params }: PageProps) {
   let abolishedLabel: string | null = null;
   if (article.status === "廃止" && article.abolishedAt) {
     const [year, month] = article.abolishedAt.split("-"); // "-"で分ける
-    abolishedLabel = `${year}年${Number(month)}月に廃止`;
+    abolishedLabel = `${year}年${Number(month)}月に廃止されています。`;
   }
 
   return (
@@ -55,6 +55,10 @@ export default async function ArticlePage({ params }: PageProps) {
           {/* 改行時につぶれないように空白文字で */}
           {article.updatedAt}
         </p>
+        {/* ディスクリプション */}
+        {article.description && (
+          <p className="mb-4 text-base">{article.description}</p>
+        )}
         <img
           src={article.thumbnail}
           alt={article.title}

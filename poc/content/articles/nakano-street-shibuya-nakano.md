@@ -1,5 +1,6 @@
 ---
-title: 中野通り(渋谷区、中野区の一部) 【タクシーで定番の幹線道路】
+title: 中野通り(渋谷区、中野区の一部)
+description: このページでは、タクシーでよく通る幹線道路である「中野通り」(渋谷区、中野区の一部)について情報を記載しています。
 slug: nakano-street-shibuya-nakano
 publishedAt: 2024-10-03
 updatedAt: 2024-10-06

@@ -1,5 +1,6 @@
 ---
-title: 昭和通りから佃大橋へ抜けるルート 【タクシーの定番ルート】
+title: 昭和通りから佃大橋へ抜けるルート
+description: このページでは、タクシーの運行で有用なルートである「昭和通りから佃大橋へ抜けるルート」について情報を記載しています。
 slug: showadori-tsukudaohashi
 publishedAt: 2024-07-24
 updatedAt: 2024-07-24

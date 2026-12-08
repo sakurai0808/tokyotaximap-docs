@@ -1,5 +1,6 @@
 ---
-title: 新宿区役所 【東京のタクシーで使う目印】
+title: 新宿区役所
+description: このページでは、新宿区役所へタクシーで向かうときの案内情報を記載しています。目印としてよく使われます。
 slug: shinjuku-kuyakusho
 publishedAt: 2024-10-18
 updatedAt: 2024-10-18

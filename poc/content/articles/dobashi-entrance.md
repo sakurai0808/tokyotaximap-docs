@@ -1,5 +1,6 @@
 ---
-title: "【廃止済み】土橋IC(入口、八重洲・江戸橋JCT方面のみ) 【首都高の出入口を把握する】"
+title: "【廃止済み】土橋IC(入口、八重洲・江戸橋JCT方面のみ)"
+description: このページでは、すでに廃止された首都高の「土橋IC」について情報を記載しています。
 slug: dobashi-entrance
 publishedAt: 2024-04-08
 updatedAt: 2026-05-24

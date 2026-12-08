@@ -1,5 +1,6 @@
 ---
-title: "白洋舎ビル(渋谷店) 【東京のタクシーで使う目印】"
+title: 白洋舎ビル(渋谷店)
+description: このページでは、白洋舎ビル(渋谷店)へタクシーで向かうときの案内情報を記載しています。目印としてよく使われます。
 slug: hakuyosha-shibuya
 publishedAt: 2024-10-06
 updatedAt: 2024-10-06

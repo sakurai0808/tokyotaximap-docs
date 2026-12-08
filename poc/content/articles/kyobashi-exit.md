@@ -1,5 +1,6 @@
 ---
-title: "京橋IC(出口、内回りのみ)【首都高の出入口を把握する】"
+title: 京橋IC(出口、内回りのみ)
+description: このページでは、首都高の「京橋IC」(出口、内回りのみ)について情報を記載しています。
 slug: kyobashi-exit
 publishedAt: 2023-09-26
 updatedAt: 2024-07-11
