@@ -58,6 +58,7 @@ const baseSchema = z.object({
   updatedAt: dateSchema,
   tags: z.array(z.string()),
   thumbnail: z.string(),
+  description: z.string().min(1).optional(),
   status: z.literal("廃止").optional(), // 文字列の中で"廃止"だけを許す
   abolishedAt: z
     .string()
