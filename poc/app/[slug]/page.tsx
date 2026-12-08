@@ -27,7 +27,7 @@ export default async function ArticlePage({ params }: PageProps) {
   let abolishedLabel: string | null = null;
   if (article.status === "廃止" && article.abolishedAt) {
     const [year, month] = article.abolishedAt.split("-"); // "-"で分ける
-    abolishedLabel = `${year}年${Number(month)}月に廃止`;
+    abolishedLabel = `${year}年${Number(month)}月に廃止されています。`;
   }
 
   return (
@@ -37,6 +37,7 @@ export default async function ArticlePage({ params }: PageProps) {
         {/* 廃止済みの場合はアラートを表示 */}
         {abolishedLabel && <p className="abolished-alert">{abolishedLabel}</p>}
         <h1 className="mb-3 text-2xl font-bold">{article.title}</h1>
+        {}
 
         {/* キーワード情報は表示はしない */}
         {article.keywords.length > 0 && (
