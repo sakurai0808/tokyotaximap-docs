@@ -52,7 +52,7 @@ export default function GenreBrowse({
         ))}
       </div>
       {/* フィルターした記事一覧 */}
-      <div className="space-y-[24px] md:space-y-[30px]">
+      <div className="grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]">
         {visibleArticles.length === 0 ? (
           <p>このジャンルの記事はまだありません。</p>
         ) : (

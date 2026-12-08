@@ -30,7 +30,7 @@ export default async function CityPage({ params }: PageProps) {
       {articles.length === 0 ? (
         <p>このエリアの記事はまだありません。</p>
       ) : (
-        <div className="space-y-[24px] md:space-y-[30px]">
+        <div className="grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]">
           {articles.map((article) => (
             <ArticleCard key={article.slug} article={article} />
           ))}
