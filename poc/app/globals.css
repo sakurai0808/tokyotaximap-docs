@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3eee8;
-  --foreground: #171717;
+  --background: #f3eee8; /* ベースカラー */
+  --foreground: #171717; /* 文字色 */
+  --accent: #a0896e; /* プライマリーカラー */
 }
 
 @theme inline {
@@ -31,7 +32,7 @@ article h2 {
   font-weight: bold;
   margin-top: 1.75em; /* 追加：節の切れ目 */
   margin-bottom: 0.75em; /* 1em → 少し締める（直後のリスト／表用） */
-  border-left: 3px solid #95c7ec;
+  border-left: 3px solid #a0896e;
   padding-left: 0.5em;
 }
 
@@ -40,7 +41,7 @@ article h3 {
   font-weight: bold;
   margin-top: 1.4em; /* 追加：h2より少し弱く */
   margin-bottom: 0.75em;
-  border-bottom: 1px solid #95c7ec;
+  border-bottom: 1px solid #a0896e;
   padding-bottom: 0.5em;
 }
 
