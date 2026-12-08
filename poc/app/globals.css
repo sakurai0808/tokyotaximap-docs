@@ -9,6 +9,7 @@
   --surface-muted: #ebe4db; /* 表ヘッダなど薄い面 */
   --link: #0072b2; /* 本文リンク（Okabe-Itoの青） */
   --muted-foreground: #52525b; /* キャプションなど補助文字 */
+  --mark: #fcb900; /* 黄色マーカー */
 
   /* 枠線ブロック（意味色・仮） */
   --block-important: #e69f00;
@@ -166,6 +167,12 @@ article figcaption {
 article a {
   color: var(--link);
   text-decoration: underline;
+}
+
+/* 黄色マーカー */
+article mark {
+  background-color: transparent;
+  background-image: linear-gradient(transparent 60%, var(--mark) 60%);
 }
 
 /* 外部リンクには矢印マークをつける */
