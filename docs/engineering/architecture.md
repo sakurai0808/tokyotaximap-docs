@@ -314,10 +314,11 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 | 12 | `rehypeYouTube`（自作） | YouTubeのURLだけの段落を `iframe` にする |
 | 13 | `rehypeGoogleMap`（自作） | Googleマップの埋め込みURLだけの段落を `iframe` にする |
 | 14 | `rehypeLinkCard`（自作） | サイト内記事へのリンクだけの段落を、リンクカードにする |
-| 15 | `rehype-stringify` | HTMLの文字にする |
+| 15 | `rehypeTableScroll`（自作） | `table` を `div.table-scroll` で包む（SPの横スクロール用。2026-12-08） |
+| 16 | `rehype-stringify` | HTMLの文字にする |
 
 - 安全検査の設定は、初期値に2つだけ足す。`mark` タグを許す。`clobberPrefix` を空にする（初期値は `id` に `user-content-` を付けるため、`#見出し` のリンクと合わなくなる）。`br` は初期値で許されている
-- **自作の rehype プラグインは、安全検査（8）の後ろに置く。** `figure`、`figcaption`、`iframe`、`target`、`rel` は許可リストにないので、前に置くと消される。`remarkBlock` は mdast 側なので、安全検査の前に置く。`div` の `className`（`block-…`）は、安全検査の許可リストに足す
+- **自作の rehype プラグインは、安全検査（8）の後ろに置く。** `figure`、`figcaption`、`iframe`、`target`、`rel` は許可リストにないので、前に置くと消される。`remarkBlock` は mdast 側なので、安全検査の前に置く。`div` の `className`（`block-…`）は、安全検査の許可リストに足す。`table-scroll` の `div` は安全検査の**あと**に足すので、許可リストへの追加は不要
 - 以前の `remark-html` は外した。`remark-html` は、生HTMLを安全のために消す。代わりに `remark-rehype`、`rehype-raw`、`rehype-sanitize`、`rehype-stringify` を入れた。組み直した直後に、試験版の30本の `<article>` の中身を前後で比べ、同じだった（末尾の改行だけ違った）
 - 自作のプラグインは、どれも同じ形。`function rehypeX() { return (tree) => { const walk = (node) => { …; node.children?.forEach(walk); }; walk(tree); }; }`。木の節を1つずつ歩き、判定に合う節を書き換える。`.use(rehypeX)` と、`()` を付けずに渡す
 
@@ -334,6 +335,7 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 | Googleマップ | 段落の子が、空白を除いてリンク1つだけで、`href` が `https://www.google.com/maps/embed` で始まる | `iframe`。`src` は書かれたURLそのまま、`title` は「Googleマップ」に固定、`loading="lazy"`、`referrerPolicy="no-referrer-when-downgrade"`（Googleの埋め込みコードの標準の値） |
 | 枠線ブロック | `:::block[タイトル]{type=…}`（`remark-directive`）。`type` は `important` / `reference` / `plain` | `div`（`class="block-{type}"`）。タイトルは段落のまま（見出しにしない。2026-11-30決定）。`type` が不正、またはタイトルがないときは、ビルドを止める（`slug` 付きのエラー）。色は仮（橙 `#E69F00` / 水色 `#56B4E9` / plainは灰色枠。`poc/app/globals.css`。2026-12-02） |
 | リンクカード | 段落の子が、空白を除いてリンク1つだけで、`href` が `/slug/` の形（間に `/` がない）。一覧にその `slug` がある | `a.link-card`。中にサムネイル（`img`）とタイトル（`span`）。一覧は `getArticleSummaries()`（一度作って覚える）。見た目は横並び・幅120px・比率200:142（[コンテンツモデル](../design/content-model.md#リンクカード)） |
+| 表の横スクロール | 木の中の `table` | 親に `div.table-scroll` を被せる。CSSで `overflow-x: auto`（表に `display: block` はしない。[コンテンツモデル](../design/content-model.md#表)） |
 | 廃止の印 | front matterの `status: 廃止` と `abolishedAt: YYYY-MM`（`pinmap: false`）。Zodで関係を検査 | 記事ページ先頭に「YYYY年M月に廃止」（`.abolished-alert`）。一覧は `ArticleSummary.status` と `faTriangleExclamation`。タイトルは【廃止済み】。検索はタイトルに任せる（[コンテンツモデル](../design/content-model.md#廃止された出入口の記事)） |
 
 - YouTubeと地図とリンクカードは、文の途中のURLには反応しない。リンクのままになる（段落の子が、リンク1つだけのときだけ変える）
@@ -343,15 +345,18 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 
 確かめ方: 一時の記事（`poc/content/articles/` に置き、確認のあとで消す）を、`npm run dev` で開いて、HTMLを見る。画像は `figure` と `figcaption`、外部リンクは `target` と `rel`、YouTubeは短い形・長い形（`&t=30`）が `iframe` で、文の途中のURLがリンクのまま、地図は埋め込みURLが `iframe` で、短縮リンクが普通のリンクのまま、枠線は `class="block-…"` の `div`、リンクカードはサイト内リンクだけの段落がカードになり文中・無い `slug` は文字のリンクのまま、を確かめた。
 
-記事本文の見た目（2026-12-04・仮）: `@tailwindcss/typography` は入れず、`poc/app/globals.css` の `article …` に手書きした（見出し・段落・リスト・表・画像／キャプション）。`[slug]/page.tsx` の `prose` クラスは効いていないまま。見た目の正は [UI・UX設計の記事本文の見た目](../design/ui-ux.md#記事本文の見た目2026-12-04仮)。リストは Preflight の `list-style: none` を上書きして `disc` / `decimal` を戻す。表は左寄せ（content-modelどおり）。
+記事本文の見た目（2026-12-08・仮・レイアウト仕上げ）: `@tailwindcss/typography` は入れず、`poc/app/globals.css` の `article …` に手書きした（見出し・段落・リスト・表・画像／キャプション・iframe・枠・リンクカードの外側余白）。`ArticleBody.tsx` の効いていなかった `prose` クラスは削除した。見た目の正は [UI・UX設計の記事本文の見た目](../design/ui-ux.md#記事本文の見た目2026-12-08仮) と [記事ページの殻](../design/ui-ux.md#記事ページの殻2026-12-08仮)。リストは Preflight の `list-style: none` を上書きして `disc` / `decimal` を戻す。表は左寄せ（content-modelどおり）＋ `rehypeTableScroll`。
 
-画像の拡大（2026-12-08・仮）: `poc/app/components/ArticleBody.tsx`（`"use client"`）。本文 HTML を受け取り、`article` へのクリック委譲で `figure` 内の `img` だけを開く。開いている画像の `src` / `alt` は `useState`。閉じ方は検索モーダルと同じ（幕・閉じるボタン・Escの `useEffect`）。拡大画像のクリックは `stopPropagation` で幕が閉じないようにする。`[slug]/page.tsx` は `<ArticleBody html={article.contentHtml} />` を使う。見た目の正は [UI・UX設計](../design/ui-ux.md#記事本文の見た目2026-12-04仮)。
+画像の拡大（2026-12-08・仮）: `poc/app/components/ArticleBody.tsx`（`"use client"`）。本文 HTML を受け取り、`article` へのクリック委譲で `figure` 内の `img` だけを開く。開いている画像の `src` / `alt` は `useState`。閉じ方は検索モーダルと同じ（幕・閉じるボタン・Escの `useEffect`）。拡大画像のクリックは `stopPropagation` で幕が閉じないようにする。`[slug]/page.tsx` は `<ArticleBody html={article.contentHtml} />` を使う。見た目の正は [UI・UX設計](../design/ui-ux.md#記事本文の見た目2026-12-08仮)。
 
 空の `alt` の警告（2026-12-08）: `rehypeEmptyAltWarn`（`poc/lib/articles.ts`）。木を歩き、空の `alt` なら `console.warn`（止めない）。`node.children?.forEach(walk)` で再帰する（ルートだけ見ると `img` に届かない）。`rehypeLinkCard` より前に置く。
 
+表の横スクロール（2026-12-08）: `rehypeTableScroll`（`poc/lib/articles.ts`）。安全検査のあと・`rehype-stringify` の前。子を `map` し、`table` なら `div.table-scroll` で包む。見た目は `globals.css` の `.table-scroll`。
+
 まだ実装していないもの（記事のパーツの決めのうち）:
 
-- 色の本決め（枠線の色・h2左線の `#95C7EC` は仮。マーカー・文字・枠線の最終値は、全体デザインで決める）
+- 色の本決め（地色・枠線の色・h2左線の `#95C7EC` は仮。マーカー・文字・枠線の最終値は、全体デザインで決める。地色はあたたかい方向を検討）
+- タイトルのジャンル前置き（`【…を把握する】`）を外し、説明用フィールドへ分ける案（フィールド名未決）
 
 ### エリアから探す
 
@@ -488,7 +493,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
 | 本文のパーツの残り | コード | 記事パーツの表示まわりは一通り済み（[記事本文の表示](#記事本文の表示)）。色の本決め・拡大時キャプションなどは未決 |
-| 本文のCSSの仕上げ | 決める／コード | 仮は `globals.css` の手書きで済み（2026-12-04）。色の本決め、余白の本決め、`prose` クラスの整理（入れるか外すか） |
+| 本文のCSSの仕上げ | 決める／コード | レイアウト・余白の仮は済み（2026-12-08。`prose` 削除・表の横スクロール含む）。残りは色・フォントの本決め（[UI・UX](../design/ui-ux.md#記事本文の見た目2026-12-08仮)） |
 | 記事ページのデザイン | 決める | 重要ブロックの並び、「更新日時点の情報です」の注意書きの文言と置き場所 |
 
 **C. 画面・共通部品**
