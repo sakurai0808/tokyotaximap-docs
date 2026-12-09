@@ -8267,3 +8267,61 @@ Agent: `docs/design/ui-ux.md`、`docs/design/content-model.md`、`docs/engineeri
 
 - 必要なら docs／このログをコミット・push
 - 次テーマ: `generateMetadata`
+
+## 日時:2026-12-09 10:00 JST
+
+## 依頼者の発言
+
+```
+generateMetadata を段階実装（title → description → metadataBase → canonical/OGP）
+description 無しのフォールバックは出さない
+metadataBase は pages.dev
+PR #5 を作成・マージ。docsコミットの Cloudflare 赤印は font の既知っぽい失敗で、PR #5 は通った
+git pull したので docs／ログ更新よろ
+```
+
+## 回答
+
+- 記事ページに `generateMetadata`（PR #5）
+- 無い `description` は記事側で meta を付けない（layout の PoC 文が残ることがある）
+- 試験版 `metadataBase` は `https://tokyotaximap-docs.pages.dev`
+- Cloudflare の `1d86aa5` 失敗は `next/font/google`（Noto）まわり。メタデータ実装とは別件。PR #5 マージはチェック通過
+
+## 決定
+
+- `description` 無し → 記事側で `meta description` を出さない（2026-12-09）
+- `metadataBase` = 試験版 pages.dev（2026-12-09）
+
+## 実装
+
+依頼者: `poc/app/[slug]/page.tsx`、`poc/app/layout.tsx`（PR #5 マージ `09131ed`）
+
+Agent: `docs/design/seo.md`、`docs/design/content-model.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- `openGraph` は OGP 用の札を Next に渡す入れ物。`metadata.title` 等と出し先が違う
+- `` `${…}` `` の埋め込みには `$` が必要。バッククォート無しの `${…}` は構文エラー
+- `trailingSlash: true` のとき、canonical から末尾 `/` を外しても Next が付け直すことがある
+- Cloudflare の赤いチェックは、docs だけのコミットでも本物のビルドが走って落ちることがある（今回はフォント）
+
+## つまずいた点
+
+- 確認用にコードを崩したあと、誤ってパス文字がソースに混入 → 復元して再開
+- わざと壊す確認で、テンプレートのバッククォートを落としてページ全体が止まった
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| タブの title 形 | OK |
+| description あり／なしの meta | OK（無しは layout の PoC 文） |
+| canonical・og:image | OK（ソース） |
+| PR #5 Cloudflare | 通った |
+| docs コミット `1d86aa5` Cloudflare | font エラーで失敗（別件） |
+
+## 次のステップ
+
+- 必要なら docs／このログをコミット・push
+- 残り SEO: JSON-LD、sitemap、robots、404、本番 `metadataBase`
+- 任意: Cloudflare の `next/font/google` 不安定さへの対策（Next 上げ／`local` 化）
