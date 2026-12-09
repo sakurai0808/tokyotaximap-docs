@@ -16,6 +16,7 @@ const notoSansJp = Noto_Sans_JP({
 export const metadata: Metadata = {
   title: "東京都心タクマップ PoC",
   description: "Markdown記事表示とPagefind検索のPoC",
+  metadataBase: new URL("https://tokyotaximap-docs.pages.dev"),
 };
 
 export default function RootLayout({

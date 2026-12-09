@@ -1,5 +1,6 @@
 // 記事詳細ページ。JSXでHTMLページを組み立てる(ブラウザがそのHTMLを表示する)
 
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllSlugs, getArticleBySlug } from "@/lib/articles"; // articles.tsから機能をインポート
 import ArticleBody from "../components/ArticleBody";
@@ -12,6 +13,40 @@ type PageProps = {
 // ビルド時に「どのslugのページを事前に作るか」を教える関数
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
+}
+
+// メタデータを作成する
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getArticleBySlug(slug);
+
+  if (!article) {
+    return {};
+  }
+
+  // まず土台を作る
+  const metadata: Metadata = {
+    title: `${article.title} | 東京都心タクマップ`,
+  };
+
+  metadata.alternates = {
+    canonical: `/${slug}/`,
+  };
+
+  metadata.openGraph = {
+    title: `${article.title} | 東京都心タクマップ`,
+    images: [{ url: article.thumbnail }],
+  };
+
+  // descriptionが登録されている場合、それをメタデータに注入
+  if (article.description) {
+    metadata.description = article.description; // ブラウザやGoogle向け
+    metadata.openGraph.description = article.description; // SNSのカード向け。openGraphは、Nextで書くときの入れ物の名前
+  }
+
+  return metadata;
 }
 
 // URLアクセス時にHTMLを返す処理
