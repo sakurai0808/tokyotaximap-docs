@@ -26,9 +26,17 @@ export async function generateMetadata({
     return {};
   }
 
-  return {
+  // まず土台を作る
+  const metadata: Metadata = {
     title: `${article.title} | 東京都心タクマップ`,
   };
+
+  // descriptionが登録されている場合、それをメタデータに注入
+  if (article.description) {
+    metadata.description = article.description;
+  }
+
+  return metadata;
 }
 
 // URLアクセス時にHTMLを返す処理
