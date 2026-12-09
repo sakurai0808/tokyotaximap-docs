@@ -31,9 +31,19 @@ export async function generateMetadata({
     title: `${article.title} | 東京都心タクマップ`,
   };
 
+  metadata.alternates = {
+    canonical: `/${slug}/`,
+  };
+
+  metadata.openGraph = {
+    title: `${article.title} | 東京都心タクマップ`,
+    images: [{ url: article.thumbnail }],
+  };
+
   // descriptionが登録されている場合、それをメタデータに注入
   if (article.description) {
-    metadata.description = article.description;
+    metadata.description = article.description; // ブラウザやGoogle向け
+    metadata.openGraph.description = article.description; // SNSのカード向け。openGraphは、Nextで書くときの入れ物の名前
   }
 
   return metadata;
