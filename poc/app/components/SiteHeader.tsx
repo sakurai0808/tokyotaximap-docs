@@ -6,18 +6,21 @@ import Link from "next/link";
 
 import type { SuggestItem } from "@/lib/articles";
 import SuggestBox from "../search/SuggestBox";
+import { cities, cityPaths, categories, categoryPaths } from "@/lib/schema";
 
 export default function SiteHeader({ items }: { items: SuggestItem[] }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    // そもそも閉じているときはリターン
-    if (!isOpen) return;
+    // 両方とも閉じているときはリターン
+    if (!isSearchOpen && !isMenuOpen) return;
 
     // Escが押されたとき、閉じる
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setIsOpen(false);
+        setIsSearchOpen(false);
+        setIsMenuOpen(false);
       }
     }
 
@@ -25,17 +28,17 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen]);
+  }, [isSearchOpen, isMenuOpen]);
 
   return (
     <header className="flex items-center justify-between px-6 py-3 border-b">
       <Link href="/">東京都心タクマップ</Link>
-      <button type="button" onClick={() => setIsOpen(true)}>
+      <button type="button" onClick={() => setIsSearchOpen(true)}>
         検索
       </button>
-      {isOpen && (
+      {isSearchOpen && (
         <div
-          onClick={() => setIsOpen(false)}
+          onClick={() => setIsSearchOpen(false)}
           className="fixed inset-0 z-[1100] bg-black/40 p-4 pt-16"
         >
           <div
@@ -45,13 +48,75 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
             <div className="mb-3 flex justify-end">
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={() => setIsSearchOpen(false)}
                 className="px-2 py-1 text-sm text-zinc-600"
               >
                 閉じる
               </button>
             </div>
-            <SuggestBox items={items} onAfterSubmit={() => setIsOpen(false)} />
+            <SuggestBox
+              items={items}
+              onAfterSubmit={() => setIsSearchOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+      <button type="button" onClick={() => setIsMenuOpen(true)}>
+        メニュー
+      </button>
+      {isMenuOpen && (
+        <div
+          onClick={() => setIsMenuOpen(false)}
+          className="fixed inset-0 z-[1100] bg-black/40 p-4 pt-16"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto max-w-3xl rounded-lg bg-white p-4 shadow-lg text-zinc-900"
+          >
+            <div className="mb-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-2 py-1 text-sm text-zinc-600"
+              >
+                閉じる
+              </button>
+            </div>
+            {/* トップへのリンク */}
+            <Link href="/" onClick={() => setIsMenuOpen(false)}>
+              トップ
+            </Link>
+            {/* 新着記事一覧へのリンク */}
+            <Link href="/articles/" onClick={() => setIsMenuOpen(false)}>
+              新着・記事一覧
+            </Link>
+            {/* ジャンル分類へのリンク */}
+            <h2>ジャンルから探す</h2>
+            {categories.map((c) => (
+              <Link
+                key={categoryPaths[c]}
+                href={`/genre/${categoryPaths[c]}/`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {c}
+              </Link>
+            ))}
+            {/* エリア分類へのリンク */}
+            <h2>エリアから探す</h2>
+            {cities.map((c) => (
+              <Link
+                key={cityPaths[c]}
+                href={`/area/${cityPaths[c]}/`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {c}
+              </Link>
+            ))}
+            {/* その他（ページ未移設・準備中） */}
+            <h2>その他</h2>
+            <p>このウェブサイトの使い方（準備中）</p>
+            <p>「東京都心タクマップ」を作った経緯（準備中）</p>
+            <p>プライバシーポリシー（準備中）</p>
           </div>
         </div>
       )}
