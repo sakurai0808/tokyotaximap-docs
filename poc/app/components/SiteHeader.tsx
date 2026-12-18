@@ -31,11 +31,18 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
   }, [isSearchOpen, isMenuOpen]);
 
   return (
-    <header className="flex items-center justify-between px-6 py-3 border-b">
+    <header className="sticky top-0 z-[100] flex items-center justify-between bg-white px-6 py-3 border-b border-border">
       <Link href="/">東京都心タクマップ</Link>
-      <button type="button" onClick={() => setIsSearchOpen(true)}>
-        検索
-      </button>
+      <div className="flex items-center gap-4">
+        <button type="button" onClick={() => setIsMenuOpen(true)}>
+          メニュー
+        </button>
+        <button type="button" onClick={() => setIsSearchOpen(true)}>
+          検索
+        </button>
+      </div>
+
+      {/* 検索ボタンを押したとき */}
       {isSearchOpen && (
         <div
           onClick={() => setIsSearchOpen(false)}
@@ -61,9 +68,8 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
           </div>
         </div>
       )}
-      <button type="button" onClick={() => setIsMenuOpen(true)}>
-        メニュー
-      </button>
+
+      {/* ハンバーガーメニューを押したとき */}
       {isMenuOpen && (
         <div
           onClick={() => setIsMenuOpen(false)}
