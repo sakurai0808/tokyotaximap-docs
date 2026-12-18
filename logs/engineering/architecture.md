@@ -8385,3 +8385,58 @@ Agent: `docs/engineering/architecture.md`、`docs/design/ui-ux.md`、`docs/desig
 - 見た目整え（ヘッダー並び・メニュー余白・アイコン）は任意
 - カードに publishedAt／updatedAt 両方出すかは未決
 - 残り SEO: JSON-LD、sitemap、robots、404、本番 metadataBase
+
+## 日時:2026-12-18 18:31 JST
+
+## 依頼者の発言
+
+```
+ハンバーガーUI（H1〜H3）を段階実装。ジャンル／エリアは枠なし文字リンク。FAは段階を分けて導入
+メニューが長いと背面がスクロールする問題 → パネル内スクロール＋body lock
+リンク色・下線はメニューでは必須でないかも、準備中がある今はこのまま
+docs／ログ更新とコミットまでOK
+```
+
+## 回答
+
+- UI整えを docs／このログに反映（コードは `feature/hamburfer-ui` 上で依頼者がコミット済み）
+- メニューリンクの「本文色・下線なし」案は未決のままメモ
+
+## 決定
+
+- ヘッダー: sticky・白背景・右にメニュー→検索（FA＋`aria-label`）（2026-12-18）
+- メニュー内: 縦並び。ジャンル／エリアは文字リンク（枠なし）
+- 長いメニュー: パネル内 `overflow-y-auto`＋開閉中は `body` スクロール禁止
+- メニューの `text-link underline` は当面維持（準備中との区別）。将来の見た目変更は任意
+
+## 実装
+
+依頼者: `poc/app/components/SiteHeader.tsx`（`ddd12d5` / `57a7ef8` / `3ddae30`）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- `justify-between` で子が3人以上だと中央に空きが出る → 右は箱でまとめる
+- アイコンだけにするときは `aria-label` が名前になる
+- モーダルは「パネル内スクロール」と「背面ロック」の両方が必要なことが多い
+
+## つまずいた点
+
+- ヘッダー class に `sticky`／`bg-white` の付け忘れ（箱だけ先にできた）
+- ジャンル／エリアの `h2`・`Link` の class そろい漏れ
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| sticky ヘッダー | OK |
+| FA メニュー／検索 | OK |
+| メニュー縦並び・準備中の薄い文字 | OK |
+| パネル内スクロール＋背面ロック | OK（lock 無しだと背面が動くことも確認） |
+
+## 次のステップ
+
+- この docs／ログをコミット。必要なら `feature/hamburfer-ui` を push → PR
+- カードに publishedAt／updatedAt 両方出すかは未決
+- 残り SEO: JSON-LD、sitemap、robots、404、本番 metadataBase
