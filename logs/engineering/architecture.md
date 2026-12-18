@@ -8325,3 +8325,63 @@ Agent: `docs/design/seo.md`、`docs/design/content-model.md`、`docs/engineering
 - 必要なら docs／このログをコミット・push
 - 残り SEO: JSON-LD、sitemap、robots、404、本番 `metadataBase`
 - 任意: Cloudflare の `next/font/google` 不安定さへの対策（Next 上げ／`local` 化）
+
+## 日時:2026-12-18 16:05 JST
+
+## 依頼者の発言
+
+```
+ハンバーガーメニューの機能初版を段階実装（開閉→トップ／エリア→ジャンルページ→メニューリンク→/articles/→その他準備中）
+新着の並びは publishedAt（Recommended）。カードに執筆日＋更新日を出す案はあとでdocsへ
+確認1 OK。docs／ログ更新よろ
+以前の generateMetadata（OGP・canonical・description）も一緒に更新できる？無理なら別で
+```
+
+## 回答
+
+- ハンバーガー機能初版の決めと実装状況を docs／このログに反映
+- `generateMetadata`（title・任意 description・canonical・OGP・試験版 metadataBase）は **すでに** `eae1035`（2026-12-09）で `seo.md` / `content-model` / `architecture` / 本ログに記録済み。今回の追記対象はハンバーガー周り。二重更新は不要
+
+## 決定
+
+- メニュー開き方: 検索と同じ幕＋パネル。SP／PCともハンバーガー（2026-12-18）
+- メニュー並び: トップ → 新着・記事一覧 → ジャンル10 → エリア → その他（準備中は Link にしない）
+- ジャンルURL: `/genre/{英字}/`（`categoryPaths`。中黒キーは引用符）
+- 新着: `/articles/`。並びは `publishedAt` 新しい順（キャッシュ配列はコピーしてから sort）
+- カード日付の両方表示は案として未決のまま残す
+
+## 実装
+
+依頼者: `SiteHeader.tsx`、`schema.ts`（`categoryPaths`）、`articles.ts`（予約語・`getArticleSummariesByCategory`・`ArticleSummary.publishedAt`）、`genre/[category]/page.tsx`、`articles/page.tsx`（feature/hamburger 上のコミット群）
+
+Agent: `docs/engineering/architecture.md`、`docs/design/ui-ux.md`、`docs/design/content-model.md`、`docs/requirements/features.md`、このログ
+
+## 学んだこと
+
+- 検索とメニューは state を分ける（`isSearchOpen` / `isMenuOpen`）。付け替え漏れはエラーにならず幕が残る
+- オブジェクト鍵の中黒 `・` は引用符が必要（識別子として使えない）
+- `getArticleSummaries()` の配列を直接 `.sort()` するとキャッシュを壊す
+- 区は `.includes`、ジャンルは `===`（配列 vs 単一値）
+
+## つまずいた点
+
+- Esc の `useEffect` の伸ばし方（両方閉じる・依存配列に2つ）
+- `toArticleSummary` に型だけ足して return へ渡し忘れ（保存忘れ）
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| メニュー開閉（閉じる／幕／Esc） | OK |
+| トップ・エリア・ジャンル・新着リンク | OK |
+| `/genre/facility/` 等 | OK |
+| `/articles/` の publishedAt 順 | OK |
+| その他がリンクでないこと | OK |
+| generateMetadata の docs | 既存 `eae1035` で足りている |
+
+## 次のステップ
+
+- 必要なら docs／このログをコミット（コードの「その他」未コミットがあればまとめるか分ける）
+- 見た目整え（ヘッダー並び・メニュー余白・アイコン）は任意
+- カードに publishedAt／updatedAt 両方出すかは未決
+- 残り SEO: JSON-LD、sitemap、robots、404、本番 metadataBase
