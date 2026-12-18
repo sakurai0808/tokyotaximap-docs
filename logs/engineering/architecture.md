@@ -8440,3 +8440,62 @@ Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このロ�
 - この docs／ログをコミット。必要なら `feature/hamburfer-ui` を push → PR
 - カードに publishedAt／updatedAt 両方出すかは未決
 - 残り SEO: JSON-LD、sitemap、robots、404、本番 metadataBase
+
+## 日時:2026-12-18 23:08 JST
+
+## 依頼者の発言
+
+```
+SEO続き（robots → sitemap → not-found → JSON-LD）を段階実装・確認OK。各コードはコミット済み
+前の z-index（ヘッダー z-[1100]）も合わせて docs／ログ更新よろ
+（途中: main に switch したあと pull 前で古い z-[100] を見て混乱 → pull で解消）
+```
+
+## 回答
+
+- SEO実装状況とヘッダー重ね順の本決めを docs／このログに反映
+- コードコミットは依頼者済み（`feature/seo-robots-sitemap`）
+
+## 決定
+
+- ヘッダー `sticky` の z-index は **`z-[1100]`**（Leaflet〜1000より上。幕と同じ。スタッキングコンテキストで幕だけ上げても足りない）（2026-12-18・`402c46d`）
+- 試験版 `robots.txt` は Allow のみ（Disallow なし）。noindex は `_headers` 担当
+- サイトマップURLは末尾 `/`。載せる範囲はトップ・articles・area・genre・全記事（search は初版対象外）
+- JSON-LD は `Article` のみ・`author` なし（初版）
+
+## 実装
+
+依頼者:
+- z-index: `SiteHeader.tsx`（`402c46d`、PR #8）
+- SEO: `robots.ts`（`3d71867`）・`sitemap.ts`（`b478832`）・`not-found.tsx`（`577e36f`）・`[slug]/page.tsx` JSON-LD（`7a386fe`）
+
+Agent: `docs/design/seo.md`、`docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- `sticky`＋`z-index` の親はスタッキングコンテキストを作る。子の大きな z-index は親の箱の外では効かない
+- `output: "export"` の `robots.ts` / `sitemap.ts` には `dynamic = "force-static"` が必要になりうる
+- テンプレートの埋め込みは `${…}`。`#{…}` はただの文字
+- `allow: "/"` の `/` を IME の中黒 `・` と取り違えると、エラーにならず変な robots になる
+- JSON-LD の確認は dev の view-source より Elements（または `out/` の HTML）
+
+## つまずいた点
+
+- ローカル `main` を pull する前に古いヘッダーを見て「直ってない」と誤認
+- JSON-LD を view-source で探して見つからず → Elements で確認
+
+## 確認結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| ヘッダー／メニューが地図より上（z-1100） | OK（pull 後） |
+| `out/robots.txt` | OK |
+| `out/sitemap.xml`（末尾 `/`・件数） | OK |
+| 独自404・`out/404.html` | OK |
+| JSON-LD（Elements） | OK |
+
+## 次のステップ
+
+- この docs／ログをコミット。必要なら SEO ブランチを push → PR
+- 残り SEO: 本番 `metadataBase`／絶対URL差し替え、JSON-LD の `author`、記事以外のメタ
+- カードに publishedAt／updatedAt 両方出すかは未決

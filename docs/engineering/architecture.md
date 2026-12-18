@@ -153,7 +153,8 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 
 見た目・重ね順（PoC）:
 
-- 幕: `fixed inset-0 z-[1100] bg-black/40`。Leafletのコントロールはだいたい z-index 〜1000のため、`z-50` だと地図の下に隠れる。検索とメニューで同じ重ね順
+- ヘッダー: `sticky top-0 z-[1100]`（**2026-12-18**。当初 `z-[100]` だと、幕の `z-[1100]` がヘッダーのスタッキングコンテキスト内に閉じ、Leaflet〜1000の下に回る。スクロールで地図がヘッダー前面に出る／メニュー中に地図が見える、の両方の原因。ヘッダーを `z-[1100]` に揃えて解消。`402c46d`）
+- 幕: `fixed inset-0 z-[1100] bg-black/40`。Leafletのコントロールはだいたい z-index 〜1000のため、ヘッダー／幕はそれ以上が必要。検索とメニューで同じ重ね順
 - 白パネル: `max-w-3xl`（記事ページと同じ幅感）＋ `text-zinc-900`。OSがダークのとき `globals.css` の `--foreground: #ededed` が白背景に乗ると文字が薄くなるため、パネル側で濃い文字色を固定する
 - 入力と検索ボタンは横並び（`flex`）。モーダルを開いたら入力に `autoFocus`
 
@@ -175,7 +176,7 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 
 - `poc/lib/schema.ts` の `categoryPaths: Record<Category, string>`（日本語ジャンル名→URL英字）。オブジェクト鍵に中黒 `・` がある「抜け道・定番ルート」は引用符付き鍵にする
 - ジャンル／新着用の予約語は上の [URLルーティング](#urlルーティング) を参照
-- ヘッダー: `sticky top-0 z-[100] bg-white`。右にメニュー（`faBars`）→検索（`faMagnifyingGlass`）を `flex` でまとめ、各ボタンに `aria-label`
+- ヘッダー: `sticky top-0 z-[1100] bg-white`（Leafletより上。理由は上の「見た目・重ね順」）。右にメニュー（`faBars`）→検索（`faMagnifyingGlass`）を `flex` でまとめ、各ボタンに `aria-label`
 - メニュー内: `nav` を `flex flex-col gap-6`。リンクは当面 `text-link underline`（準備中と区別。本文色・下線なしへの変更は任意・後回し可）。準備中は `text-muted-foreground`
 - 長いメニュー: 白パネルに `max-h-[calc(100dvh-5rem)] overflow-y-auto`。開いているあいだは `document.body.style.overflow = "hidden"`（検索／メニュー共通の `useEffect`。閉じたら元に戻す）
 
@@ -377,6 +378,10 @@ front matter の `youtube`（動画ID）は廃止した（2026-12-08）。`schem
 タイトル前置きの分離（2026-12-08・PR #3）: `poc/lib/schema.ts` に任意の `description`（`z.string().min(1).optional()`）。`poc/app/[slug]/page.tsx` で、あるときだけメタの下・サムネの前に表示。試験版記事はジャンルの【】を `title` から外し、必要な本に `description` を記入。`【廃止済み】` は残す。正は [コンテンツモデル](../design/content-model.md#必須キー)。
 
 `generateMetadata`（2026-12-09・PR #5）: `poc/app/[slug]/page.tsx`。`<title>` は `` `${article.title} | 東京都心タクマップ` ``。`description` があるときだけ `metadata.description` と `openGraph.description` に載せる（無いときは記事側で付けない本決め）。`alternates.canonical` は `` `/${slug}/` ``。`openGraph` の画像は `thumbnail`。`layout.tsx` に試験版の `metadataBase`（`https://tokyotaximap-docs.pages.dev`）。正は [SEO・AEO](../design/seo.md)。
+
+JSON-LD（2026-12-18）: 同ページに `<script type="application/ld+json">`（`JSON.stringify`）。`@type: Article`。`headline`・`datePublished`・`dateModified`・`image`（試験版ドメイン＋`thumbnail` の絶対URL）。`description` はあるときだけ。`author` は未決のため入れない。devの「ページのソース」では見えないことがある → Elements か `out/{slug}/index.html` で確認。正は [SEO・AEO](../design/seo.md#robots-sitemap-404json-ld2026-12-18)。
+
+`robots.txt` / `sitemap.xml` / 404（2026-12-18）: `poc/app/robots.ts`・`sitemap.ts`（どちらも `export const dynamic = "force-static"`。`output: "export"` 向け）。`not-found.tsx` → ビルドで `out/404.html`。詳細は [SEO・AEO](../design/seo.md#robots-sitemap-404json-ld2026-12-18)。
 
 枠・廃止の意味色（2026-12-09本決め）: important／reference／plain と廃止（`--danger*`）は、2026-12-02〜03から使っていた色を据え置きで本決め。正は [コンテンツモデル](../design/content-model.md#枠線ブロック)・[UI・UX](../design/ui-ux.md#ページの地色色トークン2026-12-08)。
 
@@ -587,9 +592,9 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
 | `generateMetadata`（`description`、`canonical`、タイトルの形、OGP画像） | コード | **済み（PR #5）**。記事ページ表示の `description` は PR #3。メタはタイトル形・任意の description・canonical・OGP（`thumbnail`）・試験版 `metadataBase`。無い記事の description フォールバックは「出さない」本決め（2026-12-09） |
-| 構造化データ（JSON-LD、`Article`） | コード | 作者（`author`）はプロフィールページのあとに決める |
-| `sitemap.xml`、`robots.txt` | コード | 自動で作る |
-| 404ページ | コード | 存在しないURLで出す。検索結果に載せない |
+| 構造化データ（JSON-LD、`Article`） | コード | **初版済み（2026-12-18）**。`author` はプロフィールページのあとに決める |
+| `sitemap.xml`、`robots.txt` | コード | **済み（2026-12-18）**。`app/robots.ts`・`app/sitemap.ts`。試験版ドメイン。インデックス抑制は `_headers` の `noindex` に任せる |
+| 404ページ | コード | **済み（2026-12-18）**。`app/not-found.tsx` → `out/404.html`。試験版は全体 `noindex` |
 
 **G. 記事の約300本の移行（[WordPressからの移行](../operations/migration.md)）**
 

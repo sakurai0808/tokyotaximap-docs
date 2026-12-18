@@ -45,6 +45,17 @@
 
 `summary` は使わない。記事が無い `slug` のときは `{}` を返し、画面の `notFound()` に任せる。
 
+### `robots` / `sitemap` / 404 / JSON-LD（2026-12-18）
+
+試験版の土台URLは `https://tokyotaximap-docs.pages.dev`（`metadataBase` と同じ）。本番ドメイン切替時に `robots`・`sitemap`・JSON-LDの絶対URLも差し替える。
+
+| 項目 | 実装 | 内容 |
+| --- | --- | --- |
+| `robots.txt` | `poc/app/robots.ts` | `User-Agent: *` / `Allow: /`。`Sitemap:` に試験版の `sitemap.xml`。試験版でも Disallow は付けない（インデックス抑制は `_headers` の `noindex`）。`export const dynamic = "force-static"`（`output: "export"` 向け） |
+| `sitemap.xml` | `poc/app/sitemap.ts` | トップ・`/articles/`・全区・全ジャンル・全記事。URLは末尾 `/`（`trailingSlash: true` と整合）。同様に `force-static` |
+| 404 | `poc/app/not-found.tsx` | 日本語案内＋トップへ戻る。ビルドで `out/404.html`（Cloudflare Pagesが無いURLに使う） |
+| JSON-LD | `poc/app/[slug]/page.tsx` | `Article`。公開日・更新日・見出し・画像（絶対URL）。`description` はあるときだけ。`author` なし（未決） |
+
 ## 未決定
 
 - プロフィールページに載せる中身（名前の出し方、写真、連絡先の窓口）
