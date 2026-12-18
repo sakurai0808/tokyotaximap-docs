@@ -519,3 +519,20 @@ export function getArticleSummariesByCity(cityName: City): ArticleSummary[] {
 
   return articleSummariesByCity;
 }
+
+// ジャンル名を受け取って、ArticleSummaryを返す
+export function getArticleSummariesByCategory(
+  categoryName: Category,
+): ArticleSummary[] {
+  const articleSummariesByCategory: ArticleSummary[] = [];
+
+  for (const slug of getAllSlugs()) {
+    const { frontMatter } = readArticleFile(slug);
+
+    if (frontMatter.category === categoryName) {
+      articleSummariesByCategory.push(toArticleSummary(slug, frontMatter));
+    }
+  }
+
+  return articleSummariesByCategory;
+}
