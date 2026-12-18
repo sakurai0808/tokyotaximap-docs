@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import type { SuggestItem } from "@/lib/articles";
 import SuggestBox from "../search/SuggestBox";
+import { cities, cityPaths } from "@/lib/schema";
 
 export default function SiteHeader({ items }: { items: SuggestItem[] }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -81,7 +82,19 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 閉じる
               </button>
             </div>
-            <p>メニュー</p>
+            <Link href="/" onClick={() => setIsMenuOpen(false)}>
+              トップ
+            </Link>
+            <h2>エリアから探す</h2>
+            {cities.map((c) => (
+              <Link
+                key={cityPaths[c]}
+                href={`/area/${cityPaths[c]}/`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {c}
+              </Link>
+            ))}
           </div>
         </div>
       )}
