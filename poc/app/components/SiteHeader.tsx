@@ -112,6 +112,11 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 {c}
               </Link>
             ))}
+            {/* その他（ページ未移設・準備中） */}
+            <h2>その他</h2>
+            <p>このウェブサイトの使い方（準備中）</p>
+            <p>「東京都心タクマップ」を作った経緯（準備中）</p>
+            <p>プライバシーポリシー（準備中）</p>
           </div>
         </div>
       )}
