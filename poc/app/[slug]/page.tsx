@@ -58,6 +58,19 @@ export default async function ArticlePage({ params }: PageProps) {
     notFound();
   }
 
+  // 検索エンジンに向けた記事ページの札を作成する
+  const baseUrl = "https://tokyotaximap-docs.pages.dev";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    image: [`${baseUrl}${article.thumbnail}`],
+    ...(article.description ? { description: article.description } : {}),
+  };
+
   // 廃止済みの記事用のラベルを作成する
   let abolishedLabel: string | null = null;
   if (article.status === "廃止" && article.abolishedAt) {
@@ -67,6 +80,13 @@ export default async function ArticlePage({ params }: PageProps) {
 
   return (
     <main className="mx-auto box-border w-full max-w-3xl min-w-0 overflow-x-auto px-6 py-12">
+      {/* 検索エンジン向け */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd),
+        }}
+      />
       {/* Pagefindが索引する範囲(pagefindはHTMLを探索する) */}
       <div data-pagefind-body>
         {/* 廃止済みの場合はアラートを表示 */}
