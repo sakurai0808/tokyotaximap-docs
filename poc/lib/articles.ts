@@ -29,7 +29,7 @@ export type Article = ArticleFrontMatter & {
 };
 
 // 使えないslugを定義する
-const reservedSlugs = ["area", "search", "pagefind", "404"];
+const reservedSlugs = ["area", "search", "pagefind", "404", "genre"];
 
 // 全ての記事のデータの一覧を作る関数
 export function getAllSlugs(): string[] {

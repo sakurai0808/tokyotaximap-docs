@@ -39,6 +39,19 @@ export const cityPaths: Record<City, string> = {
   都心以外の区: "others",
 };
 
+export const categoryPaths: Record<Category, string> = {
+  幹線道路: "main-road",
+  交差点: "intersection",
+  主要駅: "station",
+  施設: "facility",
+  通称がある道: "named-road",
+  抜け道・定番ルート: "shortcut",
+  首都高: "shutoko",
+  タクシー基礎: "taxi-basics",
+  主要エリア解説: "area-guide",
+  その他お役立ち知識: "knowledge",
+};
+
 const dateSchema = z.date().transform((d) => d.toISOString().slice(0, 10)); // Dateとして受け取り、YYYY-MM-DDの文字列に変換する
 
 // front matterのルールを決める
