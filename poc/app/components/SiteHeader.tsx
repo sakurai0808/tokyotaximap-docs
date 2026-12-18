@@ -4,6 +4,9 @@ import { useState } from "react";
 import { useEffect } from "react";
 import Link from "next/link";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBars, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+
 import type { SuggestItem } from "@/lib/articles";
 import SuggestBox from "../search/SuggestBox";
 import { cities, cityPaths, categories, categoryPaths } from "@/lib/schema";
@@ -34,11 +37,19 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
     <header className="sticky top-0 z-[100] flex items-center justify-between bg-white px-6 py-3 border-b border-border">
       <Link href="/">東京都心タクマップ</Link>
       <div className="flex items-center gap-4">
-        <button type="button" onClick={() => setIsMenuOpen(true)}>
-          メニュー
+        <button
+          type="button"
+          aria-label="メニュー"
+          onClick={() => setIsMenuOpen(true)}
+        >
+          <FontAwesomeIcon icon={faBars} />
         </button>
-        <button type="button" onClick={() => setIsSearchOpen(true)}>
-          検索
+        <button
+          type="button"
+          aria-label="検索"
+          onClick={() => setIsSearchOpen(true)}
+        >
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
         </button>
       </div>
 
