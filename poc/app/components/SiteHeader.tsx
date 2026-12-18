@@ -86,6 +86,10 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
             <Link href="/" onClick={() => setIsMenuOpen(false)}>
               トップ
             </Link>
+            {/* 新着記事一覧へのリンク */}
+            <Link href="/articles/" onClick={() => setIsMenuOpen(false)}>
+              新着・記事一覧
+            </Link>
             {/* ジャンル分類へのリンク */}
             <h2>ジャンルから探す</h2>
             {categories.map((c) => (
