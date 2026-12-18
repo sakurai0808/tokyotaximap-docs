@@ -26,7 +26,7 @@ export default async function CityPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto max-w-[1052px] px-6 py-12">
-      <h1 className="mb-[1em] text-2xl font-bold">{cityName}</h1>
+      <h1 className="mb-[1em] text-2xl font-bold">「{cityName}」の記事</h1>
       {articles.length === 0 ? (
         <p>このエリアの記事はまだありません。</p>
       ) : (
