@@ -29,7 +29,14 @@ export type Article = ArticleFrontMatter & {
 };
 
 // 使えないslugを定義する
-const reservedSlugs = ["area", "search", "pagefind", "404", "genre"];
+const reservedSlugs = [
+  "area",
+  "search",
+  "pagefind",
+  "404",
+  "genre",
+  "articles",
+];
 
 // 全ての記事のデータの一覧を作る関数
 export function getAllSlugs(): string[] {
@@ -44,6 +51,7 @@ export type ArticleSummary = {
   slug: string;
   title: string;
   category: string;
+  publishedAt: string;
   updatedAt: string;
   thumbnail: string;
   status?: "廃止";
@@ -84,6 +92,7 @@ function toArticleSummary(
     slug,
     title: frontMatter.title,
     category: frontMatter.category,
+    publishedAt: frontMatter.publishedAt,
     updatedAt: frontMatter.updatedAt,
     thumbnail: frontMatter.thumbnail,
     status: frontMatter.status,
@@ -93,7 +102,7 @@ function toArticleSummary(
 // 覚え書き用の箱を置く
 let articleSummariesCache: ArticleSummary[] | null = null;
 
-// 記事のスラッグ、タイトルを返す関数
+// 全記事のスラッグ、タイトルを返す関数
 export function getArticleSummaries(): ArticleSummary[] {
   // cacheがnullでなければ、そのまま返す
   if (articleSummariesCache !== null) {
