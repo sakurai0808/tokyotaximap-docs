@@ -46,7 +46,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
   }, [isSearchOpen, isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-[100] flex items-center justify-between bg-white px-6 py-3 border-b border-border">
+    <header className="sticky top-0 z-[1100] flex items-center justify-between bg-white px-6 py-3 border-b border-border">
       <Link href="/">東京都心タクマップ</Link>
       <div className="flex items-center gap-4">
         <button
