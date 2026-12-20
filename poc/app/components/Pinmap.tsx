@@ -87,7 +87,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
       : items.filter((item) => item.category === selectedCategory);
 
   return (
-    <>
+    <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -162,6 +162,6 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
           ))}
         </MarkerClusterGroup>
       </MapContainer>
-    </>
+    </div>
   );
 }
