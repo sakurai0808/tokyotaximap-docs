@@ -13,9 +13,17 @@ export default function Home() {
   const articles = getArticleSummaries();
 
   return (
-    <main className="px-6 py-4 space-y-[50px] md:space-y-[100px]">
+    <main className="px-6 py-8 space-y-[50px] md:space-y-[100px]">
       {/* ピンマップ */}
-      <PinmapLoader items={pinmapItems} />
+      <div>
+        <h2 className="text-center text-2xl mb-[0.5em] font-bold">
+          早わかりピンマップ
+        </h2>
+        <p className="text-center text-sm text-zinc-600 mb-4">
+          カテゴリ選択ボタンを押すか、地図を動かしてお好きなポイントを押すと簡単な情報が表示されます。
+        </p>
+        <PinmapLoader items={pinmapItems} />
+      </div>
       {/* ジャンルから探す */}
       <GenreBrowse articles={articles} />
       {/* 「エリアから探す」 */}
