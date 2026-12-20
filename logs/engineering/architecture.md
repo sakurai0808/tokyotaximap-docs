@@ -8499,3 +8499,35 @@ Agent: `docs/design/seo.md`、`docs/design/ui-ux.md`、`docs/engineering/archite
 - この docs／ログをコミット。必要なら SEO ブランチを push → PR
 - 残り SEO: 本番 `metadataBase`／絶対URL差し替え、JSON-LD の `author`、記事以外のメタ
 - カードに publishedAt／updatedAt 両方出すかは未決
+
+---
+
+# 作業ログ（2026-12-20 21:36 JST）
+
+## 実施したこと
+
+- 記事ページ（`poc/app/[slug]/page.tsx`）のメタ情報のすぐ下に注意書きを追加し、メタ情報に項目名（`カテゴリ:`・`公開日:`・`更新日:`）を付けた
+- docs・ログに注意書きの文言・置き場所とメタ情報の変更を記録
+
+## 決定したこと
+
+- **注意書きの置き場所**: メタ情報のすぐ下（急いで検索しているときでも更新日とセットで目に入るため）
+- **注意書きの文言**: 「この情報は記載の更新日時点のものです。現場での判断を最優先にお願いします。」（`docs/requirements/features.md`の案そのまま）
+- **検索ノイズ対策**: 注意書きにも `data-pagefind-ignore` を付ける
+- **余白**: メタ情報を `mb-6` → `mb-2` に詰め、注意書き側を `mb-6` にしてひとまとまりに見せる
+- **検索の薄い当たり対策**: 本実装に回す
+
+## 実装
+
+依頼者:
+- 注意書き・メタ情報項目名: `poc/app/[slug]/page.tsx`（`041ded4`、PR #10）
+
+Agent: `docs/requirements/features.md`、`docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## つまずいた点
+
+- PR #10 のCloudflare Pagesプレビューデプロイで、`build`（28s）のあと `deploy` が約30分 `Getting things ready...` のまま表示が固まった（キャンセル時は「すでにデプロイされている」表示→該当デプロイを削除）。Build watch paths が `poc/*` のため、`docs/` のみのpushでは再ビルドされない点を確認し、docs更新をPR #10に足してから `main` へマージして本番（試験版）デプロイを走らせる流れにした
+
+## 次のステップ
+
+- この docs／ログを `feature/caution` にコミット＆pushし、PR #10 を `main` にマージしてCloudflare Pagesの再デプロイを確認する
