@@ -103,12 +103,16 @@ export default async function ArticlePage({ params }: PageProps) {
         )}
 
         {/* メタ情報 */}
-        <p className="mb-6 text-sm text-zinc-500" data-pagefind-ignore>
+        <p className="mb-2 text-sm text-zinc-500" data-pagefind-ignore>
           {" "}
           {/* 日付のようなノイズはPagefindから除外 */}
-          {article.category} / 公開{article.publishedAt} / 更新{" "}
+          カテゴリ:{article.category} / 公開日:{article.publishedAt} / 更新日:{" "}
           {/* 改行時につぶれないように空白文字で */}
           {article.updatedAt}
+        </p>
+        {/* 注意書き */}
+        <p className="mb-6 text-sm text-zinc-600" data-pagefind-ignore>
+          この情報は記載の更新日時点のものです。現場での判断を最優先にお願いします。
         </p>
         {/* ディスクリプション */}
         {article.description && (
