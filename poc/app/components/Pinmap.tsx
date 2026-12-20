@@ -87,13 +87,13 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
       : items.filter((item) => item.category === selectedCategory);
 
   return (
-    <>
-      <div className="flex flex-wrap gap-2">
+    <div className="space-y-3">
+      <div className="flex overflow-x-auto gap-2">
         <button
           type="button"
           aria-pressed={selectedCategory === null}
           onClick={() => setSelectedCategory(null)}
-          className={`cursor-pointer rounded-2xl border border-zinc-300 px-3 py-1 text-xs inline-flex items-center gap-1
+          className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-500 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
                       ${selectedCategory === null ? "font-bold underline" : ""}`}
         >
           すべて
@@ -104,7 +104,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
             type="button"
             aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`cursor-pointer rounded-2xl border border-zinc-300 px-3 py-1 text-xs inline-flex items-center gap-1
+            className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-500 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
                         ${selectedCategory === cat ? "font-bold underline" : ""}`}
           >
             <span
@@ -162,6 +162,6 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
           ))}
         </MarkerClusterGroup>
       </MapContainer>
-    </>
+    </div>
   );
 }
