@@ -34,17 +34,17 @@ export default function GenreBrowse({
   return (
     <div className="mx-auto max-w-[1052px]">
       <h2 className="text-center text-2xl mb-[1em] font-bold">
-        ジャンルから探す
+        カテゴリから記事を探す
       </h2>
       {/* タブボタン列 */}
-      <div className="flex flex-wrap gap-4 mb-[20px]">
+      <div className="flex overflow-x-auto gap-4 mb-[20px]">
         {genreCategories.map((c) => (
           <button
             key={c}
             type="button"
             aria-pressed={selectedCategory === c}
             onClick={() => setSelectedCategory(c)}
-            className={`cursor-pointer border border-zinc-300 px-[1em] py-[0.5em] text-base inline-flex items-center gap-1
+            className={`shrink-0 whitespace-nowrap cursor-pointer border border-zinc-500 px-[1em] py-[0.5em] text-base inline-flex items-center gap-1
               ${selectedCategory === c ? "font-bold underline" : ""}`}
           >
             {c}
@@ -54,7 +54,7 @@ export default function GenreBrowse({
       {/* フィルターした記事一覧 */}
       <div className="grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]">
         {visibleArticles.length === 0 ? (
-          <p>このジャンルの記事はまだありません。</p>
+          <p>このカテゴリの記事はまだありません。</p>
         ) : (
           visibleArticles.map((article) => (
             <ArticleCard key={article.slug} article={article} />
