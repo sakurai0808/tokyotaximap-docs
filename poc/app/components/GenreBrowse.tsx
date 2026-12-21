@@ -1,5 +1,8 @@
 "use client";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
+
 // ジャンルごとに一覧を表示させる
 
 import { ArticleSummary } from "@/lib/articles";
@@ -33,7 +36,12 @@ export default function GenreBrowse({
 
   return (
     <div className="mx-auto max-w-[1052px]">
-      <h2 className="text-center text-2xl mb-[1em] font-bold">
+      <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+        <FontAwesomeIcon
+          icon={faBookOpen}
+          className="text-[#a0896e]"
+          aria-hidden="true"
+        />
         カテゴリから記事を探す
       </h2>
       {/* タブボタン列 */}

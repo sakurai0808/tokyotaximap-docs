@@ -6,6 +6,9 @@ import { cities, cityPaths } from "@/lib/schema";
 import PinmapLoader from "./components/PinmapLoader";
 import GenreBrowse from "./components/GenreBrowse";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMapLocationDot, faCompass } from "@fortawesome/free-solid-svg-icons";
+
 // ユーザーがトップ(/)にアクセスしたときに実行
 export default function Home() {
   const pinmapItems = getPinmapItems();
@@ -16,7 +19,12 @@ export default function Home() {
     <main className="px-6 py-8 space-y-[50px] md:space-y-[100px]">
       {/* ピンマップ */}
       <div>
-        <h2 className="text-center text-2xl mb-[0.5em] font-bold">
+        <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[0.5em] font-bold">
+          <FontAwesomeIcon
+            icon={faMapLocationDot}
+            className="text-[#8a6f55]"
+            aria-hidden="true"
+          />
           早わかりピンマップ
         </h2>
         <p className="text-center text-sm text-zinc-600 mb-4">
@@ -28,7 +36,12 @@ export default function Home() {
       <GenreBrowse articles={articles} />
       {/* 「エリアから探す」 */}
       <div className="mx-auto max-w-[1052px]">
-        <h2 className="text-center text-2xl mb-[1em] font-bold">
+        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+          <FontAwesomeIcon
+            icon={faCompass}
+            className="text-[#8a6f55]"
+            aria-hidden="true"
+          />
           エリアから探す
         </h2>
         <div className="flex flex-wrap gap-4">
