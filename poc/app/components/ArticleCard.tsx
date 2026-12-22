@@ -20,7 +20,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
         alt={article.title}
         className="w-full aspect-[3/1] object-cover"
       />
-      <div className="p-[20px] leading-[1.7]">
+      <div className="flex flex-col flex-1 p-[20px] leading-[1.7]">
         <h3 className="text-base font-bold leading-[1.7] mb-[0.8em]">
           {article.status === "廃止" && (
             <FontAwesomeIcon
@@ -31,7 +31,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
           )}
           {article.title}
         </h3>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mt-auto">
           <time dateTime={article.updatedAt} className="text-sm leading-[1.7]">
             {fixedUpdatedAt}
           </time>
