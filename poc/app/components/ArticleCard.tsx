@@ -13,7 +13,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <Link
       href={`/${article.slug}/`}
-      className="flex flex-col bg-white rounded-lg border border-border"
+      className="flex flex-col bg-white rounded-lg border border-border overflow-hidden"
     >
       <img
         src={article.thumbnail}
