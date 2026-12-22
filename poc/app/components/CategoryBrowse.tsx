@@ -1,5 +1,7 @@
 "use client";
 
+// カテゴリごとの記事を表示するコンポーネント
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 
@@ -31,9 +33,9 @@ export default function CategoryBrowse({
     browseCategories[0],
   );
 
-  const visibleArticles = articles.filter(
-    (article) => article.category === selectedCategory,
-  );
+  const visibleArticles = articles
+    .filter((article) => article.category === selectedCategory)
+    .slice(0, 6); // 先頭から6件を表示する
 
   return (
     <div className="mx-auto max-w-[1052px]">
