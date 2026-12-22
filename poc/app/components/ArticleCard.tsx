@@ -6,7 +6,10 @@ import type { ArticleSummary } from "@/lib/articles";
 
 // FontAwesome
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
+import {
+  faPen,
+  faTriangleExclamation,
+} from "@fortawesome/free-solid-svg-icons";
 
 export default function ArticleCard({ article }: { article: ArticleSummary }) {
   const fixedUpdatedAt = article.updatedAt.replaceAll("-", "/"); // 実際の日付の表示は"-"を"/"に変換する
@@ -32,7 +35,15 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
           {article.title}
         </h3>
         <div className="flex items-center justify-between mt-auto">
-          <time dateTime={article.updatedAt} className="text-sm leading-[1.7]">
+          <time
+            dateTime={article.updatedAt}
+            className="inline-flex items-center gap-1 text-sm leading-[1.7]"
+          >
+            <FontAwesomeIcon
+              icon={faPen}
+              className="text-zinc-500"
+              aria-hidden="true"
+            />
             {fixedUpdatedAt}
           </time>
           <span className="text-sm leading-[1.7] px-[1em] py-[0.5em] border border-border">
