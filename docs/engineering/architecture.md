@@ -284,15 +284,16 @@ OpenStreetMapの標準タイルは、react-leafletの `LayersControl` で切り�
 - 形はTailwindのクラス、背景色は `style={{ backgroundColor }}`。Tailwindはファイルにそのまま書かれたクラス名しか生成しないため、`bg-[${色}]` のようにクラス名を組み立てない
 - `className` に独自の名前を付ける。付けないとLeaflet標準の白い四角い背景が出る
 - `iconSize: [24, 24]`、`iconAnchor: [12, 12]`（丸の中心を座標に合わせる。単位はピクセル）
-- 色とアイコンは対応表で持つ（`Category` は `schema.ts` の `categories` から作る）。全カテゴリが必須なので、カテゴリを増やして書き漏らすと型エラーで気づける。見た目は [UI・UX設計](../design/ui-ux.md#ピンの表示)
+- 色とアイコンは対応表で持つ（`poc/lib/categoryStyles.ts`の`categoryStyles`。2026-12-23に`Pinmap.tsx`から切り出し、`GenreBrowse.tsx`と共有。`Category`は`schema.ts`の`categories`から作る）。全カテゴリが必須なので、カテゴリを増やして書き漏らすと型エラーで気づける。見た目は [UI・UX設計](../design/ui-ux.md#ピンの表示)
 
 カテゴリの絞り込み:
 
 - 選んでいるカテゴリを `useState<Category | null>(null)` で持つ。`null` は「すべて」
 - 表示するピンは `selectedCategory === null ? items : items.filter((item) => item.category === selectedCategory)` で計算する（stateには持たない）
-- ボタンにするカテゴリは、掲載の目安の6カテゴリの配列（`pinCategories: Category[]`、部品の外に置く）を `map` して並べる。順番は [機能要件](../requirements/features.md#ピンマップ) と同じ
+- ボタンにするカテゴリは、掲載の目安の6カテゴリの配列（`pinCategories: Category[]`、地図専用の並びのため`Pinmap.tsx`内に置く）を `map` して並べる。順番は [機能要件](../requirements/features.md#ピンマップ) と同じ
 - 選んでいるボタンは `aria-pressed` と `className`（太字・下線）を同じ条件で切り替える
 - 各ボタンにピンと同じ色の丸とアイコン、およびカテゴリ名を付け、凡例を兼ねる。JSXでは色を `style={{ backgroundColor: … }}` で渡す
+- 外側を`<div className="space-y-3">`でまとめ、`<main>`の`space-y`がボタン列と地図の間に入らないようにする。ボタン列は`flex overflow-x-auto gap-2`の1行・横スクロール、各ボタンは`shrink-0 whitespace-nowrap rounded-full border-zinc-500 px-3.5 py-1.5 text-sm gap-1.5`（2026-12-21・PR #11）
 
 クラスタリング:
 
@@ -418,18 +419,18 @@ URLの形を `/area/{英字}/` にした理由:
   - URLの英字から区名に戻す（`cities.find((c) => city === cityPaths[c])`）。見つからなければ `notFound()`。`if` の後では `cityName` の型が `City | undefined` から `City` に絞り込まれるので、`getArticleSummariesByCity` に渡せる
   - 記事が0本の区では「このエリアの記事はまだありません。」、それ以外は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。以前は`space-y`の1列）。幅は`max-w-[1052px]`（2026-11-28）。黒点付き箇条書きは使わない（2026-11-18。ジャンル一覧に寄せた）
 - `poc/lib/articles.ts`の`ArticleSummary`（一覧用）: `slug`・`title`・`category`・`publishedAt`・`updatedAt`・`thumbnail`（`publishedAt` は2026-12-18追加。新着一覧の並び用）。`toArticleSummary(slug, frontMatter)`で作り、`getArticleSummaries`・`getArticleSummariesByCity`・`getArticleSummariesByCategory`が使う
-- `poc/app/components/ArticleCard.tsx`（サーバーの部品。`"use client"`は不要）: `article: ArticleSummary`を受け取る。全体は`Link`で`flex flex-col`（SP／PCとも縦積み。2026-12-08。以前の`md:flex-row`はやめた）。画像は`w-full aspect-[16/9] object-cover`（一覧の見せ枠。素材目安の200:142とは別。[UI・UX・記事カード](../design/ui-ux.md)）。文字は`p-[20px]`。タイトルは`text-xl font-bold mb-[0.8em]`。日付（`time`。表示はいま `updatedAt` のみ。`dateTime`は`YYYY-MM-DD`、表示は`/`）とジャンル（`span`、`text-sm px-[1em] py-[0.5em] border border-border`）は`flex items-center justify-between`
-- `leading-[1.7]`は、`text-xl`・`text-sm`が行の高さを上書きするため、子の`h3`・`time`・`span`にも個別に付ける（2026-11-28）
-- `poc/app/page.tsx`: 上下順はピンマップ → ジャンル（`GenreBrowse`）→ エリアから探す。`main`は`space-y-[50px] md:space-y-[100px]`（セクションの間隔。px。PCは100px。2026-11-28）。エリアの幅は`max-w-[1052px]`（2026-11-28）。見出しは両方`text-center text-2xl mb-[1em] font-bold`（2026-11-27。2026-11-29に`mb-6`から`mb-[1em]`へ）。エリアは見出し＋6区のチップ型`Link`（`` `/area/${cityPaths[c]}/` ``。チップは`px-[0.75em] py-[0.25em] text-base`、チップどうしの間隔は`gap-4`。2026-11-29）。トップのメインに記事全件リストは置かない（新着はハンバーガー経由の `/articles/`。[新着・記事一覧](#新着記事一覧)）。区のページ・記事へのリンクは、`/` で始まり `/` で終わる形にそろえる
+- `poc/app/components/ArticleCard.tsx`（サーバーの部品。`"use client"`は不要）: `article: ArticleSummary`を受け取る。全体は`Link`で`flex flex-col bg-white rounded-lg border border-border overflow-hidden`（SP／PCとも縦積み。2026-12-23に`overflow-hidden`で画像の上角も丸めた）。画像は`w-full aspect-[3/1] object-cover`（2026-12-23にSPの1画面枚数改善のため`aspect-[16/9]`から変更。素材目安の200:142とは別。[UI・UX・記事カード](../design/ui-ux.md)）。文字エリアは`flex flex-col flex-1 p-[20px] leading-[1.7]`。タイトルは`text-base font-bold leading-[1.7] mb-[0.8em]`（2026-12-23に`text-xl`から変更）。日付（`time`、`inline-flex items-center gap-1.5`＋`faPen`アイコン。表示はいま `updatedAt` のみ。`dateTime`は`YYYY-MM-DD`、表示は`/`）とジャンル（`span`、`text-sm px-[1em] py-[0.5em] border border-border`）は`flex items-center justify-between mt-auto`で下端に揃える
+- `leading-[1.7]`は、`text-base`・`text-sm`が行の高さを上書きするため、子の`h3`・`time`・`span`にも個別に付ける（2026-11-28）
+- `poc/app/page.tsx`: 上下順はピンマップ → カテゴリから記事を探す（`GenreBrowse`）→ エリアから探す。`main`は`px-6 py-8 space-y-[50px] md:space-y-[100px]`（セクションの間隔。px。PCは100px。2026-12-21に上余白改善のため`py-4`→`py-8`）。ピンマップは`<div>`で囲み、見出し「早わかりピンマップ」（`faMapLocationDot`・`#8a6f55`）＋説明文＋`PinmapLoader`をまとめる（2026-12-21）。エリアの幅は`max-w-[1052px]`（2026-11-28）。見出しは3セクションとも`text-center text-2xl font-bold`＋Font Awesomeアイコン（エリアは`faCompass`・`#8a6f55`）。エリアは見出し＋6区のチップ型`Link`（`` `/area/${cityPaths[c]}/` ``。チップは`px-[0.75em] py-[0.25em] text-base`、チップどうしの間隔は`gap-4`。2026-11-29）。トップのメインに記事全件リストは置かない（新着はハンバーガー経由の `/articles/`。[新着・記事一覧](#新着記事一覧)）。区のページ・記事へのリンクは、`/` で始まり `/` で終わる形にそろえる
 
 #### ジャンルから探す（トップ）
 
-[UI・UX設計のトップページの構成](../design/ui-ux.md#トップページの構成)どおり、トップに `category` で切り替える一覧を置く（ピンマップのカテゴリ絞り込みとは別。ピンに載らない記事も含む）。メニューから各ジャンル専用ページへ行く導線とは別（下の専用ページ節）。
+[UI・UX設計のトップページの構成](../design/ui-ux.md#トップページの構成)どおり、トップに `category` で切り替える一覧を置く（ピンマップのカテゴリ絞り込みとは別。ピンに載らない記事も含む）。2026-12-21にUI上の見出しを「カテゴリから記事を探す」に変更（PR #12）。メニューから各ジャンル専用ページへ行く導線とは別（下の専用ページ節）。
 
-構成（PoC・2026-11-17〜18実装）:
+構成（PoC・2026-11-17〜18実装、2026-12-21〜23デザイン更新）:
 
 - `poc/app/page.tsx`（サーバー）: `getArticleSummaries()` を呼び、`<GenreBrowse articles={articles} />` に渡す（地図の次・エリアの前）
-- `poc/app/components/GenreBrowse.tsx`（`"use client"`）: 単語系7カテゴリのタブ（`genreCategories`。スキーマの10個のうち「タクシー基礎」「主要エリア解説」「その他お役立ち知識」はタブ未掲載）。選中は `useState`（初期値は先頭＝幹線道路）。`articles.filter` で一覧。0件時は文言を出す。見た目は `max-w-[1052px]`（PCの一覧の幅。2026-11-28。それまでは`max-w-[65.75rem]`）、タブは角なし枠（`px-[1em] py-[0.5em] text-base`、タブどうしの間隔は`gap-4`。2026-11-29。Figma寄せ。エリアチップの `rounded-2xl` との統一は後で可）、一覧は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。区ページと同じ）。`key`は`map`の最外の要素である`ArticleCard`に付ける
+- `poc/app/components/GenreBrowse.tsx`（`"use client"`）: 単語系7カテゴリのタブ（`genreCategories`。スキーマの10個のうち「タクシー基礎」「主要エリア解説」「その他お役立ち知識」はタブ未掲載）。選中は `useState`（初期値は先頭＝幹線道路）。`articles.filter` で一覧。0件時は「このカテゴリの記事はまだありません。」を出す。見た目は `max-w-[1052px]`、見出しに`faBookOpen`（`#a0896e`）、タブ列は1行・横スクロール（`flex overflow-x-auto gap-4`）、各タブは`shrink-0 whitespace-nowrap border-zinc-500 rounded-full`＋`categoryStyles`の丸アイコン付き（2026-12-21〜23・PR #12）。一覧は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。区ページと同じ）。`key`は`map`の最外の要素である`ArticleCard`に付ける
 
 #### ジャンルから探す（専用ページ）
 
@@ -530,7 +531,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 本実装で次を行う（方針の正はdocs。Figmaは参考。大きなズレだけ照合し、細部のピクセル一致は追わない。[UI・UX設計のデザイン資料と実装](../design/ui-ux.md#デザイン資料と実装)）。
 
 - （済み）PoCの記事を増やす。試験版用に30本まで増えた（ジャンル／エリアの一覧が区・カテゴリあたり0〜1本で試しにくかったため。本移行の手前としても）
-- ピンマップ: SPでの絞り込みボタン占有・地図上への重ねは後回し
+- （済み・2026-12-21・PR #11）ピンマップのSP絞り込みボタン占有対策：1行・横スクロール化（地図上への重ねは不要とした）
 - （済み）ハンバーガーメニューの機能初版・`/genre/{英字}/`・`/articles/`（2026-12-18）。見た目（stickyヘッダー・FAアイコン・縦メニュー・パネル内スクロール／背面ロック）も同日整え済み
 - 記事カードに `publishedAt` も出す案（未決）
 - ベースマップの切り替え（OpenStreetMap）は公開後の運用でもよい（常用は利用方針に注意）
@@ -574,7 +575,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
 | 検索で関係の薄い記事まで当たることへの対策 | 決める | 候補は3つ（そのまま受け入れる、並べ替える、完全一致検索） |
-| ピンマップの、SPでの絞り込みボタンの置き方 | コード | 後回しにしてある |
+| ピンマップの、SPでの絞り込みボタンの置き方 | コード | **1行・横スクロールで済み（2026-12-21・PR #11）** |
 | ピンマップの一覧表示（サイドバー）の検討 | 決める | 本実装のデザインの段階で決める |
 | 遅い回線（Slow 4G）と遅いCPUでの確認 | 確認 | Chromeの開発者ツールで行う |
 | ベースマップの切り替え（OpenStreetMap） | コード | 公開後でもよい |
@@ -637,6 +638,8 @@ Google AnalyticsとAdSenseの設置は、docsに作業としては書かれて�
 - 固定ページの扱い（[URLルーティング](#urlルーティング)）
 - （2026-12-18に決め済み）新着・記事一覧の入り口はハンバーガー（`/articles/`。トップのメインには置かない）。並びは `publishedAt` 新しい順
 - 記事カードに執筆日（`publishedAt`）と更新日（`updatedAt`）の両方を出すか（案あり。並びと表示の食い違い防止）
+- トップページからの「すべての記事を見る（`/articles/`）」「{カテゴリ}の記事をすべて見る（`/genre/{英字}/`）」導線、およびトップのカテゴリ一覧の件数上限（例: 最新6件）の実装（案あり・2026-12-23）
+- 「エリアから探す」チップの枠線色・角丸統一、およびハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言の揃え（後回し）
 - 記事データのJSONの書き出し（将来）。静的エクスポートでも、Route Handler（`route.ts`）の `GET` はビルド時に静的なファイルになり、JSONを書き出せる（`node_modules/next/dist/docs/01-app/02-guides/static-exports.md` の233〜235行目）。どのキーを出すかは、使うアプリを作るときに決める（[機能要件](../requirements/features.md#データの再利用将来の構想)）
 
 ## Q&A（検討ログ）

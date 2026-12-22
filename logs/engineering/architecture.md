@@ -8531,3 +8531,51 @@ Agent: `docs/requirements/features.md`、`docs/design/ui-ux.md`、`docs/engineer
 ## 次のステップ
 
 - この docs／ログを `feature/caution` にコミット＆pushし、PR #10 を `main` にマージしてCloudflare Pagesの再デプロイを確認する
+
+---
+
+# 作業ログ（2026-12-21〜23 01:31 JST）
+
+## 実施したこと
+
+- UIフレームワーク導入の要否を相談し、部品ライブラリは入れずTailwindのまま余白・文字・色・角丸・アイコンを整える方針にした（PoCのまま実施）
+- ピンマップまわり（PR #11、`feature/update-design`）: `Pinmap.tsx`を`div.space-y-3`でまとめて`<main>`の`space-y`が内側に入らないようにし、カテゴリ選択ボタンを1行・横スクロール化（`overflow-x-auto`・`shrink-0 whitespace-nowrap`・`text-sm`・`border-zinc-500`・`rounded-full`）。`page.tsx`の`<main>`に`py-8`、ピンマップ見出し「早わかりピンマップ」＋説明文を追加
+- カテゴリ一覧・見出し・記事カードまわり（PR #12、`feature/design-genre`）:
+  - トップの「ジャンルから探す」を「カテゴリから記事を探す」に変更し、タブボタンも1行・横スクロール＋`rounded-full`＋`border-zinc-500`に統一
+  - トップ3セクションの`h2`にFont Awesomeアイコンを追加（ピンマップ`faMapLocationDot`・エリア`faCompass`は`#8a6f55`、カテゴリ`faBookOpen`は`#a0896e`）
+  - `ArticleCard.tsx`をコンパクト化（`aspect-[3/1]`・`text-base`・`overflow-hidden`）、`flex flex-col flex-1`＋`mt-auto`で日付・カテゴリ行を下端揃え、`faPen`アイコン（`text-zinc-500`）を追加
+  - `categoryStyles`を`poc/lib/categoryStyles.ts`へ切り出し、`Pinmap.tsx`と`GenreBrowse.tsx`で共有（`pinCategories`は地図専用のため`Pinmap.tsx`に残した）
+
+## 決定したこと
+
+- **UIフレームワーク**: 導入せずTailwindのまま整える
+- **ピンマップのカテゴリ選択**: 1行・横スクロールとし、SPでの画面占有を抑える。スクロールバー常時表示はOS制約があるため、右端の見切れで伝える
+- **角丸の統一ルール**: 選ぶボタン／チップは`rounded-full`、カードは`rounded-lg`（画像上角は`overflow-hidden`）に揃え、直角と丸みが混ざらないようにする
+- **表示名**: トップの「ジャンルから探す」はなじみのある「カテゴリから記事を探す」に変更
+- **見出しアイコン色**: ピンの青（`#0072b2`）と混ざらないよう、落ち着いた茶系（`#8a6f55`／`#a0896e`）を採用
+
+## 実装
+
+依頼者:
+- PR #11（`cd7611e`）: `poc/app/components/Pinmap.tsx`、`poc/app/page.tsx`（`ddbcde0`〜`8174020`）
+- PR #12（`8ea4e48`）: `poc/app/components/GenreBrowse.tsx`、`poc/app/components/ArticleCard.tsx`、`poc/app/components/Pinmap.tsx`、`poc/app/page.tsx`、`poc/lib/categoryStyles.ts`（`2dc16dc`〜`e234da6`）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- フラグメント（`<>…</>`）で返すと親の`space-y`が中身の各要素の間に効いてしまう → 1つの`div`でまとめると1塊として扱われる
+- 横スクロールのボタン列は、親に`overflow-x-auto`、子に`shrink-0 whitespace-nowrap`を付ける
+- カードの下端揃えは、文字エリアに`flex flex-col flex-1`、下端に置きたい行に`mt-auto`
+- アイコンと文字の間隔は、アイコン側の`mr-*`より親に`inline-flex items-center gap-*`を付けるほうが縦位置も揃って管理しやすい
+- 共通化するファイルには「共通で使うもの（`categoryStyles`）」だけを移し、片方の画面専用のもの（`pinCategories`）は元のファイルに残す
+
+## つまずいた点
+
+- `categoryStyles.ts`へ切り出す際、`pinCategories`も一度移してしまい、`Pinmap.tsx`側の`categoryStyles`の`import`も抜けた → `pinCategories`を`Pinmap.tsx`に戻し、`import`を足して解消
+
+## 次のステップ
+
+- このdocs／ログを`main`にコミット＆pushする
+- トップページからの「すべての記事を見る（`/articles/`）」「{カテゴリ}の記事をすべて見る（`/genre/{英字}/`）」導線と、トップのカテゴリ一覧の件数上限（最新6件）を実装する
+- 「エリアから探す」チップの枠線・角丸揃えや、ハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言揃えを検討する
