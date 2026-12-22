@@ -68,7 +68,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
           type="button"
           aria-pressed={selectedCategory === null}
           onClick={() => setSelectedCategory(null)}
-          className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-500 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
+          className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-400 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
                       ${selectedCategory === null ? "font-bold underline" : ""}`}
         >
           すべて
@@ -79,7 +79,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
             type="button"
             aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-500 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
+            className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-400 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
                         ${selectedCategory === cat ? "font-bold underline" : ""}`}
           >
             <span
