@@ -1,6 +1,6 @@
 "use client";
 
-// カテゴリごとの記事を表示するコンポーネント
+// このファイルは、カテゴリごとの記事を表示するコンポーネントです。
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
@@ -10,8 +10,10 @@ import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 import { ArticleSummary } from "@/lib/articles";
 import ArticleCard from "./ArticleCard";
 import type { Category } from "@/lib/schema";
+import { categoryPaths } from "@/lib/schema";
 import { categoryStyles } from "@/lib/categoryStyles";
 import { useState } from "react";
+import Link from "next/link";
 
 // タブ表示用のカテゴリ配列を作成
 const browseCategories: Category[] = [
@@ -77,6 +79,12 @@ export default function CategoryBrowse({
             <ArticleCard key={article.slug} article={article} />
           ))
         )}
+      </div>
+      <div>
+        <Link href={`/genre/${categoryPaths[selectedCategory]}/`}>
+          「{selectedCategory}」の記事をもっと見る
+        </Link>
+        <Link href="/articles/">すべての記事を見る</Link>
       </div>
     </div>
   );
