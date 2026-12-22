@@ -2,7 +2,7 @@
 
 :root {
   /* 基本 */
-  --background: #f3eee8; /* 地色 */
+  --background: #f5f5f5; /* 地色 */
   --foreground: #171717; /* 本文の文字 */
   --accent: #a0896e; /* 見出しの線など */
   --border: #d4cbbf; /* 表・枠・カードの線 */
