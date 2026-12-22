@@ -71,7 +71,7 @@ export default function CategoryBrowse({
         ))}
       </div>
       {/* フィルターした記事一覧 */}
-      <div className="grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]">
+      <div className="grid grid-cols-1 gap-[24px] mb-[20px] md:grid-cols-3 md:gap-[30px]">
         {visibleArticles.length === 0 ? (
           <p>このカテゴリの記事はまだありません。</p>
         ) : (
@@ -80,11 +80,20 @@ export default function CategoryBrowse({
           ))
         )}
       </div>
-      <div>
-        <Link href={`/genre/${categoryPaths[selectedCategory]}/`}>
+      {/* 誘導ボタンのエリア */}
+      <div className="flex flex-col gap-[1em]">
+        <Link
+          href={`/genre/${categoryPaths[selectedCategory]}/`}
+          className="border rounded-full text-center py-[0.7em] px-[0.2em]"
+        >
           「{selectedCategory}」の記事をもっと見る
         </Link>
-        <Link href="/articles/">すべての記事を見る</Link>
+        <Link
+          href="/articles/"
+          className="border rounded-full text-center py-[0.7em] px-[0.2em]"
+        >
+          すべての記事を見る
+        </Link>
       </div>
     </div>
   );
