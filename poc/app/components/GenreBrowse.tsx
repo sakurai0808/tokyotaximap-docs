@@ -52,7 +52,7 @@ export default function GenreBrowse({
             type="button"
             aria-pressed={selectedCategory === c}
             onClick={() => setSelectedCategory(c)}
-            className={`shrink-0 whitespace-nowrap cursor-pointer border border-zinc-500 px-[1em] py-[0.5em] text-base inline-flex items-center gap-1
+            className={`shrink-0 whitespace-nowrap cursor-pointer border border-zinc-500 px-[1em] py-[0.5em] text-base inline-flex items-center gap-1 rounded-full
               ${selectedCategory === c ? "font-bold underline" : ""}`}
           >
             {c}
