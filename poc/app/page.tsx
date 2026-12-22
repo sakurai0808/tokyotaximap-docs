@@ -45,6 +45,12 @@ export default function Home() {
           エリアから探す
         </h2>
         <div className="flex flex-wrap gap-4">
+          <Link
+            href="/articles/"
+            className="cursor-pointer rounded-2xl border border-zinc-300 px-[0.75em] py-[0.25em] text-base inline-flex items-center gap-1"
+          >
+            すべての記事
+          </Link>
           {cities.map((c) => (
             <Link
               key={cityPaths[c]}
