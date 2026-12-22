@@ -8,6 +8,7 @@ import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 import { ArticleSummary } from "@/lib/articles";
 import ArticleCard from "./ArticleCard";
 import type { Category } from "@/lib/schema";
+import { categoryStyles } from "@/lib/categoryStyles";
 import { useState } from "react";
 
 // ジャンル分け用のカテゴリ配列を作成
@@ -55,6 +56,12 @@ export default function GenreBrowse({
             className={`shrink-0 whitespace-nowrap cursor-pointer border border-zinc-500 px-[1em] py-[0.5em] text-base inline-flex items-center gap-1 rounded-full
               ${selectedCategory === c ? "font-bold underline" : ""}`}
           >
+            <span
+              style={{ backgroundColor: categoryStyles[c].color }}
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white"
+            >
+              <FontAwesomeIcon icon={categoryStyles[c].icon} />
+            </span>
             {c}
           </button>
         ))}
