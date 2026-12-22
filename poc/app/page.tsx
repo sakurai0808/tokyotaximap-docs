@@ -22,7 +22,7 @@ export default function Home() {
         <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[0.5em] font-bold">
           <FontAwesomeIcon
             icon={faMapLocationDot}
-            className="text-[#8a6f55]"
+            className="text-primary"
             aria-hidden="true"
           />
           早わかりピンマップ
@@ -39,7 +39,7 @@ export default function Home() {
         <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
           <FontAwesomeIcon
             icon={faCompass}
-            className="text-[#8a6f55]"
+            className="text-primary"
             aria-hidden="true"
           />
           エリアから探す

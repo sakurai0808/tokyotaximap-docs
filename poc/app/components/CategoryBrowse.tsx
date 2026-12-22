@@ -44,7 +44,7 @@ export default function CategoryBrowse({
       <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
         <FontAwesomeIcon
           icon={faBookOpen}
-          className="text-[#a0896e]"
+          className="text-primary"
           aria-hidden="true"
         />
         カテゴリから記事を探す
