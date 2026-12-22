@@ -8579,3 +8579,44 @@ Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このロ�
 - このdocs／ログを`main`にコミット＆pushする
 - トップページからの「すべての記事を見る（`/articles/`）」「{カテゴリ}の記事をすべて見る（`/genre/{英字}/`）」導線と、トップのカテゴリ一覧の件数上限（最新6件）を実装する
 - 「エリアから探す」チップの枠線・角丸揃えや、ハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言揃えを検討する
+
+---
+
+# 作業ログ（2026-12-23 04:31 JST）
+
+## 実施したこと
+
+- `poc/app/components/GenreBrowse.tsx`を`CategoryBrowse.tsx`へリネーム（`git mv`）し、`page.tsx`・`ArticleCard.tsx`の参照を更新
+- `CategoryBrowse.tsx`の一覧表示を先頭6件に制限（`.slice(0, 6)`）し、下部に「『{selectedCategory}』の記事をもっと見る（`/genre/{英字}/`）」と「すべての記事を見る（`/articles/`）」のリンクボタンを追加
+- 配色を見直し、`poc/app/globals.css`の地色を無彩色グレー（`#f5f5f5`）、`--border`を`#d4d4d4`、`--surface-muted`を`#e5e5e5`に変更。デジタル庁デザインシステムの定義に合わせて`--accent`を廃止し`--primary`（`#5b7a1e`）に統一。トップ3セクションの見出しアイコンと記事本文の`h2`／`h3`の線も`primary`に統一
+- カテゴリ選択ボタン（`Pinmap.tsx`・`CategoryBrowse.tsx`）の枠線を`border-zinc-500`から`border-zinc-400`へ調整
+- `CategoryBrowse.tsx`のリンクボタンを`border-primary text-primary`＋hover反転（`hover:bg-primary hover:text-white`）にし、PC版は`md:items-center`で文字幅＋paddingの中央寄せに調整
+- `poc/app/page.tsx`の「エリアから探す」チップ一覧の先頭に「すべての記事（`/articles/`）」リンクを追加
+- `npx tsc --noEmit`で型エラーがないことを確認
+
+## 決定したこと
+
+- **地色**: `#f5f5f5`（無彩色の薄グレー。以前の`#f3eee8`より目立たせず、コンテンツを主役にする）
+- **プライマリーカラー**: `#5b7a1e`（黄緑系。好みは`#7a9a2e`だが、文字として使う際のコントラスト比4.5:1以上を優先して`#5b7a1e`を採用）。`--accent`は廃止し`--primary`へ統一
+- **トップの記事一覧導線**: カテゴリ一覧は先頭6件表示＋「もっと見る」「すべての記事を見る」ボタン、エリア一覧は先頭に「すべての記事」チップを置く
+
+## 実装
+
+依頼者:
+- `poc/app/components/CategoryBrowse.tsx`、`poc/app/components/Pinmap.tsx`、`poc/app/page.tsx`、`poc/app/globals.css`（`652bd56`〜`3b222c3`）
+
+Agent:
+- `GenreBrowse.tsx` → `CategoryBrowse.tsx`リネーム（`3f3c49b`）
+- `poc/app/globals.css`の`article h2`/`h3`の`var(--accent)`→`var(--primary)`置換（`33dd23c`）
+- `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- `.slice(0, 6)`の第2引数は「その位置の手前まで」なので、6件取りたいときは`6`を指定する
+- `import type`は型専用のため、`categoryPaths`のような値は通常の`import`で読み込む
+- `flex-col`の初期値は`items-stretch`のため、PC幅でボタンが横いっぱいに伸びる → 親に`md:items-center`を付けると文字幅＋paddingで中央寄せになる
+
+## 次のステップ
+
+- `feature/all-articles-links`のPRをマージする
+- 必要に応じて「エリアから探す」チップの`rounded-full`化や、ハンバーガーメニュー等の「ジャンル→カテゴリ」文言揃えを検討する

@@ -2,11 +2,11 @@
 
 :root {
   /* 基本 */
-  --background: #f3eee8; /* 地色 */
+  --background: #f5f5f5; /* 地色 */
   --foreground: #171717; /* 本文の文字 */
-  --accent: #a0896e; /* 見出しの線など */
-  --border: #d4cbbf; /* 表・枠・カードの線 */
-  --surface-muted: #ebe4db; /* 表ヘッダなど薄い面 */
+  --primary: #5b7a1e; /* 見出しの線など */
+  --border: #d4d4d4; /* 表・枠・カードの線 */
+  --surface-muted: #e5e5e5; /* 表ヘッダなど薄い面 */
   --link: #0072b2; /* 本文リンク（Okabe-Itoの青） */
   --muted-foreground: #52525b; /* キャプションなど補助文字 */
   --mark: #fcb900; /* 黄色マーカー */
@@ -27,7 +27,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
+  --color-primary: var(--primary);
   --color-border: var(--border);
   --color-surface-muted: var(--surface-muted);
   --color-link: var(--link);
@@ -54,7 +54,7 @@ article h2 {
   font-weight: bold;
   margin-top: 1.75em; /* 追加：節の切れ目 */
   margin-bottom: 0.75em; /* 1em → 少し締める（直後のリスト／表用） */
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--primary);
   padding-left: 0.5em;
 }
 
@@ -63,7 +63,7 @@ article h3 {
   font-weight: bold;
   margin-top: 1.4em; /* 追加：h2より少し弱く */
   margin-bottom: 0.75em;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px solid var(--primary);
   padding-bottom: 0.5em;
 }
 
