@@ -81,16 +81,16 @@ export default function CategoryBrowse({
         )}
       </div>
       {/* 誘導ボタンのエリア */}
-      <div className="flex flex-col gap-[1em]">
+      <div className="flex flex-col gap-[1em] md:flex-row md:justify-center">
         <Link
           href={`/genre/${categoryPaths[selectedCategory]}/`}
-          className="border rounded-full text-center py-[0.7em] px-[0.2em]"
+          className="text-primary border border-primary rounded-full text-center py-[0.7em] px-[0.2em] md:px-6 hover:bg-primary hover:text-white transition-colors"
         >
           「{selectedCategory}」の記事をもっと見る
         </Link>
         <Link
           href="/articles/"
-          className="border rounded-full text-center py-[0.7em] px-[0.2em]"
+          className="text-primary border border-primary rounded-full text-center py-[0.7em] px-[0.2em] md:px-6 hover:bg-primary hover:text-white transition-colors"
         >
           すべての記事を見る
         </Link>
