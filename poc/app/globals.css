@@ -54,7 +54,7 @@ article h2 {
   font-weight: bold;
   margin-top: 1.75em; /* 追加：節の切れ目 */
   margin-bottom: 0.75em; /* 1em → 少し締める（直後のリスト／表用） */
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--primary);
   padding-left: 0.5em;
 }
 
@@ -63,7 +63,7 @@ article h3 {
   font-weight: bold;
   margin-top: 1.4em; /* 追加：h2より少し弱く */
   margin-bottom: 0.75em;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px solid var(--primary);
   padding-bottom: 0.5em;
 }
 
