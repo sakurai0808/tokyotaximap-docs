@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getPinmapItems, getArticleSummaries } from "@/lib/articles";
 import { cities, cityPaths } from "@/lib/schema";
 import PinmapLoader from "./components/PinmapLoader";
-import GenreBrowse from "./components/GenreBrowse";
+import CategoryBrowse from "./components/CategoryBrowse";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMapLocationDot, faCompass } from "@fortawesome/free-solid-svg-icons";
@@ -32,8 +32,8 @@ export default function Home() {
         </p>
         <PinmapLoader items={pinmapItems} />
       </div>
-      {/* ジャンルから探す */}
-      <GenreBrowse articles={articles} />
+      {/* カテゴリから記事を探す */}
+      <CategoryBrowse articles={articles} />
       {/* 「エリアから探す」 */}
       <div className="mx-auto max-w-[1052px]">
         <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">

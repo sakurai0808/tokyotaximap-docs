@@ -3,7 +3,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBookOpen } from "@fortawesome/free-solid-svg-icons";
 
-// ジャンルごとに一覧を表示させる
+// カテゴリごとに一覧を表示させる
 
 import { ArticleSummary } from "@/lib/articles";
 import ArticleCard from "./ArticleCard";
@@ -11,8 +11,8 @@ import type { Category } from "@/lib/schema";
 import { categoryStyles } from "@/lib/categoryStyles";
 import { useState } from "react";
 
-// ジャンル分け用のカテゴリ配列を作成
-const genreCategories: Category[] = [
+// タブ表示用のカテゴリ配列を作成
+const browseCategories: Category[] = [
   "幹線道路",
   "交差点",
   "主要駅",
@@ -22,13 +22,13 @@ const genreCategories: Category[] = [
   "首都高",
 ];
 
-export default function GenreBrowse({
+export default function CategoryBrowse({
   articles,
 }: {
   articles: ArticleSummary[];
 }) {
   const [selectedCategory, setSelectedCategory] = useState<Category>(
-    genreCategories[0],
+    browseCategories[0],
   );
 
   const visibleArticles = articles.filter(
@@ -47,7 +47,7 @@ export default function GenreBrowse({
       </h2>
       {/* タブボタン列 */}
       <div className="flex overflow-x-auto gap-4 mb-[20px]">
-        {genreCategories.map((c) => (
+        {browseCategories.map((c) => (
           <button
             key={c}
             type="button"
