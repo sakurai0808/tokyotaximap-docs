@@ -8620,3 +8620,41 @@ Agent:
 
 - `feature/all-articles-links`のPRをマージする
 - 必要に応じて「エリアから探す」チップの`rounded-full`化や、ハンバーガーメニュー等の「ジャンル→カテゴリ」文言揃えを検討する
+
+---
+
+# 作業ログ（2026-12-25 13:07 JST）
+
+## 実施したこと
+
+- 「その他お役立ち知識」カテゴリの記事1本目として`poc/content/articles/shoto2-turn-cut.md`を移行・追加（`migration/articles/shoto2-turn-cut.md`をベースにfront matter整備、`:::block`化、サムネを正しい`1.webp`へ修正、カギ括弧直前の太字を`<strong>`で解消、Googleマップ埋め込みURLを確認）
+- `poc/app/page.tsx`に「もっと広く学ぶ」セクションを追加（`faGraduationCap`アイコン、`learnMoreItems`配列でタクシー基礎`/genre/taxi-basics/`・主要エリア解説`/genre/area-guide/`・その他お役立ち知識`/genre/knowledge/`の3項目をSP1列・PC3列で配置。Figma `323:3766`に合わせ白背景・枠線なし、画像は当面ダミー）
+- ピンマップと「もっと広く学ぶ」にも`mx-auto max-w-[1052px]`を付け、トップページ全4セクションのPC幅を統一。未使用import（`title` from `process`）を削除
+- `npx tsc --noEmit`で型エラーがないことを確認
+
+## 決定したこと
+
+- **「もっと広く学ぶ」の見た目**: `ArticleCard`と同じ白背景・枠付きではなく、Figma（`323:3766`）に準拠した枠なしレイアウト（画像＋中央寄せタイトル＋説明文）とする
+- **トップページのセクション幅**: ピンマップを含む全4セクションを`mx-auto max-w-[1052px]`で揃える
+
+## 実装
+
+依頼者:
+- `poc/content/articles/shoto2-turn-cut.md`、`poc/app/page.tsx`（`ac33b46`〜`86216ad`、`feature/learn-widely`）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- CommonMarkでは`**`の直前が普通の文字で直後が括弧（`「`など）のとき太字として認識されない → `rehypeRaw`が入っているため`<strong>`タグで書くと確実に太字になる
+- Googleマップの埋め込みURLは、地点情報を含まない`!1m14!1m12...`形式だとピンが立たず、名前付き地点を選んだ`!1m18!1m12...`形式だとピンが立つ
+- `<Link>`の`key`と`href`は役割が別（両方必要）、`<img>`は`<img src={...} alt={...} />`の自己終了タグ
+
+## つまずいた点
+
+- `shoto2-turn-cut`のサムネが移行元で`2.webp`（別記事「セルリアンの裏を抜けるルート」の図）になっていた → `1.webp`に修正して解消
+
+## 次のステップ
+
+- `feature/learn-widely`をpush・PR作成してマージする
+- 「もっと広く学ぶ」のダミー画像を本番用のアイキャッチ画像へ差し替える
