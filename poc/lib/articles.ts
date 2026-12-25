@@ -36,6 +36,11 @@ const reservedSlugs = [
   "404",
   "genre",
   "articles",
+  "howtouse",
+  "what-is-tokyotaximap",
+  "privacy-policy-2",
+  "mini-wordbook",
+  "index",
 ];
 
 // 全ての記事のデータの一覧を作る関数
