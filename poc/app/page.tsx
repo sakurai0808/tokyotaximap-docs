@@ -134,13 +134,13 @@ export default function Home() {
           />
           YouTubeで確認する
         </h2>
-        <div className="grid grid-cols-1 gap-[24px] mb-[20px] md:grid-cols-3 md:gap-[40px]">
+        <div className="grid grid-cols-1 gap-[24px] mb-[40px] md:grid-cols-3 md:gap-[40px]">
           <div>
             <iframe
               src="https://www.youtube-nocookie.com/embed/S4gp0Gq9Ix4"
               title="【定番ルート・抜け道】西麻布~根津美術館【解説つき】(2倍速)"
               loading="lazy"
-              className="w-full aspect-video"
+              className="w-full aspect-video border-0"
             ></iframe>
           </div>
           <div>
@@ -148,7 +148,7 @@ export default function Home() {
               src="https://www.youtube-nocookie.com/embed/55FLBABx3Jc"
               title="【タクシー】品川プリンスホテル(&アネックス)への送り方(2倍速)"
               loading="lazy"
-              className="w-full aspect-video"
+              className="w-full aspect-video border-0"
             ></iframe>
           </div>
           <div>
@@ -156,9 +156,19 @@ export default function Home() {
               src="https://www.youtube-nocookie.com/embed/9U4IoAkSIM0"
               title="【タクシー】品川駅 港南口への送り方(2倍速)"
               loading="lazy"
-              className="w-full aspect-video"
+              className="w-full aspect-video border-0"
             ></iframe>
           </div>
+        </div>
+        <div className="text-center">
+          <a
+            href="https://youtube.com/channel/UCFMNxlCpwclhzRsF-aZp7IA?si=ws9oOJNCH5gJ4dQn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white bg-[#ff0033] rounded-full text-center py-[0.7em] px-6 border border-[#ff0033] hover:bg-white hover:text-[#ff0033] transition-colors"
+          >
+            YouTubeで全てみる
+          </a>
         </div>
       </div>
     </main>
