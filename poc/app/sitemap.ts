@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/` },
     { url: `${baseUrl}/articles/` },
     { url: `${baseUrl}/howtouse/` },
-    { url: `${baseUrl}//what-is-tokyotaximap//` },
+    { url: `${baseUrl}/what-is-tokyotaximap/` },
     { url: `${baseUrl}/privacy-policy-2/` },
   ];
 
