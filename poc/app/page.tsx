@@ -7,7 +7,37 @@ import PinmapLoader from "./components/PinmapLoader";
 import CategoryBrowse from "./components/CategoryBrowse";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMapLocationDot, faCompass } from "@fortawesome/free-solid-svg-icons";
+import {
+  faMapLocationDot,
+  faCompass,
+  faGraduationCap,
+} from "@fortawesome/free-solid-svg-icons";
+import { title } from "process";
+
+// 「もっと広く学ぶ」セクション用のデータ
+
+const learnMoreItems = [
+  {
+    title: "タクシー基礎",
+    description:
+      "東京の都心でタクシーを運行するにあたって、基礎となるポイントについて解説します。",
+    href: "/genre/taxi-basics/",
+    image: "/images/articles/about-route-c1/4.webp",
+  },
+  {
+    title: "主要エリア解説",
+    description: "それぞれの区を、いくつかのエリアに分けて見てみましょう。",
+    href: "/genre/area-guide/",
+    image: "/images/articles/azabu-area/1.webp",
+  },
+  {
+    title: "その他お役立ち知識",
+    description:
+      "覚えておくと役立つかもしれない、ちょっとした記事を一覧できます。",
+    href: "/genre/knowledge/",
+    image: "/images/articles/shoto2-turn-cut/1.webp",
+  },
+];
 
 // ユーザーがトップ(/)にアクセスしたときに実行
 export default function Home() {
@@ -58,6 +88,19 @@ export default function Home() {
               className="cursor-pointer rounded-2xl border border-zinc-300 px-[0.75em] py-[0.25em] text-base inline-flex items-center gap-1"
             >
               {c}
+            </Link>
+          ))}
+        </div>
+      </div>
+      {/* 「もっと広く学ぶ」 */}
+      <div>
+        <h2>もっと広く学ぶ</h2>
+        <div>
+          {learnMoreItems.map((item) => (
+            <Link key={item.href} href={item.href}>
+              <img src={item.image} alt={item.title} />
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
             </Link>
           ))}
         </div>
