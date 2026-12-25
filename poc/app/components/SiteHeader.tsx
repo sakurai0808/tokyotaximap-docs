@@ -169,7 +169,13 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
               <div>
                 <h2 className="mb-2 text-base font-bold">その他</h2>
                 <div className="flex flex-col gap-2 text-muted-foreground">
-                  <p>このウェブサイトの使い方（準備中）</p>
+                  <Link
+                    href="/howtouse/"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-link underline"
+                  >
+                    このウェブサイトの使い方
+                  </Link>
                   <p>「東京都心タクマップ」を作った経緯（準備中）</p>
                   <p>プライバシーポリシー（準備中）</p>
                 </div>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/` },
     { url: `${baseUrl}/articles/` },
+    { url: `${baseUrl}/howtouse/` },
   ];
 
   const areaPages: MetadataRoute.Sitemap = Object.values(cityPaths).map(
