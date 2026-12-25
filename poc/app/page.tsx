@@ -49,7 +49,7 @@ export default function Home() {
     <main className="px-6 py-8 space-y-[50px] md:space-y-[100px]">
       {/* ピンマップ */}
       <div>
-        <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[0.5em] font-bold">
+        <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[1em] font-bold">
           <FontAwesomeIcon
             icon={faMapLocationDot}
             className="text-primary"
@@ -66,7 +66,7 @@ export default function Home() {
       <CategoryBrowse articles={articles} />
       {/* 「エリアから探す」 */}
       <div className="mx-auto max-w-[1052px]">
-        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[2em] font-bold">
           <FontAwesomeIcon
             icon={faCompass}
             className="text-primary"
@@ -94,7 +94,7 @@ export default function Home() {
       </div>
       {/* 「もっと広く学ぶ」 */}
       <div>
-        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[2em] font-bold">
           <FontAwesomeIcon
             icon={faGraduationCap}
             className="text-primary"
@@ -102,12 +102,24 @@ export default function Home() {
           />
           もっと広く学ぶ
         </h2>
-        <div>
+        <div className="grid grid-cols-1 gap-[24px] mb-[20px] md:grid-cols-3 md:gap-[40px]">
           {learnMoreItems.map((item) => (
-            <Link key={item.href} href={item.href}>
-              <img src={item.image} alt={item.title} />
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex flex-col gap-2"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full aspect-[16/9] object-cover"
+              />
+              <div className="p-[1em]">
+                <h3 className="text-center text-xl font-bold mb-[0.5em]">
+                  {item.title}
+                </h3>
+                <p className="text-base">{item.description}</p>
+              </div>
             </Link>
           ))}
         </div>

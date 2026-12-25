@@ -41,7 +41,7 @@ export default function CategoryBrowse({
 
   return (
     <div className="mx-auto max-w-[1052px]">
-      <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+      <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[2em] font-bold">
         <FontAwesomeIcon
           icon={faBookOpen}
           className="text-primary"
