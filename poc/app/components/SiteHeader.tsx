@@ -134,7 +134,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
 
               {/* ジャンル分類へのリンク */}
               <div>
-                <h2 className="mb-2 text-base font-bold">ジャンルから探す</h2>
+                <h2 className="mb-2 text-base font-bold">カテゴリから探す</h2>
                 <div className="flex flex-col gap-2">
                   {categories.map((c) => (
                     <Link
