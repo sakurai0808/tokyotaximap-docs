@@ -165,7 +165,7 @@ export default function Home() {
             href="https://youtube.com/channel/UCFMNxlCpwclhzRsF-aZp7IA?si=ws9oOJNCH5gJ4dQn"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white bg-[#ff0033] rounded-full text-center py-[0.7em] px-6 border border-[#ff0033] hover:bg-white hover:text-[#ff0033] transition-colors"
+            className="text-white bg-[#cc0029] rounded-full text-center py-[0.7em] px-6 border border-[#cc0029] hover:bg-white hover:text-[#cc0029] transition-colors"
           >
             YouTubeで全てみる
           </a>
