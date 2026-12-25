@@ -94,7 +94,14 @@ export default function Home() {
       </div>
       {/* 「もっと広く学ぶ」 */}
       <div>
-        <h2>もっと広く学ぶ</h2>
+        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+          <FontAwesomeIcon
+            icon={faGraduationCap}
+            className="text-primary"
+            aria-hidden="true"
+          />
+          もっと広く学ぶ
+        </h2>
         <div>
           {learnMoreItems.map((item) => (
             <Link key={item.href} href={item.href}>
