@@ -12,7 +12,6 @@ import {
   faCompass,
   faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
-import { title } from "process";
 
 // 「もっと広く学ぶ」セクション用のデータ
 
@@ -48,7 +47,7 @@ export default function Home() {
   return (
     <main className="px-6 py-8 space-y-[50px] md:space-y-[100px]">
       {/* ピンマップ */}
-      <div>
+      <div className="mx-auto max-w-[1052px]">
         <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[1em] font-bold">
           <FontAwesomeIcon
             icon={faMapLocationDot}
@@ -93,7 +92,7 @@ export default function Home() {
         </div>
       </div>
       {/* 「もっと広く学ぶ」 */}
-      <div>
+      <div className="mx-auto max-w-[1052px]">
         <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[2em] font-bold">
           <FontAwesomeIcon
             icon={faGraduationCap}
