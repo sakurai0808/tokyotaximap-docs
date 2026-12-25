@@ -71,7 +71,7 @@ export default function CategoryBrowse({
         ))}
       </div>
       {/* フィルターした記事一覧 */}
-      <div className="grid grid-cols-1 gap-[24px] mb-[20px] md:grid-cols-3 md:gap-[30px]">
+      <div className="grid grid-cols-1 gap-[24px] mb-[40px] md:grid-cols-3 md:gap-[30px]">
         {visibleArticles.length === 0 ? (
           <p>このカテゴリの記事はまだありません。</p>
         ) : (
