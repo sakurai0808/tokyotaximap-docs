@@ -7,7 +7,36 @@ import PinmapLoader from "./components/PinmapLoader";
 import CategoryBrowse from "./components/CategoryBrowse";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMapLocationDot, faCompass } from "@fortawesome/free-solid-svg-icons";
+import {
+  faMapLocationDot,
+  faCompass,
+  faGraduationCap,
+} from "@fortawesome/free-solid-svg-icons";
+
+// 「もっと広く学ぶ」セクション用のデータ
+
+const learnMoreItems = [
+  {
+    title: "タクシー基礎",
+    description:
+      "東京の都心でタクシーを運行するにあたって、基礎となるポイントについて解説します。",
+    href: "/genre/taxi-basics/",
+    image: "/images/articles/about-route-c1/4.webp",
+  },
+  {
+    title: "主要エリア解説",
+    description: "それぞれの区を、いくつかのエリアに分けて見てみましょう。",
+    href: "/genre/area-guide/",
+    image: "/images/articles/azabu-area/1.webp",
+  },
+  {
+    title: "その他お役立ち知識",
+    description:
+      "覚えておくと役立つかもしれない、ちょっとした記事を一覧できます。",
+    href: "/genre/knowledge/",
+    image: "/images/articles/shoto2-turn-cut/1.webp",
+  },
+];
 
 // ユーザーがトップ(/)にアクセスしたときに実行
 export default function Home() {
@@ -18,8 +47,8 @@ export default function Home() {
   return (
     <main className="px-6 py-8 space-y-[50px] md:space-y-[100px]">
       {/* ピンマップ */}
-      <div>
-        <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[0.5em] font-bold">
+      <div className="mx-auto max-w-[1052px]">
+        <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[1em] font-bold">
           <FontAwesomeIcon
             icon={faMapLocationDot}
             className="text-primary"
@@ -36,7 +65,7 @@ export default function Home() {
       <CategoryBrowse articles={articles} />
       {/* 「エリアから探す」 */}
       <div className="mx-auto max-w-[1052px]">
-        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[1em] font-bold">
+        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[2em] font-bold">
           <FontAwesomeIcon
             icon={faCompass}
             className="text-primary"
@@ -58,6 +87,38 @@ export default function Home() {
               className="cursor-pointer rounded-2xl border border-zinc-300 px-[0.75em] py-[0.25em] text-base inline-flex items-center gap-1"
             >
               {c}
+            </Link>
+          ))}
+        </div>
+      </div>
+      {/* 「もっと広く学ぶ」 */}
+      <div className="mx-auto max-w-[1052px]">
+        <h2 className="flex items-center justify-center gap-1 text-center text-2xl mb-[2em] font-bold">
+          <FontAwesomeIcon
+            icon={faGraduationCap}
+            className="text-primary"
+            aria-hidden="true"
+          />
+          もっと広く学ぶ
+        </h2>
+        <div className="grid grid-cols-1 gap-[24px] mb-[20px] md:grid-cols-3 md:gap-[40px]">
+          {learnMoreItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex flex-col gap-2"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full aspect-[16/9] object-cover"
+              />
+              <div className="p-[1em]">
+                <h3 className="text-center text-xl font-bold mb-[0.5em]">
+                  {item.title}
+                </h3>
+                <p className="text-base">{item.description}</p>
+              </div>
             </Link>
           ))}
         </div>
