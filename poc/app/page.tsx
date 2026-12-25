@@ -134,7 +134,7 @@ export default function Home() {
           />
           YouTubeで確認する
         </h2>
-        <div className="">
+        <div className="grid grid-cols-1 gap-[24px] mb-[20px] md:grid-cols-3 md:gap-[40px]">
           <div>
             <iframe
               src="https://www.youtube-nocookie.com/embed/S4gp0Gq9Ix4"
