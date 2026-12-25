@@ -8726,5 +8726,38 @@ Agent: `docs/engineering/architecture.md`、このログ
 
 ## 次のステップ
 
-- 3ページの本文を実際の内容に置き換える
+- 3ページの本文を実際の内容に置き換える（済み）
 - `feature/static-pages` をpush・PR作成する
+
+---
+
+# 作業ログ（2026-12-25 22:00 JST）
+
+## 実施したこと
+
+- 固定ページ3つ（`howtouse`・`what-is-tokyotaximap`・`privacy-policy-2`）の本文を書いた（依頼者）
+- `howtouse`の`<Link>`の`href`を、ファイルパス（`poc/content/articles/…md`）からURL（`/{slug}/`）に直した（14か所）
+- `npm run build`が通り、`out/`に3ページと`sitemap.xml`が書き出されることを確認
+- `npx pagefind --site out --serve`で、固定ページが検索結果に混ざらないことを確認（`data-pagefind-body`を付けていないため）
+
+## 決定したこと
+
+- 固定ページのGoogleアナリティクス・アドセンスの記述は、いまの運用に合わせてそのまま（マーケティングのdocsは未作成）
+
+## 実装
+
+依頼者: `poc/app/howtouse/page.tsx`、`poc/app/what-is-tokyotaximap/page.tsx`、`poc/app/privacy-policy-2/page.tsx`（コミット `14413da`・`94c5c5a`・`d8e07c5`、`feature/static-pages`）
+
+Agent: `docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- `<Link href>`には、ブラウザのURL（`/{slug}/`）を書く。`poc/content/articles/…md` のようなファイルパスは書かない
+- `<article>`の中の`<a>`は`globals.css`で青色・下線になる。`target="_blank"`を付けた外部リンクには、自動で`↗`が付く
+- 検索の確認は、`npm run build`のあとに`npx pagefind --site out --serve`で行う（devでは検索の索引がないため）
+
+## 次のステップ
+
+- GitHubのログイン（`gh auth login -h github.com`）を直してから、`feature/static-pages`をpushする
+- PRを作成する（`gh pr create`。またはブラウザで`https://github.com/sakurai0808/tokyotaximap-docs/compare/feature/static-pages?expand=1`）
+- 未作成の記事へのリンク（`howtouse`内の11本）は、本番の記事移行のときに解消する

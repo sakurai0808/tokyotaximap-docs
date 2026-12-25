@@ -39,9 +39,9 @@ Markdown記事にYAML front matterを付与する。キー定義・編集ルー�
 | slug | タイトル | 最初の公開での扱い（案） |
 |---|---|---|
 | `home` | （トップページ） | `/` のピンマップのページになる |
-| `howtouse` | このウェブサイトの使い方 | 固定ページとして作成済み（2026-12-25。本文はダミー） |
-| `what-is-tokyotaximap` | 「東京都心タクマップ」を作った経緯 | 固定ページとして作成済み（2026-12-25。本文はダミー） |
-| `privacy-policy-2` | プライバシーポリシー | 固定ページとして作成済み（2026-12-25。本文はダミー）。AdSenseを貼るのでなくてはならない |
+| `howtouse` | このウェブサイトの使い方 | 固定ページとして作成・本文入れ済み（2026-12-25） |
+| `what-is-tokyotaximap` | 「東京都心タクマップ」を作った経緯 | 固定ページとして作成・本文入れ済み（2026-12-25） |
+| `privacy-policy-2` | プライバシーポリシー | 固定ページとして作成・本文入れ済み（2026-12-25）。AdSenseを貼るのでなくてはならない |
 | `mini-wordbook` | ミニ単語帳 | 公開後の機能。今はページを作らず、`reservedSlugs` で予約のみ（2026-12-25決定） |
 | `index` | さくいん | 公開後の機能。今はページを作らず、`reservedSlugs` で予約のみ（2026-12-25決定） |
 
@@ -52,7 +52,8 @@ Markdown記事にYAML front matterを付与する。キー定義・編集ルー�
 - 本文の形: `<main className="mx-auto max-w-3xl px-6 py-12">` の中に `h1` と `<article>` を置く。`<article>` の中の見た目は `globals.css` の記事用のスタイルを使う
 - Pagefindの索引対象にしない。`data-pagefind-body` を付けない（検索結果に出さないため）
 - 追加するもの: サイトマップ（`poc/app/sitemap.ts` の `staticPages`）、ハンバーガーメニュー（`poc/app/components/SiteHeader.tsx` の「その他」）、予約語（`poc/lib/articles.ts` の `reservedSlugs`）
-- 作成済み（2026-12-25）: `howtouse`・`what-is-tokyotaximap`・`privacy-policy-2`（本文はダミー）。`mini-wordbook`・`index` は予約のみ
+- 作成済み（2026-12-25）: `howtouse`・`what-is-tokyotaximap`・`privacy-policy-2`（本文を入れた）。`mini-wordbook`・`index` は予約のみ
+- 本文から記事へのリンクは、`<Link href="/{slug}/">` の形で書く（ファイルパスは書かない）。リンクカードや枠線ブロックは、Markdown（記事）でだけ自動で効く
 
 ### スキーマ検証
 
@@ -595,7 +596,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| `howtouse`、`what-is-tokyotaximap`、`privacy-policy-2` | 記事 | **土台は済み（2026-12-25）**。TSXページ・メニュー・サイトマップ・`reservedSlugs`。本文はダミーのまま。`privacy-policy-2` はAdSenseに必要 |
+| `howtouse`、`what-is-tokyotaximap`、`privacy-policy-2` | 記事 | **土台は済み（2026-12-25）**。TSXページ・メニュー・サイトマップ・`reservedSlugs`。本文を入れた（2026-12-25）。`privacy-policy-2` はAdSenseに必要 |
 | 運営者のプロフィールページ | 記事 | 名前の出し方、写真、連絡先は未決（[SEO・AEO](../design/seo.md)） |
 | `mini-wordbook`、`index` のURLの扱い | 決める | **決定（2026-12-25）**: ページは作らず、`reservedSlugs` で予約のみ。公開後の機能を作るときに、ページの形を決める |
 
