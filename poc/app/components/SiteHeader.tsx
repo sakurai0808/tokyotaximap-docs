@@ -165,10 +165,10 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 </div>
               </div>
 
-              {/* その他（ページ未移設・準備中） */}
+              {/* その他 */}
               <div>
                 <h2 className="mb-2 text-base font-bold">その他</h2>
-                <div className="flex flex-col gap-2 text-muted-foreground">
+                <div className="flex flex-col gap-2">
                   <Link
                     href="/howtouse/"
                     onClick={() => setIsMenuOpen(false)}
@@ -176,8 +176,20 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                   >
                     このウェブサイトの使い方
                   </Link>
-                  <p>「東京都心タクマップ」を作った経緯（準備中）</p>
-                  <p>プライバシーポリシー（準備中）</p>
+                  <Link
+                    href="/what-is-tokyotaximap/"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-link underline"
+                  >
+                    「東京都心タクマップ」を作った経緯
+                  </Link>
+                  <Link
+                    href="/privacy-policy-2/"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-link underline"
+                  >
+                    プライバシーポリシー
+                  </Link>
                 </div>
               </div>
             </nav>
