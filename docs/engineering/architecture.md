@@ -34,16 +34,27 @@ Markdown記事にYAML front matterを付与する。キー定義・編集ルー�
 - ジャンルごとの一覧は `/genre/{英字}/`（例: `/genre/facility/`）。詳しくは [ジャンルから探す（専用ページ）](#ジャンルから探す専用ページ)
 - 新着・記事一覧は `/articles/`（[新着・記事一覧](#新着記事一覧)）
 - 記事と同じ階層にあるページ・フォルダの名前（`area`・`search`・`pagefind`・`404`・`genre`・`articles`）は、記事の `slug` に使えない（ビルド時に検証。`poc/lib/articles.ts` の `reservedSlugs`）
-- 現行のWordPressには固定ページが6つある（2026-11-14にREST API `/wp-json/wp/v2/pages` で確認）。固定ページも記事と同じ `/{slug}/` の形のURLなので、Next.jsのページとして作ったら、その名前を `reservedSlugs` にも足す。扱いは未決定
+- 現行のWordPressには固定ページが6つある（2026-11-14にREST API `/wp-json/wp/v2/pages` で確認）。固定ページも記事と同じ `/{slug}/` の形のURLなので、Next.jsのページとして作ったら、その名前を `reservedSlugs` にも足す。固定ページは記事と分けて、TSXページとして直接作る（2026-12-25決定。[固定ページ](#固定ページ2026-12-25決定)）。`mini-wordbook`・`index` は今はページを作らず、`reservedSlugs` で予約のみ（2026-12-25決定）
 
 | slug | タイトル | 最初の公開での扱い（案） |
 |---|---|---|
 | `home` | （トップページ） | `/` のピンマップのページになる |
-| `howtouse` | このウェブサイトの使い方 | 移す |
-| `what-is-tokyotaximap` | 「東京都心タクマップ」を作った経緯 | 移す |
-| `privacy-policy-2` | プライバシーポリシー | 移す。AdSenseを貼るのでなくてはならない |
-| `mini-wordbook` | ミニ単語帳 | 公開後の機能。それまでのURLの扱いを決める |
-| `index` | さくいん | 公開後の機能。それまでのURLの扱いを決める |
+| `howtouse` | このウェブサイトの使い方 | 固定ページとして作成済み（2026-12-25。本文はダミー） |
+| `what-is-tokyotaximap` | 「東京都心タクマップ」を作った経緯 | 固定ページとして作成済み（2026-12-25。本文はダミー） |
+| `privacy-policy-2` | プライバシーポリシー | 固定ページとして作成済み（2026-12-25。本文はダミー）。AdSenseを貼るのでなくてはならない |
+| `mini-wordbook` | ミニ単語帳 | 公開後の機能。今はページを作らず、`reservedSlugs` で予約のみ（2026-12-25決定） |
+| `index` | さくいん | 公開後の機能。今はページを作らず、`reservedSlugs` で予約のみ（2026-12-25決定） |
+
+### 固定ページ（2026-12-25決定）
+
+- 作り方: 記事（Markdown）ではなく、`poc/app/{slug}/page.tsx` のTSXページとして直接作る。固定ページは数が少なく、ページごとに独自の部品を置きやすいため
+- `metadata` は `export const metadata: Metadata = { ... }` の固定オブジェクトで書く。記事の `generateMetadata`（関数）は使わない。`title` の形は `ページ名 | 東京都心タクマップ`、`alternates.canonical` は `/{slug}/`
+- 本文の形: `<main className="mx-auto max-w-3xl px-6 py-12">` の中に `h1` と `<article>` を置く。`<article>` の中の見た目は `globals.css` の記事用のスタイルを使う
+- Pagefindの索引対象にしない。`data-pagefind-body` を付けない（検索結果に出さないため）
+- 追加するもの: サイトマップ（`poc/app/sitemap.ts` の `staticPages`）、ハンバーガーメニュー（`poc/app/components/SiteHeader.tsx` の「その他」）、予約語（`poc/lib/articles.ts` の `reservedSlugs`）
+- 作成済み（2026-12-25）: `howtouse`・`what-is-tokyotaximap`・`privacy-policy-2`（本文はダミー）。`mini-wordbook`・`index` は予約のみ
+
+### スキーマ検証
 
 ### スキーマ検証
 
@@ -170,7 +181,7 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 2. 新着・記事一覧（`/articles/`）
 3. ジャンルから探す — 見出し＋スキーマの全10カテゴリへのリンク（`/genre/{英字}/`）
 4. エリアから探す — 見出し＋全区へのリンク（`/area/{英字}/`。トップのチップと同じ `cityPaths`）
-5. その他 — 見出し＋準備中3行（使い方・経緯・プライバシー。`Link` にせず文字のみ。固定ページ移設は別テーマ）
+5. その他 — 見出し＋固定ページへのリンク3つ（使い方・経緯・プライバシー。2026-12-25に準備中の文字からリンクに変更。[固定ページ](#固定ページ2026-12-25決定)）
 
 構成（PoC）:
 
@@ -584,9 +595,9 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| `howtouse`、`what-is-tokyotaximap`、`privacy-policy-2` | 記事 | 移す。`privacy-policy-2` はAdSenseに必要。ページを作ったら `reservedSlugs` にも足す |
+| `howtouse`、`what-is-tokyotaximap`、`privacy-policy-2` | 記事 | **土台は済み（2026-12-25）**。TSXページ・メニュー・サイトマップ・`reservedSlugs`。本文はダミーのまま。`privacy-policy-2` はAdSenseに必要 |
 | 運営者のプロフィールページ | 記事 | 名前の出し方、写真、連絡先は未決（[SEO・AEO](../design/seo.md)） |
-| `mini-wordbook`、`index` のURLの扱い | 決める | 公開後の機能なので、それまでの扱いが未決 |
+| `mini-wordbook`、`index` のURLの扱い | 決める | **決定（2026-12-25）**: ページは作らず、`reservedSlugs` で予約のみ。公開後の機能を作るときに、ページの形を決める |
 
 **F. SEO（[SEO・AEO](../design/seo.md)）**
 
@@ -635,7 +646,7 @@ Google AnalyticsとAdSenseの設置は、docsに作業としては書かれて�
 - ベースマップの本番での最終決定（PoCは地理院タイル。OpenStreetMapとの切り替えを検討）
 - 検索で関係の薄い記事まで当たることへの対策（そのまま受け入れる、検索語そのものを含む記事を上に並べる、完全一致検索。[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）
 - 本文Markdownへの画像の埋め込み（表示側は実装済み。約300本への一括の移行は、記事本文の移行と一緒に進める。対応表はある）
-- 固定ページの扱い（[URLルーティング](#urlルーティング)）
+- （2026-12-25に決め済み）固定ページの扱い（TSXページで直接作る。`mini-wordbook`・`index` は予約のみ。[固定ページ](#固定ページ2026-12-25決定)）
 - （2026-12-18に決め済み）新着・記事一覧の入り口はハンバーガー（`/articles/`。トップのメインには置かない）。並びは `publishedAt` 新しい順
 - 記事カードに執筆日（`publishedAt`）と更新日（`updatedAt`）の両方を出すか（案あり。並びと表示の食い違い防止）
 - 「エリアから探す」チップの角丸（`rounded-full`化）や枠線色の統一、ハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言揃えの検討
