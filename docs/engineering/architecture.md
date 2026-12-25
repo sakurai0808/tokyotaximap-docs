@@ -204,8 +204,8 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 構成（PoC）:
 
 - `poc/app/search/SuggestBox.tsx`: 入力欄を `next/form` の `<Form action="/search/">` で囲み、入力欄に `name="q"` を付ける。検索ボタンかEnterで、ページを読み直さずに `?q=` 付きのURLへ移動する。任意の `onAfterSubmit` で親（検索モーダル）を閉じられる
-- `poc/app/search/SearchResults.tsx`（クライアントコンポーネント）: `useSearchParams` で `q` を読み、`q` が変わるたびにPagefindで検索して、タイトル（記事へのリンク）と抜粋を一覧表示する。タイトルリンクは `text-link underline`（本文リンク色。2026-12-08。以前の `text-blue-600` はやめた）
-- `poc/app/search/page.tsx`: `SearchResults` を `<Suspense>` で囲む。静的エクスポートではビルド時に `?q=` が決まらないため、サーバーコンポーネントの `searchParams` は使えない。囲まないと本番ビルドが止まる
+- `poc/app/search/SearchResults.tsx`（クライアントコンポーネント）: `useSearchParams` で `q` を読み、`q` が変わるたびにPagefindで検索する。2026-12-26に抜粋表示をやめ、ヒットした `result.url` から `slug` を取り出して、親から受け取った `ArticleSummary[]` と突き合わせ、`ArticleCard` を `grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]` で並べる形に統一した
+- `poc/app/search/page.tsx`: `getArticleSummaries()` を呼んで `SearchResults` に渡し、`<Suspense>` で囲む。幅は他の一覧ページと同じ `max-w-[1052px]`。静的エクスポートではビルド時に `?q=` が決まらないため、サーバーコンポーネントの `searchParams` は使えない。囲まないと本番ビルドが止まる
 
 実装上の決まり:
 
@@ -653,6 +653,7 @@ Google AnalyticsとAdSenseの設置は、docsに作業としては書かれて�
 - 「エリアから探す」チップの角丸（`rounded-full`化）や枠線色の統一、ハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言揃えの検討
 - 「エリアから探す」チップの枠線色・角丸統一、およびハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言の揃え（後回し）
 - 記事データのJSONの書き出し（将来）。静的エクスポートでも、Route Handler（`route.ts`）の `GET` はビルド時に静的なファイルになり、JSONを書き出せる（`node_modules/next/dist/docs/01-app/02-guides/static-exports.md` の233〜235行目）。どのキーを出すかは、使うアプリを作るときに決める（[機能要件](../requirements/features.md#データの再利用将来の構想)）
+- ユーザーにやさしい導線の整備（検索結果0件時の記事一覧・トップへの案内リンクなど、サイト全体の方針として別途検討・設計する）
 
 ## Q&A（検討ログ）
 
