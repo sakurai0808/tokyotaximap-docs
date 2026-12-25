@@ -126,7 +126,7 @@ export default function Home() {
       </div>
       {/* YouTubeセクション */}
       <div>
-        <h2>
+        <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[2em] font-bold">
           <FontAwesomeIcon
             icon={faYoutube}
             className="text-[#ff0033]"
@@ -134,7 +134,7 @@ export default function Home() {
           />
           YouTubeで確認する
         </h2>
-        <div>
+        <div className="">
           <div>
             <iframe
               src="https://www.youtube-nocookie.com/embed/S4gp0Gq9Ix4"
