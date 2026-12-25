@@ -24,7 +24,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
         className="w-full aspect-[3/1] object-cover"
       />
       <div className="flex flex-col flex-1 p-[20px] leading-[1.7]">
-        <h3 className="text-base font-bold leading-[1.7] mb-[0.8em]">
+        <h3 className="text-base font-bold leading-[1.7] mb-[2em]">
           {article.status === "廃止" && (
             <FontAwesomeIcon
               icon={faTriangleExclamation}
