@@ -2,12 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import type { ArticleSummary } from "@/lib/articles";
+import ArticleCard from "../components/ArticleCard";
 
 // Pagefindでつくるresultの型
 type PagefindResultData = {
   url: string;
-  excerpt: string;
   meta: { title: string };
 };
 
@@ -16,7 +16,11 @@ type PagefindResult = {
   data: () => Promise<PagefindResultData>;
 };
 
-export default function SearchResults() {
+export default function SearchResults({
+  articles,
+}: {
+  articles: ArticleSummary[];
+}) {
   const searchParams = useSearchParams();
   const q = (searchParams.get("q") ?? "").trim();
 
@@ -56,19 +60,26 @@ export default function SearchResults() {
   if (results.length === 0)
     return <p>「{q}」に一致する記事は見つかりませんでした。</p>; // 検索結果の個数が0のとき
 
+  // 検索にマッチしたものをmatchedArticlesの箱に入れていく
+  const matchedArticles: ArticleSummary[] = [];
+  for (const result of results) {
+    const slug = result.url.split("/").filter(Boolean)[0]; // URLからslugを取り出す
+    const article = articles.find((a) => a.slug === slug);
+    if (article) {
+      matchedArticles.push(article);
+    }
+  }
+
   return (
-    <section>
-      <p>「{q}」の検索結果</p>
-      <ul className="list-disc space-y-2 pl-6">
-        {results.map((result) => (
-          <li key={result.url}>
-            <Link href={result.url} className="text-link underline">
-              {result.meta.title}
-            </Link>
-            <p dangerouslySetInnerHTML={{ __html: result.excerpt }} />
-          </li>
+    <section className="mt-8">
+      <p className="mb-4 text-sm text-muted-foreground">
+        「{q}」の検索結果 ({matchedArticles.length}件)
+      </p>
+      <div className="grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]">
+        {matchedArticles.map((article) => (
+          <ArticleCard key={article.slug} article={article} /> // ArticleCardで決められている属性を指定する
         ))}
-      </ul>
+      </div>
     </section>
   );
 }

@@ -8761,3 +8761,34 @@ Agent: `docs/engineering/architecture.md`、このログ
 - GitHubのログイン（`gh auth login -h github.com`）を直してから、`feature/static-pages`をpushする
 - PRを作成する（`gh pr create`。またはブラウザで`https://github.com/sakurai0808/tokyotaximap-docs/compare/feature/static-pages?expand=1`）
 - 未作成の記事へのリンク（`howtouse`内の11本）は、本番の記事移行のときに解消する
+
+---
+
+# 作業ログ（2026-12-26 00:50 JST）
+
+## 実施したこと
+
+- 検索結果ページ（`poc/app/search/page.tsx`・`poc/app/search/SearchResults.tsx`）のUIを洗練し、抜粋テキストのリスト表示から、トップ・一覧ページと同じ`ArticleCard`の3列グリッド表示（`max-w-[1052px]`）に統一した
+- `npm run build` → `npx pagefind --site out --serve` で検索結果がカード表示されることを確認
+- 検索結果0件時の案内リンクなど「ユーザーにやさしい導線」をサイト全体の検討事項として`docs/engineering/architecture.md`の未決定事項に追記した
+
+## 決定したこと
+
+- **検索結果の表示形式**: 抜粋（`excerpt`）は出さず、他の一覧ページと同じ`ArticleCard`で統一する。件数表示は画面に並べた`matchedArticles.length`を使う
+- **0件時の案内リンクなどの導線**: 個別対応ではなく、サイト全体のユーザー導線として別途まとめて設計する
+
+## 実装
+
+依頼者: `poc/app/search/page.tsx`、`poc/app/search/SearchResults.tsx`、`poc/app/search/SuggestBox.tsx`（`feature/design-update`）
+
+Agent: `docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- Pagefindが返す結果にはURL・抜粋・タイトルしかないため、サーバーコンポーネント（`search/page.tsx`）から`ArticleSummary[]`をpropsで渡し、`result.url.split("/").filter(Boolean)[0]`で取り出した`slug`と突き合わせることで`ArticleCard`を再利用できる
+- `<ArticleCard key={article.slug} article={article} />`の左側は部品側が定義したprops名、右側は渡す変数の値
+- 渡す側だけ先にpropsを書くと、受け取る側の定義がまだないため`IntrinsicAttributes`の型エラーが出る
+
+## 次のステップ
+
+- `feature/design-update`をpush・PR作成してマージする

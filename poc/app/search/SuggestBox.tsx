@@ -44,18 +44,18 @@ export default function SuggestBox({
             setIsOpen(true);
           }}
           placeholder="施設名・通称・地名で検索"
-          className="min-w-0 flex-1 rounded border px-3 py-2 text-zinc-900 bg-white"
+          className="min-w-0 flex-1 rounded border border-primary px-3 py-2 text-zinc-900 bg-white"
           autoFocus
         />
         <button
           type="submit"
-          className="shrink-0 rounded-full bg-zinc-800 px-4 py-2 font-bold text-white"
+          className="shrink-0 rounded-full bg-primary px-4 py-2 font-bold text-white"
         >
           検索
         </button>
       </Form>
       {isOpen && suggestions.length > 0 && (
-        <ul className="mt-2 divide-y rounded border">
+        <ul className="mt-4 divide-y rounded border">
           {suggestions.map((item) => (
             <li key={item.slug}>
               <button
