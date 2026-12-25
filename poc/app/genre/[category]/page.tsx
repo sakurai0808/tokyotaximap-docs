@@ -28,7 +28,7 @@ export default async function CategoryPage({ params }: PageProps) {
     <main className="mx-auto max-w-[1052px] px-6 py-12">
       <h1 className="mb-[1em] text-2xl font-bold">「{categoryName}」の記事</h1>
       {articles.length === 0 ? (
-        <p>このジャンルの記事はまだありません。</p>
+        <p>このカテゴリの記事はまだありません。</p>
       ) : (
         <div className="grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]">
           {articles.map((article) => (
