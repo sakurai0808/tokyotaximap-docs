@@ -138,7 +138,6 @@ export default function Home() {
           <div>
             <iframe
               src="https://www.youtube-nocookie.com/embed/S4gp0Gq9Ix4"
-              frameborder="0"
               title="【定番ルート・抜け道】西麻布~根津美術館【解説つき】(2倍速)"
               loading="lazy"
               className="w-full aspect-video"
@@ -147,7 +146,6 @@ export default function Home() {
           <div>
             <iframe
               src="https://www.youtube-nocookie.com/embed/55FLBABx3Jc"
-              frameborder="0"
               title="【タクシー】品川プリンスホテル(&アネックス)への送り方(2倍速)"
               loading="lazy"
               className="w-full aspect-video"
@@ -156,7 +154,6 @@ export default function Home() {
           <div>
             <iframe
               src="https://www.youtube-nocookie.com/embed/9U4IoAkSIM0"
-              frameborder="0"
               title="【タクシー】品川駅 港南口への送り方(2倍速)"
               loading="lazy"
               className="w-full aspect-video"
