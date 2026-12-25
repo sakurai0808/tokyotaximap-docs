@@ -55,7 +55,7 @@ export default function SuggestBox({
         </button>
       </Form>
       {isOpen && suggestions.length > 0 && (
-        <ul className="mt-2 divide-y rounded border">
+        <ul className="mt-4 divide-y rounded border">
           {suggestions.map((item) => (
             <li key={item.slug}>
               <button
