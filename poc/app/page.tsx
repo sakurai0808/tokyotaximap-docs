@@ -12,6 +12,7 @@ import {
   faCompass,
   faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
+import { faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 // 「もっと広く学ぶ」セクション用のデータ
 
@@ -122,6 +123,18 @@ export default function Home() {
             </Link>
           ))}
         </div>
+      </div>
+      {/* YouTubeセクション */}
+      <div>
+        <h2>
+          <FontAwesomeIcon
+            icon={faYoutube}
+            className="text-[#ff0033]"
+            aria-hidden="true"
+          />
+          もっと広く学ぶ
+        </h2>
+        <div></div>
       </div>
     </main>
   );
