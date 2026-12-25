@@ -8658,3 +8658,36 @@ Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このロ�
 
 - `feature/learn-widely`をpush・PR作成してマージする
 - 「もっと広く学ぶ」のダミー画像を本番用のアイキャッチ画像へ差し替える
+
+---
+
+# 作業ログ（2026-12-25 15:48 JST）
+
+## 実施したこと
+
+- `@fortawesome/free-brands-svg-icons`を`poc/`にインストールし、`faYoutube`を使えるようにした
+- `poc/app/page.tsx`に「YouTubeで確認する」セクションを追加（動画3本を`youtube-nocookie.com/embed/...`の`iframe`でSP1列・PC3列表示、`aspect-video border-0`＋`loading="lazy"`、全セクションと同じ`mx-auto max-w-[1052px]`）
+- 動画の下にYouTubeチャンネルへ遷移する「YouTubeで全てみる」外部リンクボタン（`<a>`＋`target="_blank" rel="noopener noreferrer"`）を追加。コントラスト比を確保するためボタン背景を`#ff0033`から`#cc0029`に調整
+- `npx tsc --noEmit`で型エラーがないことを確認
+
+## 決定したこと
+
+- **YouTube見出しアイコン色**: 他の見出しは`text-primary`だが、YouTubeセクションは一目で分かるよう公式色の`#ff0033`とする（非テキストのため3:1以上を満たす）
+- **YouTubeボタン色**: `#ff0033`＋白文字は約4.0:1でテキスト基準（4.5:1以上）に届かないため、濃い赤`#cc0029`（約5.8:1）を採用
+
+## 実装
+
+依頼者:
+- `poc/package.json`、`poc/package-lock.json`、`poc/app/page.tsx`（`4b3f282`〜`3f9b798`＋ボタン色`#cc0029`調整、`feature/toppage-youtube`）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- Font Awesomeのブランドロゴ（`faYoutube`など）は`free-solid-svg-icons`ではなく`@fortawesome/free-brands-svg-icons`に入っており、別パッケージとしてインストール・importする
+- 外部サイトへのリンクはNext.jsの`<Link>`ではなく通常の`<a>`タグを使い、別タブで開く場合は`target="_blank" rel="noopener noreferrer"`を付ける
+- `iframe`の`frameborder="0"`はHTML5非推奨・JSXで警告になりやすいため、Tailwindの`border-0`で指定する
+
+## 次のステップ
+
+- `poc/app/page.tsx`のボタン色調整とこのdocs／ログをコミットし、`feature/toppage-youtube`のPRを作成・マージする
