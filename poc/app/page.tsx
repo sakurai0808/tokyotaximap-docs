@@ -125,7 +125,7 @@ export default function Home() {
         </div>
       </div>
       {/* YouTubeセクション */}
-      <div>
+      <div className="mx-auto max-w-[1052px]">
         <h2 className="flex items-center justify-center gap-2 text-center text-2xl mb-[2em] font-bold">
           <FontAwesomeIcon
             icon={faYoutube}
