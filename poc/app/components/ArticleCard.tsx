@@ -46,7 +46,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
             />
             {fixedUpdatedAt}
           </time>
-          <span className="text-sm leading-[1.7] px-[1em] py-[0.5em] border border-border">
+          <span className="text-sm leading-[1.7] px-[0.8em] py-[0.3em] border border-border rounded-full">
             {article.category}
           </span>
         </div>
