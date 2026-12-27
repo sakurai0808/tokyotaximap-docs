@@ -51,7 +51,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
 
   return (
     <header className="sticky h-[70px] top-0 z-[1100] bg-white border-b border-border">
-      <div className="flex h-full items-center justify-between px-6 mx-auto max-w-[1052px]">
+      <div className="flex h-full items-center justify-between px-6 mx-auto max-w-[1200px]">
         <Link href="/" className="inline-flex items-center">
           <img
             src="/images/logo.svg"

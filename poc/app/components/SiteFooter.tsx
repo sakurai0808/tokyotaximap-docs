@@ -6,7 +6,7 @@ import { cities, cityPaths, categories, categoryPaths } from "@/lib/schema";
 export default function SiteFooter() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto max-w-[1052px] px-6 py-8">
+      <div className="mx-auto max-w-[1200px] px-6 py-8">
         <div className="py-6">
           <Link href="/" className="inline-flex items-center mb-2">
             <img
