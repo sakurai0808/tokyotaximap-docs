@@ -126,7 +126,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 <Link
                   href="/"
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-link underline"
+                  className=""
                 >
                   トップ
                 </Link>
@@ -134,7 +134,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 <Link
                   href="/articles/"
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-link underline"
+                  className=""
                 >
                   新着・記事一覧
                 </Link>
@@ -149,7 +149,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                       key={categoryPaths[c]}
                       href={`/genre/${categoryPaths[c]}/`}
                       onClick={() => setIsMenuOpen(false)}
-                      className="text-link underline"
+                      className=""
                     >
                       {c}
                     </Link>
@@ -165,7 +165,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                       key={cityPaths[c]}
                       href={`/area/${cityPaths[c]}/`}
                       onClick={() => setIsMenuOpen(false)}
-                      className="text-link underline"
+                      className=""
                     >
                       {c}
                     </Link>
@@ -180,21 +180,21 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                   <Link
                     href="/howtouse/"
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-link underline"
+                    className=""
                   >
                     このウェブサイトの使い方
                   </Link>
                   <Link
                     href="/what-is-tokyotaximap/"
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-link underline"
+                    className=""
                   >
                     「東京都心タクマップ」を作った経緯
                   </Link>
                   <Link
                     href="/privacy-policy-2/"
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-link underline"
+                    className=""
                   >
                     プライバシーポリシー
                   </Link>
