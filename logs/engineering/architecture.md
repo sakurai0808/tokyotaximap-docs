@@ -8792,3 +8792,33 @@ Agent: `docs/engineering/architecture.md`、このログ
 ## 次のステップ
 
 - `feature/design-update`をpush・PR作成してマージする
+
+---
+
+# 作業ログ（2026-12-27 19:45 JST）
+
+## 実施したこと
+
+- ヘッダーの文字ロゴを、Figmaのロゴ（`poc/public/images/logo.svg`）に差し替えた
+- Figmaで試作したT＋矢印のファビコンを、`poc/app/icon.svg`と`poc/app/favicon.ico`に設定した
+- ロゴとファビコンの方針を`docs/design/ui-ux.md`と`docs/engineering/architecture.md`に書いた
+
+## 決定したこと
+
+- **ロゴ**: 直線を多用したスタイリッシュなデザインで、スムーズに進むイメージを表現。プライマリーカラーを使用
+- **ファビコン**: TAXIの「T」を基本に、矢印を使って「このサイトを使って目的の方向へ進む」ということを表現。ロゴに合わせ、スタイリッシュなイメージ。プライマリーカラーを使用
+
+## 実装
+
+依頼者: `poc/app/components/SiteHeader.tsx`、`poc/public/images/logo.svg`、`poc/app/favicon.ico`、`poc/app/icon.svg`（コミット`d25f977`・`70e53ef`、`feature/logo`）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- Next.jsのApp Routerでは、`app/favicon.ico`と`app/icon.svg`を置くと、各ページの`<head>`にアイコンの`link`が付く
+- ファビコン用のSVGは、Figmaの書き出しに親フレームの背景が混ざることがある。使う図形だけを残す
+
+## 次のステップ
+
+- `feature/logo`をpush・PR作成する
