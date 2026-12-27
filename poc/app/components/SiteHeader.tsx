@@ -175,7 +175,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
 
               {/* その他 */}
               <div>
-                <h2 className="mb-2 text-base font-bold">その他</h2>
+                <h2 className="mb-2 text-base font-bold">サイトについて</h2>
                 <div className="flex flex-col gap-2">
                   <Link
                     href="/howtouse/"
