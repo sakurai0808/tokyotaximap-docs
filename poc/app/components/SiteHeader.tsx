@@ -50,7 +50,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
   }, [isSearchOpen, isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-[1100] flex items-center justify-between bg-white px-6 py-3 border-b border-border">
+    <header className="sticky h-[70px] top-0 z-[1100] flex items-center justify-between bg-white px-6 py-3 border-b border-border">
       <Link href="/" className="inline-flex items-center">
         <img
           src="/images/logo.svg"
