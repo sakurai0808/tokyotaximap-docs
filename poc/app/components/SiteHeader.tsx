@@ -89,7 +89,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 onClick={() => setIsSearchOpen(false)}
                 className="px-2 py-1 text-sm text-zinc-600"
               >
-                閉じる
+                とじる
               </button>
             </div>
             <SuggestBox
