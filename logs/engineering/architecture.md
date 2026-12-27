@@ -8822,3 +8822,42 @@ Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このロ�
 ## 次のステップ
 
 - `feature/logo`をpush・PR作成する
+
+---
+
+# 作業ログ（2026-12-27 23:58 JST）
+
+## 実施したこと
+
+- 全ページ共通のフッター（`poc/app/components/SiteFooter.tsx`）を作り、`poc/app/layout.tsx`の末尾に置いた
+- Figmaのコピーライトだけの案は使わず、Zennのフッターを参考にした
+- フッターの方針を`docs/design/ui-ux.md`と`docs/engineering/architecture.md`に書いた
+
+## 決定したこと
+
+- **中身（上から）**: ロゴと説明文「東京の都心で走る、タクシードライバー向けの地理情報サイト」／カテゴリ・エリア・サイトについて・リンクのグリッド／コピーライト「©2022 東京都心タクマップ」
+- **サイトについて**: 使い方・作った経緯・プライバシーポリシー。表示名は短くする
+- **リンク**: X（`https://x.com/tokyotaximap`）とYouTube（トップの「YouTubeで全てみる」と同じチャンネル）
+- **レイアウト**: ロゴと説明文は、PC（`md`以上）でもグリッドの上に独立して置く。グリッドはSPが2列、PCが4列
+- **見た目**: 背景は地色のまま、上に`border-t border-border`。説明文は`text-sm text-muted-foreground`。リンクは`text-sm text-link`で、下線はホバーとキーボードフォーカスのとき。コピーライトは中央寄せ
+- **読み上げ**: 4列はそれぞれ`<nav aria-labelledby>`。見出しは`h2`。外部リンクには画面に出さない「（新しいタブで開く）」を付ける
+- **未決**: リンクの押しやすさ（余白）は、実機で触ってから決める
+
+## 実装
+
+依頼者: `poc/app/components/SiteFooter.tsx`、`poc/app/layout.tsx`（`feature/footer`）
+
+Agent: `docs/design/ui-ux.md`、`docs/engineering/architecture.md`、このログ
+
+## 学んだこと
+
+- `body`を`min-h-full flex flex-col`にし、本文を`flex-1`の箱で包むと、短いページでもフッターが画面の下に寄る
+- フッターの列見出しは、ページの`h1`の次なので`h2`が適当
+- `text-center`はインラインの`small`には効かない。外側のブロック要素に付ける
+- リンク色を本文色のままにし、下線もないと、本文とリンクの区別がつきにくい。`text-link`と、ホバー／フォーカス時の下線で区別できる
+- `target="_blank"`のリンクは、新しいタブで開くことを読み上げでも伝える
+
+## 次のステップ
+
+- `feature/footer`をpush・PR作成する
+- フッターのリンクの押しやすさ（余白）を、実機で触って決める
