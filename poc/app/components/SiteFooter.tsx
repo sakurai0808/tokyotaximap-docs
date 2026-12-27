@@ -19,8 +19,8 @@ export default function SiteFooter() {
         <p>東京の都心で走る、タクシードライバー向けの地理情報サイト</p>
       </div>
       <div>
-        <div>
-          <h2>カテゴリ</h2>
+        <nav aria-labelledby="footer-categories">
+          <h2 id="footer-categories">カテゴリ</h2>
           <div>
             {categories.map((c) => (
               <Link key={categoryPaths[c]} href={`/genre/${categoryPaths[c]}/`}>
@@ -28,9 +28,9 @@ export default function SiteFooter() {
               </Link>
             ))}
           </div>
-        </div>
-        <div>
-          <h2>エリア</h2>
+        </nav>
+        <nav aria-labelledby="footer-areas">
+          <h2 id="footer-areas">エリア</h2>
           <div>
             {cities.map((c) => (
               <Link key={cityPaths[c]} href={`/area/${cityPaths[c]}/`}>
@@ -38,17 +38,17 @@ export default function SiteFooter() {
               </Link>
             ))}
           </div>
-        </div>
-        <div>
-          <h2>サイトについて</h2>
+        </nav>
+        <nav aria-labelledby="footer-site">
+          <h2 id="footer-site">サイトについて</h2>
           <div>
             <Link href="/howtouse/">使い方</Link>
             <Link href="/what-is-tokyotaximap/">作った経緯</Link>
             <Link href="/privacy-policy-2/">プライバシーポリシー</Link>
           </div>
-        </div>
-        <div>
-          <h2>リンク</h2>
+        </nav>
+        <nav aria-labelledby="footer-link">
+          <h2 id="footer-link">リンク</h2>
           <div>
             <a
               href="https://x.com/tokyotaximap"
@@ -65,7 +65,7 @@ export default function SiteFooter() {
               YouTube
             </a>
           </div>
-        </div>
+        </nav>
       </div>
       <small>&copy;2022 東京都心タクマップ</small>
     </footer>
