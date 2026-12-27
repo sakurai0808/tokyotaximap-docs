@@ -7,7 +7,7 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-border">
       <div className="mx-auto max-w-[1052px] px-6 py-12">
-        <div>
+        <div className="py-4">
           <Link href="/" className="inline-flex items-center">
             <img
               src="/images/logo.svg"
@@ -19,7 +19,7 @@ export default function SiteFooter() {
           </Link>
           <p>東京の都心で走る、タクシードライバー向けの地理情報サイト</p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <nav aria-labelledby="footer-categories">
             <h2 id="footer-categories">カテゴリ</h2>
             <div>
@@ -71,7 +71,9 @@ export default function SiteFooter() {
             </div>
           </nav>
         </div>
-        <small>&copy;2022 東京都心タクマップ</small>
+        <div className="text-center p-4">
+          <small>&copy;2022 東京都心タクマップ</small>
+        </div>
       </div>
     </footer>
   );
