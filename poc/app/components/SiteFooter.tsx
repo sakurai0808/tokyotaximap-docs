@@ -19,7 +19,7 @@ export default function SiteFooter() {
           </Link>
           <p>東京の都心で走る、タクシードライバー向けの地理情報サイト</p>
         </div>
-        <div className=>
+        <div className="grid grid-cols-2 md:grid-cols-4">
           <nav aria-labelledby="footer-categories">
             <h2 id="footer-categories">カテゴリ</h2>
             <div>
