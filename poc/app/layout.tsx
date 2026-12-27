@@ -5,6 +5,7 @@ import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 
 import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 import { getSuggestItems } from "@/lib/articles";
 
 const notoSansJp = Noto_Sans_JP({
@@ -30,7 +31,8 @@ export default function RootLayout({
     <html lang="ja" className={`${notoSansJp.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SiteHeader items={items} />
-        {children}
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );
