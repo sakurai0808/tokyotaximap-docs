@@ -22,7 +22,7 @@ export default function SiteFooter() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <nav aria-labelledby="footer-categories">
             <h2 id="footer-categories">カテゴリ</h2>
-            <div>
+            <div className="flex flex-col gap-2">
               {categories.map((c) => (
                 <Link
                   key={categoryPaths[c]}
@@ -35,7 +35,7 @@ export default function SiteFooter() {
           </nav>
           <nav aria-labelledby="footer-areas">
             <h2 id="footer-areas">エリア</h2>
-            <div>
+            <div className="flex flex-col gap-2">
               {cities.map((c) => (
                 <Link key={cityPaths[c]} href={`/area/${cityPaths[c]}/`}>
                   {c}
@@ -45,7 +45,7 @@ export default function SiteFooter() {
           </nav>
           <nav aria-labelledby="footer-site">
             <h2 id="footer-site">サイトについて</h2>
-            <div>
+            <div className="flex flex-col gap-2">
               <Link href="/howtouse/">使い方</Link>
               <Link href="/what-is-tokyotaximap/">作った経緯</Link>
               <Link href="/privacy-policy-2/">プライバシーポリシー</Link>
@@ -53,7 +53,7 @@ export default function SiteFooter() {
           </nav>
           <nav aria-labelledby="footer-link">
             <h2 id="footer-link">リンク</h2>
-            <div>
+            <div className="flex flex-col gap-2">
               <a
                 href="https://x.com/tokyotaximap"
                 target="_blank"
