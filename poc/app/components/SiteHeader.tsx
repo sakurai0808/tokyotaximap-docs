@@ -91,7 +91,7 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(false)}
-                className="inline-flex items-center gap-0.2 px-2 py-1 text-sm text-zinc-600"
+                className="inline-flex items-center px-2 py-1 text-sm text-zinc-600"
               >
                 <FontAwesomeIcon
                   icon={faXmark}
@@ -124,9 +124,14 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(false)}
-                className="px-2 py-1 text-sm text-zinc-600"
+                className="inline-flex items-center px-2 py-1 text-sm text-zinc-600"
               >
-                閉じる
+                <FontAwesomeIcon
+                  icon={faXmark}
+                  aria-hidden="true"
+                  className="relative top-[0.075em]"
+                />
+                とじる
               </button>
             </div>
             <nav className="flex flex-col gap-6">
