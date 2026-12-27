@@ -5,7 +5,11 @@ import { useEffect } from "react";
 import Link from "next/link";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import {
+  faBars,
+  faMagnifyingGlass,
+  faXmark,
+} from "@fortawesome/free-solid-svg-icons";
 
 import type { SuggestItem } from "@/lib/articles";
 import SuggestBox from "../search/SuggestBox";
@@ -87,8 +91,13 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(false)}
-                className="px-2 py-1 text-sm text-zinc-600"
+                className="inline-flex items-center gap-0.2 px-2 py-1 text-sm text-zinc-600"
               >
+                <FontAwesomeIcon
+                  icon={faXmark}
+                  aria-hidden="true"
+                  className="relative top-[0.075em]"
+                />
                 とじる
               </button>
             </div>
