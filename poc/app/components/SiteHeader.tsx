@@ -140,10 +140,10 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 </Link>
               </div>
 
-              {/* ジャンル分類へのリンク */}
-              <div>
-                <h2 className="mb-2 text-base font-bold">カテゴリから探す</h2>
-                <div className="flex flex-col gap-2">
+              {/* カテゴリ分類へのリンク */}
+              <div className="border-t border-border">
+                <h2 className="my-3 text-xl font-bold">カテゴリから探す</h2>
+                <div className="flex flex-col gap-2 ml-2">
                   {categories.map((c) => (
                     <Link
                       key={categoryPaths[c]}
