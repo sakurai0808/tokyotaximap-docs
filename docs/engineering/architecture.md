@@ -51,7 +51,7 @@ Markdown記事にYAML front matterを付与する。キー定義・編集ルー�
 - `metadata` は `export const metadata: Metadata = { ... }` の固定オブジェクトで書く。記事の `generateMetadata`（関数）は使わない。`title` の形は `ページ名 | 東京都心タクマップ`、`alternates.canonical` は `/{slug}/`
 - 本文の形: `<main className="mx-auto max-w-3xl px-6 py-12">` の中に `h1` と `<article>` を置く。`<article>` の中の見た目は `globals.css` の記事用のスタイルを使う
 - Pagefindの索引対象にしない。`data-pagefind-body` を付けない（検索結果に出さないため）
-- 追加するもの: サイトマップ（`poc/app/sitemap.ts` の `staticPages`）、ハンバーガーメニュー（`poc/app/components/SiteHeader.tsx` の「その他」）、予約語（`poc/lib/articles.ts` の `reservedSlugs`）
+- 追加するもの: サイトマップ（`poc/app/sitemap.ts` の `staticPages`）、ハンバーガーメニュー（`poc/app/components/SiteHeader.tsx` の「その他」）、フッター（`poc/app/components/SiteFooter.tsx` の「サイトについて」）、予約語（`poc/lib/articles.ts` の `reservedSlugs`）
 - 作成済み（2026-12-25）: `howtouse`・`what-is-tokyotaximap`・`privacy-policy-2`（本文を入れた）。`mini-wordbook`・`index` は予約のみ
 - 本文から記事へのリンクは、`<Link href="/{slug}/">` の形で書く（ファイルパスは書かない）。リンクカードや枠線ブロックは、Markdown（記事）でだけ自動で効く
 
@@ -193,6 +193,21 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 - ヘッダー: `sticky top-0 z-[1100] bg-white`（Leafletより上。理由は上の「見た目・重ね順」）。右にメニュー（`faBars`）→検索（`faMagnifyingGlass`）を `flex` でまとめ、各ボタンに `aria-label`
 - メニュー内: `nav` を `flex flex-col gap-6`。リンクは当面 `text-link underline`（準備中と区別。本文色・下線なしへの変更は任意・後回し可）。準備中は `text-muted-foreground`
 - 長いメニュー: 白パネルに `max-h-[calc(100dvh-5rem)] overflow-y-auto`。開いているあいだは `document.body.style.overflow = "hidden"`（検索／メニュー共通の `useEffect`。閉じたら元に戻す）
+
+#### 共通フッター（2026-12-27）
+
+[UI・UX設計のフッター](../design/ui-ux.md#フッター2026-12-27決定)どおり、全ページの末尾に案内リンクとコピーライトを置く。Figmaのコピーライトだけの案は使わない。
+
+構成（PoC）:
+
+- `poc/app/layout.tsx`（サーバー）: `<SiteHeader>`、`children`を包む`<div className="flex-1">`、`<SiteFooter />`の順。`body`は`min-h-full flex flex-col`なので、短いページでもフッターが下に寄る
+- `poc/app/components/SiteFooter.tsx`（サーバー部品。`"use client"`は不要）: 開閉の状態がない
+- カテゴリとエリアは`poc/lib/schema.ts`の`categories`／`categoryPaths`、`cities`／`cityPaths`を`map`する。URLは末尾`/`付き
+- 内部リンクは`next/link`の`<Link>`。XとYouTubeは外部なので`<a target="_blank" rel="noopener noreferrer">`
+- 各列は`<nav aria-labelledby="…">`。見出しは`h2`（ページの`h1`の次。ハンバーガー内の見出しと同じ段）
+- 記事ページの`data-pagefind-body`は`main`の内側だけなので、フッターの文言は検索索引に入らない
+
+見た目の正は [UI・UXのフッター](../design/ui-ux.md#フッター2026-12-27決定)。リンクの押しやすさ（余白）は未決で、実機確認のあと決める。
 
 #### 検索結果の一覧
 
@@ -547,6 +562,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 - （済み）PoCの記事を増やす。試験版用に30本まで増えた（ジャンル／エリアの一覧が区・カテゴリあたり0〜1本で試しにくかったため。本移行の手前としても）
 - （済み・2026-12-21・PR #11）ピンマップのSP絞り込みボタン占有対策：1行・横スクロール化（地図上への重ねは不要とした）
 - （済み）ハンバーガーメニューの機能初版・`/genre/{英字}/`・`/articles/`（2026-12-18）。見た目（stickyヘッダー・FAアイコン・縦メニュー・パネル内スクロール／背面ロック）も同日整え済み
+- （済み・2026-12-27）共通フッター（ロゴ・説明文・カテゴリ／エリア／固定ページ／外部リンク・コピーライト。[共通フッター](#共通フッター2026-12-27)）
 - 記事カードに `publishedAt` も出す案（未決）
 - ベースマップの切り替え（OpenStreetMap）は公開後の運用でもよい（常用は利用方針に注意）
 - 検索で関係の薄い記事まで当たることへの対策
@@ -580,6 +596,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
 | ハンバーガーメニュー | コード | **済み（2026-12-18）**。機能＋見た目（sticky・FA・縦ナビ・スクロール）。中身はトップ／新着／ジャンル10／エリア／その他（準備中） |
+| フッター | コード | **済み（2026-12-27）**。Zennを参考に、ロゴ・説明文・カテゴリ／エリア／固定ページ／X・YouTube・コピーライト。リンクの押しやすさは実機確認後（[UI・UX](../design/ui-ux.md#フッター2026-12-27決定)） |
 | 新着への入口 | コード | **済み（2026-12-18）**。ハンバーガーから `/articles/`（`publishedAt` 新しい順）。トップのメインには置かない |
 | PC・TB・SPのレスポンシブの仕上げ | コード | TBは今はPCと同じ側 |
 | ロゴ・サイトアイコン | 決める | **済み（2026-12-27）**。ロゴは直線を多用したスタイリッシュなデザインで、スムーズに進むイメージを表現。ファビコンはTAXIの「T」を基本に、矢印で「このサイトを使って目的の方向へ進む」ことを表現。どちらもプライマリーカラーを使用（[UI・UX](../design/ui-ux.md#ロゴサイトアイコン)） |
@@ -598,7 +615,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| `howtouse`、`what-is-tokyotaximap`、`privacy-policy-2` | 記事 | **土台は済み（2026-12-25）**。TSXページ・メニュー・サイトマップ・`reservedSlugs`。本文を入れた（2026-12-25）。`privacy-policy-2` はAdSenseに必要 |
+| `howtouse`、`what-is-tokyotaximap`、`privacy-policy-2` | 記事 | **土台は済み（2026-12-25）**。TSXページ・メニュー・サイトマップ・`reservedSlugs`。本文を入れた（2026-12-25）。`privacy-policy-2` はAdSenseに必要。フッターからもリンクする（2026-12-27） |
 | 運営者のプロフィールページ | 記事 | 名前の出し方、写真、連絡先は未決（[SEO・AEO](../design/seo.md)） |
 | `mini-wordbook`、`index` のURLの扱い | 決める | **決定（2026-12-25）**: ページは作らず、`reservedSlugs` で予約のみ。公開後の機能を作るときに、ページの形を決める |
 
@@ -656,6 +673,7 @@ Google AnalyticsとAdSenseの設置は、docsに作業としては書かれて�
 - 「エリアから探す」チップの枠線色・角丸統一、およびハンバーガーメニュー等の「ジャンル→カテゴリ」表示文言の揃え（後回し）
 - 記事データのJSONの書き出し（将来）。静的エクスポートでも、Route Handler（`route.ts`）の `GET` はビルド時に静的なファイルになり、JSONを書き出せる（`node_modules/next/dist/docs/01-app/02-guides/static-exports.md` の233〜235行目）。どのキーを出すかは、使うアプリを作るときに決める（[機能要件](../requirements/features.md#データの再利用将来の構想)）
 - ユーザーにやさしい導線の整備（検索結果0件時の記事一覧・トップへの案内リンクなど、サイト全体の方針として別途検討・設計する）
+- フッターのリンクの押しやすさ（余白。実機で触ってから決める。2026-12-27）
 
 ## Q&A（検討ログ）
 
