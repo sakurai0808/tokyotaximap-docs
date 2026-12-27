@@ -182,16 +182,18 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 
 1. トップ（`/`）
 2. 新着・記事一覧（`/articles/`）
-3. ジャンルから探す — 見出し＋スキーマの全10カテゴリへのリンク（`/genre/{英字}/`）
+3. カテゴリから探す — 見出し＋スキーマの全10カテゴリへのリンク（`/genre/{英字}/`）
 4. エリアから探す — 見出し＋全区へのリンク（`/area/{英字}/`。トップのチップと同じ `cityPaths`）
-5. その他 — 見出し＋固定ページへのリンク3つ（使い方・経緯・プライバシー。2026-12-25に準備中の文字からリンクに変更。[固定ページ](#固定ページ2026-12-25決定)）
+5. サイトについて — 見出し＋固定ページへのリンク3つ（使い方・経緯・プライバシー。2026-12-25に準備中の文字からリンクに変更。2026-12-28に見出しを「その他」から変更。[固定ページ](#固定ページ2026-12-25決定)）
+6. リンク — 見出し＋XとYouTube（2026-12-28追加。フッターと同じURL。`target="_blank" rel="noopener noreferrer"`＋`sr-only`の「（新しいタブで開く）」）
 
 構成（PoC）:
 
 - `poc/lib/schema.ts` の `categoryPaths: Record<Category, string>`（日本語ジャンル名→URL英字）。オブジェクト鍵に中黒 `・` がある「抜け道・定番ルート」は引用符付き鍵にする
 - ジャンル／新着用の予約語は上の [URLルーティング](#urlルーティング) を参照
-- ヘッダー: `sticky top-0 z-[1100] bg-white`（Leafletより上。理由は上の「見た目・重ね順」）。右にメニュー（`faBars`）→検索（`faMagnifyingGlass`）を `flex` でまとめ、各ボタンに `aria-label`
-- メニュー内: `nav` を `flex flex-col gap-6`。リンクは当面 `text-link underline`（準備中と区別。本文色・下線なしへの変更は任意・後回し可）。準備中は `text-muted-foreground`
+- ヘッダー: `<header>`は`sticky top-0 z-[1100] h-[70px] bg-white border-b border-border`（Leafletより上。理由は上の「見た目・重ね順」）。中身は内側の`<div className="flex h-full items-center justify-between px-6 mx-auto max-w-[1200px]">`に入れる（2026-12-28）。背景と下線は画面いっぱい、中身だけ1200pxまで。`h-full`で`<header>`の高さまで伸ばすので、`items-center`で縦の中央に揃う。右にメニュー（`faBars`）→検索（`faMagnifyingGlass`）を `flex` でまとめ、各ボタンに `aria-label`
+- とじるボタン: 検索とメニューの両方で`inline-flex items-center`の中に`faXmark`（`aria-hidden`）＋「とじる」。`flex`の子には Font Awesome 標準の`vertical-align: -0.125em`が効かず、日本語の文字が少し下に寄って見えるので、アイコンを`relative top-[0.075em]`で下げる（2026-12-28）
+- メニュー内: `nav` を `flex flex-col gap-6`。リンクは本文色・下線なし（2026-12-28。`text-link underline`をやめた）。「トップ」「新着・記事一覧」は`text-lg`。各セクションは`border-t border-border`の箱、見出し`h2`は`my-3 text-xl font-bold`、リンク一覧は`flex flex-col gap-2 ml-2`でそろえる
 - 長いメニュー: 白パネルに `max-h-[calc(100dvh-5rem)] overflow-y-auto`。開いているあいだは `document.body.style.overflow = "hidden"`（検索／メニュー共通の `useEffect`。閉じたら元に戻す）
 
 #### 共通フッター（2026-12-27）
@@ -595,7 +597,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 
 | 作業 | 種類 | メモ |
 | --- | --- | --- |
-| ハンバーガーメニュー | コード | **済み（2026-12-18）**。機能＋見た目（sticky・FA・縦ナビ・スクロール）。中身はトップ／新着／ジャンル10／エリア／その他（準備中） |
+| ハンバーガーメニュー | コード | **済み（2026-12-18）**。機能＋見た目（sticky・FA・縦ナビ・スクロール）。中身はトップ／新着／カテゴリ10／エリア／サイトについて／リンク（X・YouTube）。2026-12-28にセクションの形・とじるボタン・ヘッダーの高さと幅を整えた |
 | フッター | コード | **済み（2026-12-27）**。Zennを参考に、ロゴ・説明文・カテゴリ／エリア／固定ページ／X・YouTube・コピーライト。リンクの押しやすさは実機確認後（[UI・UX](../design/ui-ux.md#フッター2026-12-27決定)） |
 | 新着への入口 | コード | **済み（2026-12-18）**。ハンバーガーから `/articles/`（`publishedAt` 新しい順）。トップのメインには置かない |
 | PC・TB・SPのレスポンシブの仕上げ | コード | TBは今はPCと同じ側 |
