@@ -157,9 +157,9 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                 </div>
               </div>
               {/* エリア分類へのリンク */}
-              <div>
-                <h2 className="mb-2 text-base font-bold">エリアから探す</h2>
-                <div className="flex flex-col gap-2">
+              <div className="border-t border-border">
+                <h2 className="my-3 text-xl font-bold">エリアから探す</h2>
+                <div className="flex flex-col gap-2 ml-2">
                   {cities.map((c) => (
                     <Link
                       key={cityPaths[c]}
@@ -174,9 +174,9 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
               </div>
 
               {/* その他 */}
-              <div>
-                <h2 className="mb-2 text-base font-bold">サイトについて</h2>
-                <div className="flex flex-col gap-2">
+              <div className="border-t border-border">
+                <h2 className="my-3 text-xl font-bold">サイトについて</h2>
+                <div className="flex flex-col gap-2 ml-2">
                   <Link
                     href="/howtouse/"
                     onClick={() => setIsMenuOpen(false)}
@@ -198,6 +198,33 @@ export default function SiteHeader({ items }: { items: SuggestItem[] }) {
                   >
                     プライバシーポリシー
                   </Link>
+                </div>
+              </div>
+
+              {/* 外部リンク */}
+              <div className="border-t border-border">
+                <h2 className="my-3 text-xl font-bold">リンク</h2>
+                <div className="flex flex-col gap-2 ml-2">
+                  <a
+                    href="https://x.com/tokyotaximap"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMenuOpen(false)}
+                    className=""
+                  >
+                    X(旧Twitter)
+                    <span className="sr-only">（新しいタブで開く）</span>
+                  </a>
+                  <a
+                    href="https://youtube.com/channel/UCFMNxlCpwclhzRsF-aZp7IA?si=ws9oOJNCH5gJ4dQn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMenuOpen(false)}
+                    className=""
+                  >
+                    YouTube
+                    <span className="sr-only">（新しいタブで開く）</span>
+                  </a>
                 </div>
               </div>
             </nav>
