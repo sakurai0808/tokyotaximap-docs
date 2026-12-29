@@ -412,7 +412,7 @@
       "source-layer": "building",
       "minzoom": 15,
       "filter": ["==", "$type", "Polygon"],
-      "paint": { "fill-color": "#f1f3f5", "fill-outline-color": "#ced4da" }
+      "paint": { "fill-color": "#f1f3f5", "fill-outline-color": "#e9ecef" }
     },
     {
       "id": "railway-station",
