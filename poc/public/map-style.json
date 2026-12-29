@@ -609,7 +609,10 @@
       "type": "symbol",
       "source": "gsibv-vectortile-source-1-4-16",
       "source-layer": "label",
-      "filter": ["all", ["!in", "annoCtg", 333, 334, 411, 421]],
+      "filter": [
+        "all",
+        ["!in", "annoCtg", 333, 334, 411, 421, 885, 887, 888, 889, 890]
+      ],
       "layout": {
         "text-field": "{knj}",
         "text-font": ["NotoSansCJKjp-Regular"],
