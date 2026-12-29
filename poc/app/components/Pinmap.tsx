@@ -119,7 +119,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
       </div>
       <MapContainer
         center={[35.675, 139.73]}
-        zoom={14}
+        zoom={13}
         maxZoom={18}
         className="h-[55vh] md:h-[65vh] lg:h-[75vh]"
       >
