@@ -133,6 +133,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
               key={item.slug}
               position={item.location}
               icon={createPinIcon(item.title, item.category)}
+              title={`${item.category}: ${item.title}`}
             >
               <Popup>
                 <div className="flex flex-col gap-2 p-1">
