@@ -124,7 +124,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
                   {/* タクマップ記事リンクボタン */}
                   <Link
                     href={`/${item.slug}/`}
-                    className="bg-[#4285f4] !text-white font-bold rounded-full block w-full text-center py-3"
+                    className="bg-primary !text-white border border-primary hover:bg-white hover:!text-primary transition-colors font-bold rounded-full block w-full text-center py-3"
                   >
                     解説記事を見る
                   </Link>
@@ -133,7 +133,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
                     href={`https://www.google.com/maps/search/?api=1&query=${item.location.lat},${item.location.lng}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#34a853] !text-white font-bold rounded-full block w-full text-center py-3"
+                    className="bg-[#4285f4] !text-white border border-[#4285f4] hover:bg-white hover:!text-[#4285f4] transition-colors font-bold rounded-full block w-full text-center py-3"
                   >
                     GoogleMapで確認
                   </a>
