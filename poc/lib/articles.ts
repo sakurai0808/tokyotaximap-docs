@@ -12,6 +12,7 @@ import {
   type ArticleFrontMatter,
   type City,
 } from "./schema";
+import { z } from "zod";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeRaw from "rehype-raw";
