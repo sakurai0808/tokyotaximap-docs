@@ -77,7 +77,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
           aria-pressed={selectedCategory === null}
           onClick={() => setSelectedCategory(null)}
           className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-400 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
-                      ${selectedCategory === null ? "font-bold underline" : ""}`}
+            ${selectedCategory === null ? "font-bold bg-zinc-800 text-white border-zinc-800" : "hover:underline"}`}
         >
           すべて
         </button>
@@ -87,12 +87,30 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
             type="button"
             aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
+            style={
+              selectedCategory === cat
+                ? {
+                    backgroundColor: categoryStyles[cat].color,
+                    borderColor: categoryStyles[cat].color,
+                  }
+                : undefined
+            }
             className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-400 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
-                        ${selectedCategory === cat ? "font-bold underline" : ""}`}
+              ${selectedCategory === cat ? "font-bold text-white" : "hover:underline"}`}
           >
             <span
-              style={{ backgroundColor: categoryStyles[cat].color }}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white"
+              style={
+                selectedCategory === cat
+                  ? {
+                      backgroundColor: "white",
+                      color: categoryStyles[cat].color,
+                    }
+                  : {
+                      backgroundColor: categoryStyles[cat].color,
+                      color: "white",
+                    }
+              }
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold"
             >
               <FontAwesomeIcon icon={categoryStyles[cat].icon} />
             </span>
