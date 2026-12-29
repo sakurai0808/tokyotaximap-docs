@@ -3,7 +3,7 @@
 "use client";
 
 // Leaflet関連
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
@@ -22,6 +22,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 // FontAwesome
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
+import VectorBasemap from "./VectorBasemap";
 
 const pinCategories: Category[] = [
   "交差点",
@@ -95,12 +97,10 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
       <MapContainer
         center={[35.6812, 139.7671]}
         zoom={13}
+        maxZoom={18}
         className="h-[55vh] md:h-[65vh] lg:h-[75vh]"
       >
-        <TileLayer
-          url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
-          attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>' // 地理院タイル(淡色地図)
-        />
+        <VectorBasemap />
         <MarkerClusterGroup
           chunkedLoading // 少しずつ読み込む
           disableClusteringAtZoom={16}
