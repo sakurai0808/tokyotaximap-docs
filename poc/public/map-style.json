@@ -691,7 +691,7 @@
       "type": "symbol",
       "source": "gsibv-vectortile-source-1-4-16",
       "source-layer": "label",
-      "filter": ["any", ["in", "annoCtg", 411, 421]],
+      "filter": ["any", ["in", "annoCtg", 411]],
       "layout": {
         "text-field": "{knj}",
         "text-font": ["NotoSansCJKjp-Regular"],
