@@ -287,7 +287,6 @@
       "source": "gsibv-vectortile-source-1-4-16",
       "source-layer": "road",
       "minzoom": 14,
-      "maxzoom": 16.25,
       "filter": [
         "all",
         [">=", "ftCode", 2700],
