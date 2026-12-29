@@ -24,7 +24,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import VectorBasemap from "./VectorBasemap";
-import { title } from "process";
 
 const pinCategories: Category[] = [
   "交差点",
