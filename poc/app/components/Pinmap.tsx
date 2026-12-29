@@ -24,6 +24,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import VectorBasemap from "./VectorBasemap";
+import { title } from "process";
 
 const pinCategories: Category[] = [
   "交差点",
@@ -35,17 +36,21 @@ const pinCategories: Category[] = [
 ];
 
 // ピンのアイコンをつくる関数
-function createPinIcon(category: Category) {
+function createPinIcon(title: string, category: Category) {
   const categoryColor = categoryStyles[category].color; // 2段で項目を取り出す
   const categoryIcon = categoryStyles[category].icon;
 
   return L.divIcon({
     html: renderToStaticMarkup(
       <div
-        className="h-8 w-8 text-base rounded-full border-2 border-white flex items-center justify-center text-white"
+        className="relative h-8 w-8 text-base rounded-full border-2 border-white flex items-center justify-center text-white shadow-md"
         style={{ backgroundColor: categoryColor }}
       >
         <FontAwesomeIcon icon={categoryIcon} />
+        {/* 名前のラベル */}
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-max max-w-40 truncate rounded-xl border border-zinc-300 bg-white/90 px-2 py-0.5 text-xs font-bold text-zinc-900">
+          {title}
+        </div>
       </div>,
     ),
     className: "pinmap-icon", // 独自の名前(クラス)をつけないとLeaflet標準のデザインがついてしまう
@@ -110,7 +115,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
             <Marker
               key={item.slug}
               position={item.location}
-              icon={createPinIcon(item.category)}
+              icon={createPinIcon(item.title, item.category)}
             >
               <Popup>
                 <div className="flex flex-col gap-2 p-1">
