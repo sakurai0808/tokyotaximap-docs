@@ -3,7 +3,7 @@
 "use client";
 
 // Leaflet関連
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
@@ -23,6 +23,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 // FontAwesome
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+import VectorBasemap from "./VectorBasemap";
+
 const pinCategories: Category[] = [
   "交差点",
   "主要駅",
@@ -33,22 +35,27 @@ const pinCategories: Category[] = [
 ];
 
 // ピンのアイコンをつくる関数
-function createPinIcon(category: Category) {
+function createPinIcon(title: string, category: Category) {
   const categoryColor = categoryStyles[category].color; // 2段で項目を取り出す
   const categoryIcon = categoryStyles[category].icon;
 
   return L.divIcon({
     html: renderToStaticMarkup(
       <div
-        className="h-6 w-6 rounded-full border-2 border-white flex items-center justify-center text-white"
+        className="relative h-8 w-8 text-base rounded-full border-2 border-white flex items-center justify-center text-white shadow-md"
         style={{ backgroundColor: categoryColor }}
       >
         <FontAwesomeIcon icon={categoryIcon} />
+        {/* 名前のラベル */}
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-max max-w-40 truncate rounded-xl border border-zinc-300 bg-white/90 px-2 py-0.5 text-xs font-bold text-zinc-900">
+          {title}
+        </div>
       </div>,
     ),
     className: "pinmap-icon", // 独自の名前(クラス)をつけないとLeaflet標準のデザインがついてしまう
-    iconSize: [24, 24],
-    iconAnchor: [12, 12],
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -16],
   });
 }
 
@@ -69,7 +76,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
           aria-pressed={selectedCategory === null}
           onClick={() => setSelectedCategory(null)}
           className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-400 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
-                      ${selectedCategory === null ? "font-bold underline" : ""}`}
+            ${selectedCategory === null ? "font-bold bg-zinc-800 text-white border-zinc-800" : "hover:underline"}`}
         >
           すべて
         </button>
@@ -79,12 +86,30 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
             type="button"
             aria-pressed={selectedCategory === cat}
             onClick={() => setSelectedCategory(cat)}
+            style={
+              selectedCategory === cat
+                ? {
+                    backgroundColor: categoryStyles[cat].color,
+                    borderColor: categoryStyles[cat].color,
+                  }
+                : undefined
+            }
             className={`shrink-0 whitespace-nowrap cursor-pointer rounded-full border border-zinc-400 px-3.5 py-1.5 text-sm inline-flex items-center gap-1.5
-                        ${selectedCategory === cat ? "font-bold underline" : ""}`}
+              ${selectedCategory === cat ? "font-bold text-white" : "hover:underline"}`}
           >
             <span
-              style={{ backgroundColor: categoryStyles[cat].color }}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white"
+              style={
+                selectedCategory === cat
+                  ? {
+                      backgroundColor: "white",
+                      color: categoryStyles[cat].color,
+                    }
+                  : {
+                      backgroundColor: categoryStyles[cat].color,
+                      color: "white",
+                    }
+              }
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold"
             >
               <FontAwesomeIcon icon={categoryStyles[cat].icon} />
             </span>
@@ -93,14 +118,12 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
         ))}
       </div>
       <MapContainer
-        center={[35.6812, 139.7671]}
+        center={[35.675, 139.73]}
         zoom={13}
+        maxZoom={18}
         className="h-[55vh] md:h-[65vh] lg:h-[75vh]"
       >
-        <TileLayer
-          url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
-          attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>' // 地理院タイル(淡色地図)
-        />
+        <VectorBasemap />
         <MarkerClusterGroup
           chunkedLoading // 少しずつ読み込む
           disableClusteringAtZoom={16}
@@ -109,7 +132,8 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
             <Marker
               key={item.slug}
               position={item.location}
-              icon={createPinIcon(item.category)}
+              icon={createPinIcon(item.title, item.category)}
+              title={`${item.category}: ${item.title}`}
             >
               <Popup>
                 <div className="flex flex-col gap-2 p-1">
@@ -118,7 +142,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
                   {/* タクマップ記事リンクボタン */}
                   <Link
                     href={`/${item.slug}/`}
-                    className="bg-[#4285f4] !text-white font-bold rounded-full block w-full text-center py-3"
+                    className="bg-primary !text-white border border-primary hover:bg-white hover:!text-primary transition-colors font-bold rounded-full block w-full text-center py-3"
                   >
                     解説記事を見る
                   </Link>
@@ -127,7 +151,7 @@ export default function Pinmap({ items }: { items: PinmapItem[] }) {
                     href={`https://www.google.com/maps/search/?api=1&query=${item.location.lat},${item.location.lng}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#34a853] !text-white font-bold rounded-full block w-full text-center py-3"
+                    className="bg-[#4285f4] !text-white border border-[#4285f4] hover:bg-white hover:!text-[#4285f4] transition-colors font-bold rounded-full block w-full text-center py-3"
                   >
                     GoogleMapで確認
                   </a>

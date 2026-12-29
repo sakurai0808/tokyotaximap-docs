@@ -57,12 +57,30 @@ export default function CategoryBrowse({
             type="button"
             aria-pressed={selectedCategory === c}
             onClick={() => setSelectedCategory(c)}
+            style={
+              selectedCategory === c
+                ? {
+                    backgroundColor: categoryStyles[c].color,
+                    borderColor: categoryStyles[c].color,
+                  }
+                : undefined
+            }
             className={`shrink-0 whitespace-nowrap cursor-pointer border border-zinc-400 px-[1em] py-[0.5em] text-base inline-flex items-center gap-1 rounded-full
-              ${selectedCategory === c ? "font-bold underline" : ""}`}
+              ${selectedCategory === c ? "font-bold text-white" : "hover:underline"}`}
           >
             <span
-              style={{ backgroundColor: categoryStyles[c].color }}
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white"
+              style={
+                selectedCategory === c
+                  ? {
+                      backgroundColor: "white",
+                      color: categoryStyles[c].color,
+                    }
+                  : {
+                      backgroundColor: categoryStyles[c].color,
+                      color: "white",
+                    }
+              }
+              className="inline-flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold"
             >
               <FontAwesomeIcon icon={categoryStyles[c].icon} />
             </span>

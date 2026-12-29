@@ -12,13 +12,12 @@ import {
   type ArticleFrontMatter,
   type City,
 } from "./schema";
-import { properties, startsWith, string, z } from "zod";
+import { z } from "zod";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkDirective from "remark-directive";
-import { title } from "process";
 
 // 記事ディレクトリを定義する
 const articlesDir = path.join(process.cwd(), "content/articles");
