@@ -3,7 +3,7 @@
 ## 採用技術
 
 - フレームワーク: Next.js
-- ピンマップ: Leaflet（react-leaflet）。ベースマップは地理院タイル（淡色地図）
+- ピンマップ: Leaflet（react-leaflet）。ベースマップは地理院のベクトルタイルをMapLibre GL JSで描く
 - コンテンツ: Markdown（Git管理）
 - 全文検索: Pagefind
 
@@ -278,7 +278,8 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 - `poc/lib/articles.ts` の `getPinmapItems()`: 全記事から `pinmap: true` のものだけを選び、`slug`・`title`・`category`・`location`・`summary` を集める。`pinmap` で型が絞り込まれるので、`if (frontMatter.pinmap)` の中でだけ `location`・`summary` を使える
 - `poc/app/page.tsx`（サーバーコンポーネント）: `getPinmapItems()` を呼び、`PinmapLoader` にpropsで渡す
 - `poc/app/components/PinmapLoader.tsx`（クライアントコンポーネント）: `next/dynamic` で `Pinmap` を `ssr: false` で読み込み、`items` を渡すだけの中継役
-- `poc/app/components/Pinmap.tsx`（クライアントコンポーネント）: Leafletの本体。カテゴリの絞り込みのボタン、地図、ピン、ポップアップ、クラスタリング
+- `poc/app/components/Pinmap.tsx`（クライアントコンポーネント）: Leafletの本体。カテゴリの絞り込みのボタン、地図、ピン、ポップアップ、クラスタリング。最初の表示は`center={[35.675, 139.73]}`・`zoom={13}`（2026-12-30）
+- `poc/app/components/VectorBasemap.tsx`（クライアントコンポーネント）: ベースマップの層を載せる
 
 中継役を挟むのは、`page.tsx` が `fs` で記事を読むためサーバーで動かす必要がある一方、`ssr: false` はサーバーコンポーネントに書けないため（同梱ドキュメント `lazy-loading.md`: 「`ssr: false` is not allowed with `next/dynamic` in Server Components.」）。
 
@@ -290,22 +291,46 @@ Pagefindは索引生成と日本語分割を担当する。要件固有のサジ
 - **画像は出さない**。`thumbnail` はIllustratorの地図イラストであり、小さいポップアップでは邪魔になる。将来、施設だけ実写を載せる案はあるが未着手
 - Googleマップ: `https://www.google.com/maps/search/?api=1&query={lat},{lng}`。外部サイトなので `<a target="_blank" rel="noopener noreferrer">` で新しいタブ
 - 記事: `next/link` の `<Link href="/{slug}/">` で同じタブ。ルート相対パスにして、dev・Pagefindの確認用サーバー・本番のどこでも、同じサイトの記事へ移動できるようにする
-- LeafletのCSSがリンク色（`.leaflet-container a`）と文字サイズ（`.leaflet-popup-content` の13px）を上書きする。ボタン文字は `!text-white`、タイトル／概要は `text-base`（16px）で打ち消す
+- LeafletのCSSがリンク色（`.leaflet-container a`）と文字サイズ（`.leaflet-popup-content` の13px）を上書きする。ボタン文字は `!text-white`、ホバー時は `hover:!text-primary` のように `!` を付け、タイトル／概要は `text-base`（16px）で打ち消す
+- ボタンの色は、記事が`bg-primary`、Googleマップが`bg-[#4285f4]`。どちらもホバーで反転する（2026-12-30）
 
-ベースマップ:
+ベースマップ（2026-12-30に、地理院タイルの淡色地図の画像から変更）:
 
-地理院タイルの淡色地図（`https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png`）を使う。出典として「地理院タイル」と、[地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html)へのリンクを表示する。
+地理院のベクトルタイル（`https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/{z}/{x}/{y}.pbf`）を、MapLibre GL JSで描く。画像のタイルと違い、道路・建物・文字がデータで届くので、何をどの色で出すかをこちらで決められる。情報を減らすために採用した（[UI・UX設計](../design/ui-ux.md#地図の見た目2026-12-30決定)）。
+
+- 部品: `maplibre-gl`と`@maplibre/maplibre-gl-leaflet`。後者がMapLibreの地図をLeafletの層として載せるので、ピン、ポップアップ、クラスタリングはLeafletのまま使える
+- `poc/app/components/VectorBasemap.tsx`: `useMap()`で地図を受け取り、`useEffect`で層を載せ、片付けで外す。`setWorkerUrl`で、地図データを裏側で処理するファイル（worker）の場所を教える。ビルド後も動作を確認済み
+- `poc/public/map-style.json`: 見た目の設定。`gsi-style-maniawase`（CC0）の「Light」をもとに、要らない層を消した
+- 出典は、このファイルの`attribution`から自動で表示される。地理院の案内に合わせて「国土地理院ベクトルタイル提供実験」とし、[提供実験のページ](https://github.com/gsi-cyberjapan/gsimaps-vector-experiment)へリンクする
+- `MapContainer`に`maxZoom={18}`が必要。`TileLayer`がなくなると上限が決まらず、クラスタリングが「Map has no maxZoom specified」のエラーになる
+
+`map-style.json`を直すときの手がかり:
+
+- ズームの数字は、Leafletのほうが1大きい（Leafletの18は、このファイルの17）
+- 地図記号は`symbol-icon`層の`ftCode`で選ぶ（警察署3241、消防署3242、病院3243、郵便局3218、交番3211）
+- 文字は`label`層の`annoCtg`で選ぶ（官公庁880、警察883、消防884、学校885、病院886、郵便局887、会社など888、博物館889、老人ホーム890。鉄道の路線名421は`label-transportway`層）。番号の意味は、赤坂見附周辺のデータを見て確かめたもの
+- 交番と警備派出所は警察署と同じ883なので、名前（`knj`）に「交番」「派出所」を含むかで消す。`filter`の古い書き方（`["!in", "annoCtg", …]`）と新しい書き方（`["in", "交番", ["get", "knj"]]`）は、1つの`filter`の中で混ぜられない
 
 選定理由:
 
-- 参考にしたsample-mapのCARTO Basemaps（voyager）は、利用条件（2026年9月29日版）でAPIキー必須になった。キーなしでは「API KEY REQUIRED」の画像が返る。無料枠は非商用で月500万リクエスト、商用で月100万リクエストまでで、超えると有料
-- 地理院タイルは、ウェブサイトでリアルタイムに読み込む場合、出典の明示のみで申請不要。料金が発生しない
-- 地名が日本語で、国道・都道の番号が出る。淡色地図は色付きのピンが目立つ
+- 出典の明示で使え、料金がかからない
 - 公的なデータを使っておくと、将来の提供・連携の可能性が開けたときに都合がよい
+- CARTO Basemaps（voyager。sample-mapで使用）は見やすいが、商用（広告収入を含む）の無料枠が月100万リクエストまでで、超えると有料になる。この上限がネックになる。APIキーも必須（利用条件2026年9月29日版）
 
-気になる点: Voyagerほど洗練されていない、通りの名前は出にくい、稼働の保証（SLA）はない。
+気になる点:
 
-OpenStreetMapの標準タイルは、react-leafletの `LayersControl` で切り替えて選べる2番目の地図として検討する（利用方針上、アクセスの多いサービスでの常用は控える）。Googleのタイルを正式なAPIを通さずに直接読み込むのは、規約上認められていないため使わない。
+- 提供実験なので、URLや中身が変わったり、終わったりする可能性がある。稼働の保証（SLA）はない
+- 通りの名前は、確認した赤坂見附周辺のデータには入っていない。通りの名前が必要になったときや提供が終わったときの代わりの候補は、OpenFreeMap（OpenStreetMapのデータ。無料、キー不要、商用可、SLAなし）
+- MapLibreの分、読み込みが増える（圧縮後で約420KB）。地図を出すページでだけ読み込む
+
+速さ（2026-12-30、Cloudflareのプレビュー、Slow 4G、ズーム14で測定）: 地図が出るまで約20秒、ほかの部分が読めるまで約3秒。最初に読む地図データの試算は次のとおりで、ズーム13にした。13での秒数は測っていない。遅い回線では、すぐ読める記事ページを使ってもらう考え方とする。
+
+| 画面 | ズーム13 | ズーム14 |
+| --- | --- | --- |
+| PC | 約110KB | 約1,290KB |
+| SP | 約85KB | 約450KB |
+
+Googleのタイルを正式なAPIを通さずに直接読み込むのは、規約上認められていないため使わない。
 
 ピン:
 
@@ -314,7 +339,9 @@ OpenStreetMapの標準タイルは、react-leafletの `LayersControl` で切り�
 - Font Awesome（`@fortawesome/react-fontawesome` 等）。`renderToStaticMarkup(<FontAwesomeIcon … />)` でHTML文字列にして `L.divIcon` の `html` に渡す（sample-mapと同じ。対応表の型は `IconDefinition`）
 - 形はTailwindのクラス、背景色は `style={{ backgroundColor }}`。Tailwindはファイルにそのまま書かれたクラス名しか生成しないため、`bg-[${色}]` のようにクラス名を組み立てない
 - `className` に独自の名前を付ける。付けないとLeaflet標準の白い四角い背景が出る
-- `iconSize: [24, 24]`、`iconAnchor: [12, 12]`（丸の中心を座標に合わせる。単位はピクセル）
+- `iconSize: [32, 32]`、`iconAnchor: [16, 16]`（丸の中心を座標に合わせる。単位はピクセル）、`popupAnchor: [0, -16]`（2026-12-30）。見た目の`h-8 w-8`と必ずそろえる。片方だけ変えると、エラーが出ないままピンの位置がずれる
+- 名前のラベルは、丸を`relative`、ラベルを`absolute top-full`にして下に置く。丸の大きさに影響しないので、`iconAnchor`は丸の中心のままでよい
+- 読み上げ用の名前は、`Marker`の`title`に「カテゴリ: 名前」を渡す。`alt`は`divIcon`では使われない
 - 色とアイコンは対応表で持つ（`poc/lib/categoryStyles.ts`の`categoryStyles`。2026-12-23に`Pinmap.tsx`から切り出し、`CategoryBrowse.tsx`と共有。`Category`は`schema.ts`の`categories`から作る）。全カテゴリが必須なので、カテゴリを増やして書き漏らすと型エラーで気づける。見た目は [UI・UX設計](../design/ui-ux.md#ピンの表示)
 
 カテゴリの絞り込み:
@@ -322,9 +349,9 @@ OpenStreetMapの標準タイルは、react-leafletの `LayersControl` で切り�
 - 選んでいるカテゴリを `useState<Category | null>(null)` で持つ。`null` は「すべて」
 - 表示するピンは `selectedCategory === null ? items : items.filter((item) => item.category === selectedCategory)` で計算する（stateには持たない）
 - ボタンにするカテゴリは、掲載の目安の6カテゴリの配列（`pinCategories: Category[]`、地図専用の並びのため`Pinmap.tsx`内に置く）を `map` して並べる。順番は [機能要件](../requirements/features.md#ピンマップ) と同じ
-- 選んでいるボタンは `aria-pressed` と `className`（太字・下線）を同じ条件で切り替える
+- 選んでいるボタンは `aria-pressed`、`className`（太字・白文字）、`style`（背景と枠をカテゴリの色、アイコンの丸と絵の色を反転）を同じ条件で切り替える。選んでいないボタンは`hover:underline`（2026-12-30。`CategoryBrowse.tsx`も同じ）
 - 各ボタンにピンと同じ色の丸とアイコン、およびカテゴリ名を付け、凡例を兼ねる。JSXでは色を `style={{ backgroundColor: … }}` で渡す
-- 外側を`<div className="space-y-3">`でまとめ、`<main>`の`space-y`がボタン列と地図の間に入らないようにする。ボタン列は`flex overflow-x-auto gap-2`の1行・横スクロール、各ボタンは`shrink-0 whitespace-nowrap rounded-full border-zinc-500 px-3.5 py-1.5 text-sm gap-1.5`（2026-12-21・PR #11）
+- 外側を`<div className="space-y-3">`でまとめ、`<main>`の`space-y`がボタン列と地図の間に入らないようにする。ボタン列は`flex overflow-x-auto gap-2`の1行・横スクロール、各ボタンは`shrink-0 whitespace-nowrap rounded-full border-zinc-400 px-3.5 py-1.5 text-sm gap-1.5`（2026-12-21・PR #11）
 
 クラスタリング:
 
@@ -461,7 +488,7 @@ URLの形を `/area/{英字}/` にした理由:
 構成（PoC・2026-11-17〜18実装、2026-12-21〜23デザイン・導線更新）:
 
 - `poc/app/page.tsx`（サーバー）: `getArticleSummaries()` を呼び、`<CategoryBrowse articles={articles} />` に渡す（地図の次・エリアの前）
-- `poc/app/components/CategoryBrowse.tsx`（`"use client"`）: 単語系7カテゴリのタブ（`browseCategories`。スキーマの10個のうち「タクシー基礎」「主要エリア解説」「その他お役立ち知識」はタブ未掲載）。選中は `useState`（初期値は先頭＝幹線道路）。`articles.filter(...).slice(0, 6)` で先頭6件を表示（2026-12-23）。0件時は「このカテゴリの記事はまだありません。」を出す。見た目は `max-w-[1052px]`、見出しに`faBookOpen`（`text-primary`）、タブ列は1行・横スクロール（`flex overflow-x-auto gap-4`）、各タブは`shrink-0 whitespace-nowrap border-zinc-400 rounded-full`＋`categoryStyles`の丸アイコン付き。一覧は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。区ページと同じ）。`key`は`map`の最外の要素である`ArticleCard`に付ける。一覧の下に「『{selectedCategory}』の記事をもっと見る」（`` `/genre/${categoryPaths[selectedCategory]}/` ``）と「すべての記事を見る」（`/articles/`）のリンクボタンを置く（`border-primary text-primary hover:bg-primary hover:text-white`、SP全幅・PC文字幅中央寄せ）
+- `poc/app/components/CategoryBrowse.tsx`（`"use client"`）: 単語系7カテゴリのタブ（`browseCategories`。スキーマの10個のうち「タクシー基礎」「主要エリア解説」「その他お役立ち知識」はタブ未掲載）。選中は `useState`（初期値は先頭＝幹線道路）。`articles.filter(...).slice(0, 6)` で先頭6件を表示（2026-12-23）。0件時は「このカテゴリの記事はまだありません。」を出す。見た目は `max-w-[1052px]`、見出しに`faBookOpen`（`text-primary`）、タブ列は1行・横スクロール（`flex overflow-x-auto gap-4`）、各タブは`shrink-0 whitespace-nowrap border-zinc-400 rounded-full`＋`categoryStyles`の丸アイコン付き。選択中は色を反転、ホバーは下線（2026-12-30。ピンマップと同じ）。一覧は`ArticleCard`を`grid grid-cols-1 gap-[24px] md:grid-cols-3 md:gap-[30px]`で並べる（2026-12-08。区ページと同じ）。`key`は`map`の最外の要素である`ArticleCard`に付ける。一覧の下に「『{selectedCategory}』の記事をもっと見る」（`` `/genre/${categoryPaths[selectedCategory]}/` ``）と「すべての記事を見る」（`/articles/`）のリンクボタンを置く（`border-primary text-primary hover:bg-primary hover:text-white`、SP全幅・PC文字幅中央寄せ）
 
 #### ジャンルから探す（専用ページ）
 
@@ -566,7 +593,7 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 - （済み）ハンバーガーメニューの機能初版・`/genre/{英字}/`・`/articles/`（2026-12-18）。見た目（stickyヘッダー・FAアイコン・縦メニュー・パネル内スクロール／背面ロック）も同日整え済み
 - （済み・2026-12-27）共通フッター（ロゴ・説明文・カテゴリ／エリア／固定ページ／外部リンク・コピーライト。[共通フッター](#共通フッター2026-12-27)）
 - 記事カードに `publishedAt` も出す案（未決）
-- ベースマップの切り替え（OpenStreetMap）は公開後の運用でもよい（常用は利用方針に注意）
+- （済み・2026-12-30）ピンマップの見た目：ベースマップをベクトルタイルに変更、ピンの大きさと名前のラベル、ポップアップとカテゴリボタンの色、最初の表示範囲
 - 検索で関係の薄い記事まで当たることへの対策
 - 約300本の移行（本文Markdownへの画像の埋め込みを含む。表示側の実装の残りは、[記事本文の表示](#記事本文の表示)の「まだ実装していないもの」）
 
@@ -609,9 +636,10 @@ PoC（`poc/`）で、Markdown読み込み、Pagefindでの日本語検索、Zod�
 | --- | --- | --- |
 | 検索で関係の薄い記事まで当たることへの対策 | 決める | 候補は3つ（そのまま受け入れる、並べ替える、完全一致検索） |
 | ピンマップの、SPでの絞り込みボタンの置き方 | コード | **1行・横スクロールで済み（2026-12-21・PR #11）** |
-| ピンマップの一覧表示（サイドバー）の検討 | 決める | 本実装のデザインの段階で決める |
-| 遅い回線（Slow 4G）と遅いCPUでの確認 | 確認 | Chromeの開発者ツールで行う |
-| ベースマップの切り替え（OpenStreetMap） | コード | 公開後でもよい |
+| ピンマップの見た目 | コード | **済み（2026-12-30）**。ベースマップ、ピン、ポップアップ、カテゴリボタン、最初の表示範囲（[UI・UX](../design/ui-ux.md#ピンマップ)） |
+| ピンマップの一覧表示と、地図内の検索の検討 | 決める | 別のブランチで検討する。現在地の表示は設けない（2026-12-30） |
+| 遅い回線（Slow 4G）と遅いCPUでの確認 | 確認 | Chromeの開発者ツールで行う。トップページのSlow 4Gは確認した（2026-12-30、ズーム14の時点）。遅いCPUは未確認 |
+| ベースマップの変更 | コード | **済み（2026-12-30）**。地理院のベクトルタイル＋MapLibre GL JS |
 
 **E. 固定ページ**
 
@@ -664,8 +692,8 @@ Google AnalyticsとAdSenseの設置は、docsに作業としては書かれて�
 - `tags` のenumリスト
 - `poc/` から本実装への移り方・監視（ビルドの設定は決定。[インフラ設計](infrastructure.md#ビルドの設定)）
 - ミニ単語帳のデータ形式とPagefindへの載せ方（最初の公開後）
-- ピンマップの一覧表示（サイドバー）の形（本実装のデザインの段階で決める）
-- ベースマップの本番での最終決定（PoCは地理院タイル。OpenStreetMapとの切り替えを検討）
+- ピンマップの一覧表示（見えている範囲のピンの一覧）の形と、地図内の検索（別のブランチで検討する）
+- （2026-12-30に決め済み）ベースマップは地理院のベクトルタイル。提供が終わったときなどの代わりの候補はOpenFreeMap（[ピンマップ](#ピンマップ)）
 - 検索で関係の薄い記事まで当たることへの対策（そのまま受け入れる、検索語そのものを含む記事を上に並べる、完全一致検索。[日本語の区切り方と一致のきまり](#日本語の区切り方と一致のきまり)）
 - 本文Markdownへの画像の埋め込み（表示側は実装済み。約300本への一括の移行は、記事本文の移行と一緒に進める。対応表はある）
 - （2026-12-25に決め済み）固定ページの扱い（TSXページで直接作る。`mini-wordbook`・`index` は予約のみ。[固定ページ](#固定ページ2026-12-25決定)）
