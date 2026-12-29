@@ -42,15 +42,16 @@ function createPinIcon(category: Category) {
   return L.divIcon({
     html: renderToStaticMarkup(
       <div
-        className="h-6 w-6 rounded-full border-2 border-white flex items-center justify-center text-white"
+        className="h-8 w-8 text-base rounded-full border-2 border-white flex items-center justify-center text-white"
         style={{ backgroundColor: categoryColor }}
       >
         <FontAwesomeIcon icon={categoryIcon} />
       </div>,
     ),
     className: "pinmap-icon", // 独自の名前(クラス)をつけないとLeaflet標準のデザインがついてしまう
-    iconSize: [24, 24],
-    iconAnchor: [12, 12],
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -16],
   });
 }
 
